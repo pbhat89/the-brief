@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Sun, 29 November 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Sunday, 29 November 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Sunday, 29 November 2026 · 🔍 64 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  {
+    "id": "sg",
+    "title": "🇸🇬 Singapore",
+    "color": "#e74c3c",
+    "items": [
+      {
+        "headline": "Singapore reaches out to firms hit by Nvidia chip-shipment halt as Megaspeed probe widens",
+        "summary": "Deputy Prime Minister Gan Kim Yong said Singapore is contacting businesses affected after reports that Nvidia told partners to stop shipping chip-laden servers to Singapore and three other Southeast Asian states under new US rules. PM Lawrence Wong vowed to stop firms exploiting Singapore to re-route US chips, as the city-state's probe into Megaspeed and six other entities continues; Washington has placed Megaspeed on its Entity List.",
+        "source": "SCMP",
+        "url": "https://www.scmp.com/news/asia/southeast-asia/article/3375994/singapore-reaches-out-local-firms-amid-reports-nvidia-chip-shipment-halt",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Singapore rejects US tariff findings and defends CPF as USTR proposes up to 20% levy",
+        "summary": "Responding to US Trade Representative Section 301 findings that propose tariffs of up to 20% on Singapore goods, the trade ministry said on Nov 26 it disagrees and is very disappointed. DPM Gan Kim Yong rejected US criticism of the CPF retirement-savings scheme, arguing it reflects Singapore's ageing population rather than an effort to suppress consumption; the rate would fall to 10% under a reciprocal deal, with hearings open through January.",
+        "source": "SCMP",
+        "url": "https://www.scmp.com/week-asia/politics/article/3375874/singapore-challenges-us-tariff-logic-free-trade-pact-faces-20-levy",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Owner-occupied HDB flats to get a one-off 15% property tax rebate in 2027",
+        "summary": "The Finance Ministry and IRAS announced a one-off 2027 property tax rebate of 15% for owner-occupied HDB flats and 10%, capped at S$100, for owner-occupied private homes. After the rebate, owners of three-room and larger HDB flats face an average increase of about S$2 to S$4 a month, while one- and two-room owner-occupiers continue to pay no property tax. Bills are due by 31 January 2027.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/11/property-tax-rebate-2027/",
+        "date": "Nov 23",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Singapore lifts its import ban on poultry and eggs from China's Hainan province",
+        "summary": "Singapore lifted its ban on poultry and eggs from Hainan, making it the first Chinese province approved to export frozen and chilled poultry and shell eggs to the city-state. The move widens Singapore's food-import sources.",
+        "source": "SCMP",
+        "url": "https://www.scmp.com/week-asia/lifestyle-culture/article/3375995/singapore-lifts-ban-hainan-goose-can-chefs-match-hong-kongs-gold-standard",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "title": "🇮🇳 India",
+    "color": "#e67e22",
+    "items": [
+      {
+        "headline": "Update: Cabinet clears revised bills to expand Parliament ahead of Nov 30 special session",
+        "summary": "The Union Cabinet on Nov 27 approved a revised Constitution (132nd Amendment) Bill and a new Delimitation (Second) Bill proposing a uniform roughly 50% increase in Lok Sabha and state-assembly seats, with inter-state representation shares frozen until 2051 to address southern states' objections. A special session of Parliament runs Nov 30 to Dec 3; as constitutional amendments, the bills need a two-thirds majority in both houses.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-27/modi-s-government-to-revive-plan-to-expand-india-s-parliament",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": "Opposition-leaning commentary casts the expansion as gerrymandering, while the government frames the uniform 50% increase and frozen state shares as preserving proportional representation."
+      },
+      {
+        "headline": "US proposes a 17% tariff on Indian goods with a trade deal, up to 25% without",
+        "summary": "The US Trade Representative has proposed a 17% tariff on Indian goods if New Delhi finalises a trade pact, versus up to 25% under Section 301 investigations without one. Commerce Minister Piyush Goyal has said talks are close to concluding, and Prime Minister Narendra Modi and President Trump could meet at the December G20 in Florida.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/26/trump-us-tariff-india-trade.html",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Finance ministry flags robust growth but warns on inflation and Middle East risks",
+        "summary": "India's finance ministry monthly economic review, released Nov 28, said domestic activity should sustain its momentum into the fiscal third quarter on robust consumption and a gradual pickup in private investment, while flagging inflation, El Nino and Middle East tensions as downside risks. Official July-September GDP data is due Nov 30.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-28/india-sees-robust-growth-momentum-flags-el-nino-mideast-risks",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Modi criticises India Inc for weak investment despite tax cuts",
+        "summary": "Prime Minister Narendra Modi publicly criticised businesses for not investing or raising wages despite tax incentives, remarks that highlight soft private investment beneath India's headline growth figures.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-26/modi-s-criticism-of-india-inc-puts-weak-investment-in-focus",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "uk",
+    "title": "🇬🇧 UK News",
+    "color": "#3949ab",
+    "items": [
+      {
+        "headline": "Poundland collapses into administration, putting about 12,000 jobs at risk",
+        "summary": "Discount chain Poundland entered administration on Nov 25 after its owner Gordon Brothers failed to find a buyer, with restructuring firm AlixPartners appointed and about 12,000 jobs across roughly 600 stores at risk. Stores continue trading while administrators seek a sale of all or part of the business.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-25/poundland-collapses-after-rescue-talks-fail-12-000-jobs-at-risk",
+        "date": "Nov 25",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "UK household energy bills jump 26% as the war deepens the cost-of-living squeeze",
+        "summary": "British household energy bills rose about 26% as the US-Iran conflict kept wholesale gas and fuel prices high, intensifying a renewed cost-of-living squeeze. The jump compounds UK inflation that reached a one-year high of 3.6% in October.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-25/uk-energy-bills-rise-26-with-war-fueling-cost-of-living-squeeze",
+        "date": "Nov 25",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Young Britons not in work or education fall to 959,000",
+        "summary": "The number of 16-to-24-year-olds in the UK not in employment, education or training fell to 959,000 in the third quarter, down 22,000 on the previous quarter, though still above year-earlier levels. A government-commissioned review urged more upfront spending on youth employment support.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-26/number-of-young-brits-not-in-work-or-education-falls-to-959-000",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "UK explores a free trade deal with Thailand under PM Burnham",
+        "summary": "Britain is exploring a free trade agreement with Thailand, its first new trade negotiation under Prime Minister Andy Burnham, with a public consultation opening this week. The government is pursuing bilateral deals while ruling out automatic alignment with EU financial-services rules.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-23/burnham-s-uk-government-explores-free-trade-deal-with-thailand",
+        "date": "Nov 23",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "title": "🌍 Global / Geopolitics",
+    "color": "#2980b9",
+    "items": [
+      {
+        "headline": "Two MSF staff killed in an Israeli strike on a marked Gaza City clinic",
+        "summary": "An Israeli strike on Nov 27 near a Doctors Without Borders (MSF) clinic in Gaza City killed two men MSF says were unarmed watchmen, bringing the group's staff death toll in the war to 17. MSF called it a direct hit on a clearly logo-marked, de-conflicted site and suspended the clinic's services; the Israeli military said the two were Hamas operatives but gave no evidence.",
+        "source": "CNN",
+        "url": "https://www.cnn.com/2026/11/28/middleeast/msf-gaza-israel-deaths-intl",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": "Accounts of the two men diverge sharply: MSF and relatives say they were unarmed watchmen in marked uniforms, while the Israeli military asserts, without evidence, that they were Hamas operatives."
+      },
+      {
+        "headline": "Putin commissions the nuclear submarine Perm, which Russia calls its first to carry Zircon missiles",
+        "summary": "At a flag-raising ceremony at the Sevmash shipyard in Severodvinsk on Nov 27, President Vladimir Putin marked the transfer of the nuclear-powered submarine Perm to the navy, which the Kremlin says is the first submarine to carry Zircon hypersonic missiles as standard armament. Putin said five more missile-carrying submarines would join the fleet by 2030.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/27/putin-unveils-new-russian-nuclear-powered-submarine-with-hypersonic-weapons",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "DR Congo's Ebola outbreak passes 12,000 cases as fighting forces responders to evacuate",
+        "summary": "Congolese government data reported on Nov 26 put the Bundibugyo-virus Ebola outbreak at 12,021 confirmed cases and 5,904 deaths, the country's deadliest such outbreak. Army-rebel fighting in the east forced the evacuation of about a dozen people, including two WHO staff, from a hospital in Akwe after three days trapped amid crossfire; there is no approved vaccine or treatment for this species.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/26/dr-congo-ebola-cases-surpass-12000-as-fighting-disrupts-response-in-east",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "International tribunal rejects Argentina's bid to halt UK oil drilling near the Falklands",
+        "summary": "The International Tribunal for the Law of the Sea rejected, by 18 votes to 3, Argentina's request for provisional measures to suspend the UK-authorised Sea Lion oil project north of the Falkland Islands. The tribunal said the ruling does not prejudge the underlying sovereignty dispute; Argentine President Javier Milei said the decision was not the final word.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/28/court-rejects-argentinas-request-to-stop-uk-oil-activity-near-falklands",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Oil traffic through the Strait of Hormuz falls about 40% as Iran attacks tankers",
+        "summary": "Al Jazeera reported that shipping through the Strait of Hormuz is down roughly 40% as Iran's Revolutionary Guard escalates attacks on tankers and the US tightens a naval blockade of Iranian ports. Iran says it will keep the strait closed until the blockade is lifted; US Central Command says primary transit routes remain open.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/24/hormuz-oil-traffic-is-down-40-percent-are-irans-tanker-attacks-working",
+        "date": "Nov 24",
+        "spectrum": null,
+        "bias": "The cause of the tanker blasts is disputed: Iran's Revolutionary Guard says ships are striking naval mines, while US Central Command calls the mine claims false and says primary routes are cleared."
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "💻 Tech & AI",
+    "color": "#27ae60",
+    "items": [
+      {
+        "headline": "OpenAI countersues Apple, accusing it of unlawfully pressuring suppliers",
+        "summary": "OpenAI filed counterclaims on Nov 27 in federal court in San Jose, responding to Apple's July trade-secrets suit. OpenAI alleges Apple pressured hardware suppliers not to work with it as OpenAI enters consumer hardware, and used broad employment restrictions to limit its access to engineers. Apple called the filing a transparent attempt to distract from the substance of its lawsuit.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Musk says Google wants to rent more computing capacity from SpaceX",
+        "summary": "In a post on X on Nov 28, Elon Musk said Google has expressed interest in renting more computing capacity from SpaceX, without giving details. It builds on a June deal under which Google pays SpaceX about $920 million a month for roughly 110,000 Nvidia GPUs, running from October 2026 through June 2029.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/28/musk-says-google-wants-to-rent-more-computing-capacity-from-spacex.html",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Amazon to buy Decart's AI chip-optimisation technology for about $7.5bn",
+        "summary": "Amazon is acquiring the technology and founding team behind Israeli startup Decart's optimisation stack, reportedly for about $7.5 billion, to help AI models run more efficiently and to boost its Trainium chips, which it plans to sell externally for the first time late in 2027. Anthropic had conducted due diligence but walked away.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/",
+        "date": "Nov 23",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Amazon and Meta in talks to end Amazon's block on Meta's Muse shopping agent",
+        "summary": "Amazon, which began blocking Meta's Muse AI shopping agent from its retail site in September, is reportedly in talks with Meta to lift the restriction, with how search results and ads are handled still unresolved. It is part of a wider standoff as retailers move to restrict third-party AI shopping agents.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/",
+        "date": "Nov 25",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "biz",
+    "title": "📈 Business & Markets",
+    "color": "#8e44ad",
+    "items": [
+      {
+        "headline": "Brent crude posts its first weekly gain of November on Hormuz supply fears",
+        "summary": "Brent crude settled around $95.44 a barrel on Nov 27, down 1.2% on the day but up about 3% on the week, its first weekly gain of November, as Iranian attacks on Hormuz shipping and Houthi strikes on Saudi energy sites stoked supply fears. WTI traded near $85.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/27/brent-oil-wti-hormuz-middle-east.html",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "China stocks post their best day since 2024 as industrial profits jump 20.1%",
+        "summary": "China's CSI 300 rose more than 4% on Nov 27 to close at 4,063.06, its best day in over two years, after the State Council reaffirmed market support and the semiconductor index jumped 17.4%. October industrial profits rose 20.1% year-on-year, the fastest in five months, led by AI-linked electronics.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Tokyo inflation accelerates, cementing bets on a December Bank of Japan hike",
+        "summary": "Tokyo core inflation accelerated to about 2.9% in late November, near its highest since mid-2025, strengthening the case for a Bank of Japan rate increase in December; markets price roughly a 72% to 76% chance of a 25 basis-point hike. The BOJ held its policy rate at 1.25% in late October.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-26/tokyo-inflation-accelerates-keeping-boj-wary-of-price-pressure",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Rupee hits an eight-month high as record foreign inflows set India apart from the AI selloff",
+        "summary": "The Indian rupee climbed to an eight-month high as global funds bought a record roughly $14.7 billion of Indian equities on a net basis in November, with the Nifty 50 up nearly 2% on the day as India stood out while the global AI trade sold off. Analysts cited lower oil prices and shifting risk sentiment.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/newsletters/2026-11-26/rupee-hits-8-month-high-as-india-november-stock-inflows-reach-14-7-billion",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Bitcoin slips back below $60,000 even as Wall Street rallies",
+        "summary": "Bitcoin rose as much as 2.3% past $62,000 on Nov 27 before reversing to trade around $59,900, even as the S&P 500 jumped 1.6%. The token has fallen for seven straight weeks, its longest losing streak since the 2022 Terra-Luna collapse, with US spot bitcoin ETFs shedding about $1.8 billion last week.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-27/bitcoin-bounces-as-optimism-returns-to-markets-after-holiday",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "🎾🏏🏎️ Sports",
+    "color": "#c0392b",
+    "items": [
+      {
+        "headline": "🏎️ Russell takes Qatar GP pole as Mercedes lock out the front row at Lusail",
+        "summary": "George Russell topped qualifying at the Lusail International Circuit on Nov 28 with a 1:21.695, beating Mercedes team-mate Kimi Antonelli by 0.128 seconds to complete a front-row lockout, with Lando Norris third. The Qatar Grand Prix, the season's penultimate round, is run on Nov 29.",
+        "source": "Formula1.com",
+        "url": "https://www.formula1.com/en/latest/article/russell-seizes-pole-position-for-qatar-grand-prix-ahead-of-antonelli-and-norris.35eDWSp6CLyv0Nmq5zxhXi",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Spain beat Great Britain 2-0 to reach the Davis Cup final",
+        "summary": "In the Bologna semi-final on Nov 28, Rafael Jodar beat Cameron Norrie 6-2, 7-5 and Carlos Alcaraz beat Arthur Fery 6-2, 6-1 to send Spain into the final against Italy, with the doubles not required. Spain are chasing their first Davis Cup title since 2019.",
+        "source": "daviscup.com",
+        "url": "https://www.daviscup.com/en/news/great-britain-v-spain-sf-recap",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Italy edge Czechia 2-1 to reach a fourth straight Davis Cup final",
+        "summary": "In the Bologna semi-final on Nov 27, Lorenzo Musetti and Andrea Vavassori won the decisive doubles 3-6, 6-1, 7-6(4) after Jiri Lehecka beat Flavio Cobolli and Musetti beat Jakub Mensik. Italy, without the injured Jannik Sinner, reached a record-extending fourth consecutive final.",
+        "source": "ESPN",
+        "url": "https://www.espn.com/tennis/story/_/id/50618699/italy-advances-davis-cup-final-win-czech-republic",
+        "date": "Nov 27",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏏 India collapse to 116-6 after New Zealand make 356 on day two in Christchurch",
+        "summary": "At Hagley Oval on Nov 28, New Zealand were bowled out for 356, with Tom Blundell top-scoring on 89, before India slumped to 116-6 at stumps on day two, trailing by 240. Akash Deep took 5-99, while Matt Henry bowled Yashasvi Jaiswal for a duck and KL Rahul made 25.",
+        "source": "ESPNcricinfo",
+        "url": "https://www.cricinfo.com/series/india-in-new-zealand-2026-27-1539421/new-zealand-vs-india-2nd-test-1539443/match-report",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "title": "🔬 Other Miscellaneous News",
+    "color": "#1abc9c",
+    "items": [
+      {
+        "headline": "Tobacco relative engineered to make the cancer drug paclitaxel",
+        "summary": "A University of Copenhagen-led team reconstructed the full paclitaxel (Taxol) biosynthetic pathway in the plant Nicotiana benthamiana using more than 20 yew-tree genes, raising yield more than 500-fold to about 61 micrograms per gram of dried material. The proof-of-concept, published in Nature Chemical Biology, points to cheaper, more sustainable production of the widely used chemotherapy drug.",
+        "source": "Nature",
+        "url": "https://www.nature.com/articles/d41586-026-03801-w",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "A synthetic 'molecular glue' stabilises chromosomes in the eggs of ageing mice",
+        "summary": "A Max Planck team led by Melina Schuh built TALhesin, a synthetic stand-in for cohesin, the protein that holds chromosomes together and declines with age. Injected as mRNA into the eggs of 17-month-old mice, it raised the share of eggs free of premature chromosome-separation errors from 46.7% to 74.1%, near young-mouse levels; the approach has been adapted to human chromosomes.",
+        "source": "Nature",
+        "url": "https://www.nature.com/articles/d41586-026-03874-7",
+        "date": "Nov 26",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Slime moulds build transport networks that rival human engineers'",
+        "summary": "Scientific American reported that Physarum slime moulds, grown over food sources arranged like cities, build efficient transport networks resembling the Tokyo rail system, solving optimisation problems at least as hard as NP-complete ones while balancing efficiency, fault tolerance and cost.",
+        "source": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/slime-molds-beat-mathematicians-at-complex-problems/",
+        "date": "Nov 24",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": "✦ Fun Fact",
+    "color": "#27ae60",
+    "custom": "fun"
+  },
+  {
+    "id": "puzzle",
+    "title": "🧩 Puzzle",
+    "color": "#e67e22",
+    "custom": "puzzle"
+  },
+  {
+    "id": "wpuzzle",
+    "title": "🔤 Word Puzzles",
+    "color": "#16a085",
+    "custom": "wpuzzle"
+  }
+];
+
+const FUN_FACT = {
+  "text": "Of the world's lakes larger than 0.1 square kilometres, roughly 62 per cent lie within Canada — close to 900,000 of them, far more than in any other country. The count is a legacy of the last Ice Age, when retreating glaciers gouged out millions of basins that later filled with meltwater.",
+  "tag": "Category · Geography"
+};
+
+const PUZZLE = {
+  "type": "Lateral Thinking",
+  "title": "The Unopened Package",
+  "how": "Ask what the package was for, not what was in it, and work backwards from how someone ends up alone in an open field.",
+  "question": "A man is found dead in the middle of a large open field. He is lying beside a single unopened package. There are no other people, no animals, and no buildings anywhere near him, and there are no marks or tracks on the ground around the body.\n\nHow did he die?",
+  "answer": "He had jumped from an aeroplane, and the unopened package was his parachute, which failed to open.\n\nThe clue is the absence of any tracks or nearby structures: he could not have walked or driven to the middle of the field, so he must have arrived from above."
+};
+
+const WORD_PUZZLE = {
+  "type": "Spelling Bee",
+  "title": "Castle Keep",
+  "how": "Every word must use the centre letter and only the seven given letters; letters may repeat. Hunt for the word that uses all seven.",
+  "question": "Centre letter: T (must appear in every word)\nAll seven letters:  A  C  D  E  I  L  T\n\nRules: build words of four or more letters. Every word must contain T. Letters may be reused. At least one pangram uses all seven letters.\n\nGoal: find 12 or more words, including the pangram.",
+  "answer": "Pangrams (use all seven letters): DIALECT and CITADEL.\n\nOther valid words (four or more letters, each containing T):\nTALE · TEAL · LATE · DATE · TILE · TIDE · TIED · TACT · TALC · TACIT · ATTIC · CADET · CITED · EDICT · TIDAL · TILDE · DETAIL · DILATE · TACTILE · LATTICE · ELICIT · DICTATE · DIALECTIC.\n\nAny four-plus-letter word built only from A, C, D, E, I, L, T and containing T counts, so more are possible."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

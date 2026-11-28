@@ -4817,3 +4817,36 @@ is empty until the first run.
 2026-11-28	Europe's BepiColombo settles into orbit around Mercury despite a thruster glitch	79ebf500	bepicolombo,mercury,esa,jaxa
 2026-11-28	Tau-targeting Alzheimer's therapy reports slower decline in a phase 2 trial	4e17e904	alzheimer,diranersen,tau,clinical trial
 2026-11-28	A dark-matter telescope turns up an unexpected find: Euclid's first comet	dc20abb1	euclid,comet,esa,dark matter
+2026-11-29	Singapore reaches out to firms hit by Nvidia chip-shipment halt as Megaspeed probe widens	4bd6d609	singapore,nvidia,megaspeed,chip exports,gan kim yong
+2026-11-29	Update: Singapore rejects US tariff findings and defends CPF as USTR proposes up to 20% levy	3f2f011e	singapore,united states,ustr,tariffs,cpf
+2026-11-29	Owner-occupied HDB flats to get a one-off 15% property tax rebate in 2027	b66c3346	singapore,iras,property tax,hdb,rebate
+2026-11-29	Singapore lifts its import ban on poultry and eggs from China's Hainan province	b8c3a5a9	singapore,hainan,poultry,eggs,import ban
+2026-11-29	Update: Cabinet clears revised bills to expand Parliament ahead of Nov 30 special session	9b533a4d	india,parliament,delimitation,constitution amendment,lok sabha
+2026-11-29	US proposes a 17% tariff on Indian goods with a trade deal, up to 25% without	94a03153	india,united states,tariffs,piyush goyal,trade deal
+2026-11-29	Finance ministry flags robust growth but warns on inflation and Middle East risks	2ebf1afa	india,finance ministry,gdp,economy,review
+2026-11-29	Modi criticises India Inc for weak investment despite tax cuts	852c9d4b	india,narendra modi,private investment,business,tax
+2026-11-29	Poundland collapses into administration, putting about 12,000 jobs at risk	7b38ca4a	uk,poundland,administration,gordon brothers,jobs
+2026-11-29	UK household energy bills jump 26% as the war deepens the cost-of-living squeeze	b67260cc	uk,energy bills,inflation,cost of living
+2026-11-29	Young Britons not in work or education fall to 959,000	6682b2e3	uk,youth unemployment,neet,labour market
+2026-11-29	UK explores a free trade deal with Thailand under PM Burnham	e7ebb482	uk,thailand,free trade,burnham,trade
+2026-11-29	Two MSF staff killed in an Israeli strike on a marked Gaza City clinic	89a21ade	gaza,israel,msf,strike,ceasefire
+2026-11-29	Putin commissions the nuclear submarine Perm, which Russia calls its first to carry Zircon missiles	6b9f9d4c	russia,putin,submarine perm,zircon,navy
+2026-11-29	DR Congo's Ebola outbreak passes 12,000 cases as fighting forces responders to evacuate	41902d3e	dr congo,ebola,bundibugyo,who,ituri
+2026-11-29	International tribunal rejects Argentina's bid to halt UK oil drilling near the Falklands	6c655b60	falklands,argentina,united kingdom,itlos,sea lion
+2026-11-29	Oil traffic through the Strait of Hormuz falls about 40% as Iran attacks tankers	858c6743	iran,strait of hormuz,oil,us blockade,tankers
+2026-11-29	OpenAI countersues Apple, accusing it of unlawfully pressuring suppliers	c8f28a00	openai,apple,lawsuit,suppliers,hardware
+2026-11-29	Musk says Google wants to rent more computing capacity from SpaceX	35d69de9	elon musk,google,spacex,compute,gpus
+2026-11-29	Amazon to buy Decart's AI chip-optimisation technology for about $7.5bn	4d11d464	amazon,decart,trainium,acquisition,ai chips
+2026-11-29	Amazon and Meta in talks to end Amazon's block on Meta's Muse shopping agent	1538a810	amazon,meta,muse,ai agents,retail
+2026-11-29	Brent crude posts its first weekly gain of November on Hormuz supply fears	cb21e98d	brent crude,oil,hormuz,markets,supply
+2026-11-29	China stocks post their best day since 2024 as industrial profits jump 20.1%	cb97980f	china,csi 300,industrial profits,stocks,semiconductors
+2026-11-29	Tokyo inflation accelerates, cementing bets on a December Bank of Japan hike	d79850ce	japan,tokyo inflation,bank of japan,rate hike
+2026-11-29	Rupee hits an eight-month high as record foreign inflows set India apart from the AI selloff	1534a10a	india,rupee,foreign inflows,nifty 50,markets
+2026-11-29	Bitcoin slips back below $60,000 even as Wall Street rallies	f2577f95	bitcoin,crypto,etfs,markets,selloff
+2026-11-29	🏎️ Russell takes Qatar GP pole as Mercedes lock out the front row at Lusail	134e6f4e	formula 1,qatar grand prix,russell,antonelli,qualifying
+2026-11-29	🎾 Spain beat Great Britain 2-0 to reach the Davis Cup final	55f93d6e	davis cup,spain,great britain,alcaraz,bologna
+2026-11-29	🎾 Italy edge Czechia 2-1 to reach a fourth straight Davis Cup final	a224a94d	davis cup,italy,czechia,musetti,bologna
+2026-11-29	🏏 India collapse to 116-6 after New Zealand make 356 on day two in Christchurch	ea01c302	india,new zealand,christchurch,akash deep,test
+2026-11-29	Tobacco relative engineered to make the cancer drug paclitaxel	ec037d2c	paclitaxel,taxol,copenhagen,biosynthesis,chemotherapy
+2026-11-29	A synthetic 'molecular glue' stabilises chromosomes in the eggs of ageing mice	419df3e0	cohesin,talhesin,eggs,fertility,max planck
+2026-11-29	Slime moulds build transport networks that rival human engineers'	7731beb4	slime mould,physarum,networks,optimisation,tokyo
