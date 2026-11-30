@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Tue, 1 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Tuesday, 1 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Tuesday, 1 December 2026 · 🔍 34 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  {
+    "id": "sg",
+    "title": "🇸🇬 Singapore",
+    "color": "#e74c3c",
+    "items": [
+      {
+        "headline": "Update: PM Wong calls US tariff findings 'misguided and wrong' as Singapore vows to contest",
+        "summary": "In a video message on 30 November, Prime Minister Lawrence Wong rejected the US Trade Representative's findings as 'misguided and wrong' and said Singapore would vigorously contest a proposed tariff of up to 20%. Deputy Prime Minister Gan Kim Yong said the measure would lift Singapore's effective US tariff rate from 7.8% to 10.3% and hit about S$9.4 billion of exports.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/11/us-tariffs-singapore-pm-wong-transcript/",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Wong pledges to stop firms 'exploiting' Singapore to re-route US AI chips",
+        "summary": "PM Wong said Singapore is cooperating with Washington to curb companies diverting American AI chips through the city-state, after the US added Megaspeed and six other firms from Singapore, Malaysia and Thailand to its Entity List. Washington is separately studying a rule that would require licences for advanced-semiconductor exports to Singapore and four other countries.",
+        "source": "SCMP",
+        "url": "https://www.scmp.com/news/asia/southeast-asia/article/3375560/pm-wong-vows-stop-firms-exploiting-singapore-ai-chip-re-routing",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Johor-Singapore Special Economic Zone blueprint to launch in December",
+        "summary": "Singapore and Malaysia will unveil the detailed blueprint for the Johor-Singapore Special Economic Zone in December 2026, with Prime Minister Wong and Malaysian counterpart Anwar Ibrahim set to launch it. The zone aims to deepen cross-border investment, manufacturing and talent flows across the Causeway.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/11/johor-spore-special-economic-zone-launch/",
+        "date": "Nov 2026",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Singapore and Australia widen supply pact to cover food and semiconductors",
+        "summary": "Singapore and Australia extended their essential-goods memorandum of understanding beyond petroleum and liquefied natural gas to include food and semiconductors, agreed at a leaders' retreat. The move is intended to shore up supply-chain resilience amid tightening global trade and export controls.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/11/singapore-australia-leaders-retreat-essential-goods-mou/",
+        "date": "Nov 2026",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "title": "🇮🇳 India",
+    "color": "#e67e22",
+    "items": [
+      {
+        "headline": "India's economy grows 7.9% in July-September, beating forecasts",
+        "summary": "India's GDP expanded 7.9% year-on-year in the July-September quarter (Q2 FY27), official data showed on 30 November, topping the 7.7% consensus and the Reserve Bank's 7.2% projection and quickening from 7.8% the previous quarter. Nominal GDP rose 12.5%, led by financial, real-estate and professional services and manufacturing; private consumption grew 7.1%.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Modi government introduces Parliament-expansion bills as vote nears",
+        "summary": "At a special four-day sitting that opened on 30 November, the Modi government introduced the Constitution (132nd Amendment) Bill to raise the Lok Sabha's strength by half and redraw constituencies, alongside a measure reserving a third of seats for women, with a vote expected as soon as 1 December. The government says it is confident of the 360 votes needed; Congress leader Rahul Gandhi called the plan 'the death of Indian democracy.'",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/30/modi-government-advances-bid-to-expand-parliament-set-quota-for-women",
+        "date": "Nov 30",
+        "spectrum": {
+          "left": "Opposition and Congress leaders cast the redraw as gerrymandering that would weaken southern states and erode democratic checks.",
+          "center": "Commentators note it would be India's first major delimitation since 1976 and pairs seat expansion with a long-promised women's quota.",
+          "right": "The government frames the expansion as overdue democratic representation for a growing population and a step toward women's empowerment."
+        },
+        "bias": null
+      },
+      {
+        "headline": "Indian stocks cap best month since 1999 as rate-hike bets build",
+        "summary": "The Nifty 50 rose 2.1% on 30 November to a roughly 13% monthly gain, its biggest outperformance of regional peers since 1999, as record foreign inflows of about $14.7 billion in November drove the rupee to an eight-month high. Attention now turns to the Reserve Bank's policy decision later this week, where more analysts now expect a 50-basis-point hike rather than 25.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/indian-stocks-outperform-asian-rivals-by-most-since-1999",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Trump praises Modi on India's economy as the two push for a trade deal",
+        "summary": "US President Donald Trump publicly praised Prime Minister Narendra Modi over India's growth, a year after calling its economy 'dead,' as both sides press to conclude a bilateral trade agreement. Washington has proposed a 17% tariff on Indian goods with a deal, rising to 25% without one; India's commerce ministry says it remains committed to an early conclusion.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "uk",
+    "title": "🇬🇧 UK News",
+    "color": "#3949ab",
+    "items": [
+      {
+        "headline": "Burnham confirms AI-assisted cyberattack hit UK systems, pushes global AI guardrails",
+        "summary": "Prime Minister Andy Burnham told a Commons committee on 30 November that a cyberattack which took some government systems offline had been facilitated by AI, and said Britain would use its G20 presidency next year to seek a global deal on AI guardrails. Anthropic chief executive Dario Amodei publicly backed the push.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/burnham-seeks-urgent-global-guardrails-on-ai-after-cyber-attack",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Burnham's openness to a new EU referendum catches his cabinet off guard",
+        "summary": "Bloomberg reported that Prime Minister Burnham's suggestion of a possible fresh referendum on Britain's EU relationship surprised members of his own cabinet, exposing divisions weeks after a UK-EU 'reset' deal. Burnham has said it would be 'unthinkable' to rejoin the bloc without a public vote.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-24/burnham-backing-for-possible-new-eu-referendum-surprised-cabinet",
+        "date": "Nov 24",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Housebuilder Vistry crashes nearly 70% in its biggest one-day fall",
+        "summary": "Shares in housebuilder Vistry plunged almost 70% on 30 November, their largest single-day drop on record, even as the broader FTSE 100 joined a global rally and UK mortgage approvals unexpectedly rose in October. The collapse marked one of the worst days for a London-listed blue-chip in years.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/live-blog/2026-11-30/ftse-100-live-updates-pound-gilts-oil-prices-ai-stocks-gbp-what-s-moving-uk-markets-right-now-markets-today",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "London Stock Exchange chief urges government to act to bolster UK stocks",
+        "summary": "The head of the London Stock Exchange called on the UK government to do more to support domestic equities, warning that London risks losing listings and liquidity to rival financial centres. The appeal came amid renewed debate over the competitiveness of Britain's capital markets.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/london-bourse-chief-calls-on-government-to-bolster-uk-stocks",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "title": "🌍 Global / Geopolitics",
+    "color": "#2980b9",
+    "items": [
+      {
+        "headline": "Zelensky offers a ceasefire along the current front line; Russia refuses to pause",
+        "summary": "President Volodymyr Zelensky said on 29 November that Ukraine is ready for a ceasefire along the current front line to open US-mediated talks, calling it a 'very big compromise' while insisting Kyiv will not recognise Russia's annexation of occupied land. The Kremlin rejected a temporary truce, with spokesman Dmitry Peskov saying Moscow wants a lasting settlement on its terms, not a pause that lets Ukraine regroup.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/11/30/ukraine-says-it-is-ready-to-compromise-but-russias-putin-is-not",
+        "date": "Nov 30",
+        "spectrum": {
+          "left": "Framed as Kyiv making a painful but necessary concession that deserves firm Western security guarantees in return.",
+          "center": "Cast as a diplomatic opening that still founders on Russia's refusal to halt fighting before its wider demands are met.",
+          "right": "Presented as pressure on Ukraine to accept a US-brokered deal, with Moscow holding the leverage on the battlefield."
+        },
+        "bias": null
+      },
+      {
+        "headline": "Spain's conservatives win election but need the far-right Vox to govern",
+        "summary": "Spain's conservative People's Party won the most seats in the 29 November general election but fell short of a majority, leaving the far-right Vox as kingmaker after it surged to about 52 seats. Prime Minister Pedro Sanchez conceded defeat after eight years in power, calling it 'a sad night,' as turnout reached roughly 79%, the highest since Spain's return to democracy.",
+        "source": "CNN",
+        "url": "https://edition.cnn.com/2026/11/29/europe/spain-election-results-sanchez-intl",
+        "date": "Nov 29",
+        "spectrum": {
+          "left": "Warns that handing Vox leverage over government normalises the far right and threatens social and regional protections.",
+          "center": "Reads the result as voter fatigue with Sanchez after eight years, with coalition arithmetic now the open question.",
+          "right": "Hails a mandate for change, with Donald Trump calling the outcome 'great news' for Spain."
+        },
+        "bias": null
+      },
+      {
+        "headline": "Israel approves an initial deployment of an international stabilisation force for Gaza",
+        "summary": "Board of Peace envoy Nickolay Mladenov told the UN Security Council on 30 November that Israel had signed a status-of-forces agreement allowing an initial deployment of the International Stabilisation Force in Gaza, with troop-contribution deals concluded with Morocco, Kosovo and Albania. He urged Israel to halt strikes that do not meet an immediate threat, as Hamas continues to reject calls to disarm.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/11/30/kosovo-albania-and-morocco-sign-onto-board-of-peace-gaza-force",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: DR Congo's Ebola deaths pass 6,000 in the country's worst outbreak",
+        "summary": "Government data put the death toll in the Democratic Republic of Congo's Ebola epidemic at 6,025 on 29 November, from 12,254 confirmed infections across eight provinces. Al Jazeera reports it is the country's deadliest Ebola outbreak on record, and the Africa CDC calls it the most geographically widespread in the continent's history.",
+        "source": "Al Jazeera",
+        "url": "https://aljazeera.com/news/2026/11/29/ebola-deaths-surpass-6000-in-dr-congos-worst-outbreak",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "💻 Tech & AI",
+    "color": "#27ae60",
+    "items": [
+      {
+        "headline": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+        "summary": "Anthropic pushed back pre-training of its next model from November to January, by at least six weeks, citing safety and security goals, as chief executive Dario Amodei published principles for AI legislation. The company's shares closed up nearly 16% on 30 November, back above $100 for the first time since its market debut.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Nvidia tightens chip-tracking rules as Jensen Huang heads to Congress",
+        "summary": "Nvidia expanded its export-control and compliance program on 30 November, requiring non-US 'neocloud' providers to use its Fleet Intelligence tool to track and verify chip identity, a move aimed at smuggling and diversion. The step came as chief executive Jensen Huang travelled to Washington to face lawmakers over sales to China.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google",
+        "summary": "AWS unveiled AI-native document, spreadsheet and presentation apps within its Quick workspace, taking direct aim at Microsoft 365 and Google Workspace. Quick Docs enters preview in December, with Quick Sheets and Quick Slides to follow in January 2027; pricing for AWS Quick starts at $20 per user a month.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Apple is building an AI agent that can operate a Mac, report says",
+        "summary": "Apple is developing an in-house AI agent able to use a Mac's apps and websites on a user's behalf, according to Bloomberg, though the work is said to remain in early stages. The company has reportedly eyed launching such a service as soon as late 2027 as it races to catch rivals in agentic AI.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/",
+        "date": "Nov 19",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "biz",
+    "title": "📈 Business & Markets",
+    "color": "#8e44ad",
+    "items": [
+      {
+        "headline": "OPEC+ delays 2027 output decisions and keeps quotas flat for early next year",
+        "summary": "At a ministerial meeting on 29 November, OPEC+ postponed decisions on 2027 production quotas and its capacity review after Iraq contested the findings, leaving current output targets unchanged through the first quarter of 2027. The group plans to set targets for the following period at its June 2027 meeting, or earlier if conditions allow.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-29/opec-to-keep-output-quotas-flat-in-first-quarter-delegates-say",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Wall Street ends a bruising November in correction territory despite a late rebound",
+        "summary": "US stocks closed modestly higher on 30 November, with the S&P 500 at 7,344.73, the Nasdaq at 24,479.21 and the Dow at 50,823.73, but all three finished November lower after dipping more than 10% below their records during the month. Last week's rally gave the Dow its biggest weekly gain since October 2022.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Asian markets rally as South Korea's Kospi jumps 6.2%",
+        "summary": "The Kospi surged 6.21% to 5,221.17 on 30 November after South Korean authorities and major financial institutions agreed to expand the country's stock-market stabilisation fund. Japan's Nikkei 225 rose 1.12% and Australia's S&P/ASX 200 added 1.08%.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "ECB's Lagarde holds to a 'measured' policy as inflation risks persist",
+        "summary": "European Central Bank President Christine Lagarde reiterated on 30 November that a measured, gradual approach to policy remains appropriate, saying inflation risks have not fully receded. Her comments signalled the ECB is in no rush to adjust rates heading into year-end.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-11-30/ecb-s-lagarde-reiterates-measured-policy-response-still-right",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "🎾🏏🏎️ Sports",
+    "color": "#c0392b",
+    "items": [
+      {
+        "headline": "🏎️ Antonelli wins the Qatar Grand Prix as debris wrecks Russell's race",
+        "summary": "Kimi Antonelli won the Qatar Grand Prix at Lusail, finishing 31.5 seconds clear of Mercedes team-mate George Russell, who led from pole until debris and a resulting pit-stop problem cost him the lead. Oscar Piastri was third ahead of Max Verstappen, with Lando Norris fifth; it was the newly crowned champion's 10th win of the season.",
+        "source": "Formula1.com",
+        "url": "https://www.formula1.com/en/latest/article/antonelli-wins-qatar-grand-prix-as-car-damage-denies-mercedes-team-mate-russell-a-shot-at-victory.61oCN0LccWDDdxuxJJo8nT",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏎️ Abu Dhabi finale set to close the 2026 season this weekend",
+        "summary": "Formula 1's season ends at Yas Marina on 6 December with the drivers' title already settled in Antonelli's favour. The remaining fight is for third in the constructors' standings, where Red Bull and McLaren arrive level on 456 points, Red Bull ahead on countback.",
+        "source": "Sky Sports",
+        "url": "https://www.skysports.com/f1/news/13617188/abu-dhabi-gp-2026-dates-schedule-weather-uk-start-time-and-how-to-watch-or-stream-f1-race-live-on-sky-sports",
+        "date": "Nov 30",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Italy beat Spain to win a fourth straight Davis Cup",
+        "summary": "Italy retained the Davis Cup in Bologna on 29 November, beating Spain 2-1 as Lorenzo Musetti and Andrea Vavassori won the deciding doubles 6-2, 7-5 over Carlos Alcaraz and Marcel Granollers. It is Italy's fourth consecutive title, achieved again without the injured Jannik Sinner.",
+        "source": "Sky Sports",
+        "url": "https://www.skysports.com/tennis/news/13618156/davis-cup-tennis-carlos-alcaraz-and-spain-defeated-by-lorenzo-musetti-and-italy-in-front-of-joyous-bologna-supporters",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Alcaraz's wait for a Davis Cup title goes on after final defeat",
+        "summary": "Carlos Alcaraz said he felt he had 'let the country down' after Spain lost the Davis Cup final to Italy, having won his singles rubber against Flavio Cobolli before falling in the decisive doubles. He had never reached a Davis Cup final before and ends 2026 still without the team title.",
+        "source": "Sky Sports",
+        "url": "https://www.skysports.com/tennis/news/13618272/carlos-alcaraz-feels-he-let-country-down-as-spain-beaten-by-perennial-champions-italy-in-davis-cup-final",
+        "date": "Nov 29",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "title": "🔬 Other Miscellaneous News",
+    "color": "#1abc9c",
+    "items": [
+      {
+        "headline": "Global temperatures briefly hit a record above 2.3C over pre-industrial levels",
+        "summary": "Preliminary Copernicus data show the daily global mean temperature reached about 2.3C above pre-industrial levels on 28 November, a record that broke one set just days earlier. Scientists caution the figure may be revised but say the readings underline how fast the climate is warming.",
+        "source": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/earth-just-shattered-a-worrying-temperature-record-mere-days-after-setting-it/",
+        "date": "Nov 28",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Astronomers watch a dying star swallow its companion in real time",
+        "summary": "For the first time, astronomers have caught a star in the act of spiralling into and engulfing a companion, a long-theorised 'common-envelope' event, after spotting the outburst (AT 2025abao) in the Andromeda galaxy. The observation, reported in Nature, offers a live view of a process thought to shape many binary-star systems.",
+        "source": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/astronomers-just-witnessed-a-dying-star-gobble-up-its-neighbor-in-real-time/",
+        "date": "Nov 19",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Hubble finds dwarf galaxies are losing most of their oxygen",
+        "summary": "Using the Hubble Space Telescope, astronomers studied 37 nearby dwarf galaxies and found they retain only a small fraction of the oxygen their stars produce, with much of it blown out by supernovae. The result, published in The Astrophysical Journal, helps explain why small galaxies are so chemically poor.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-uncovers-case-of-missing-oxygen-in-nearby-dwarf-galaxies/",
+        "date": "Nov 2026",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Experts affirm an AI-generated proof in quantum physics, stirring debate",
+        "summary": "A panel appointed by OpenAI said it had verified an AI-generated proof related to quantum Yang-Mills theory, one of the field's hardest problems, though some mathematicians criticised the vetting process as opaque. The episode has intensified debate over how AI-produced results should be checked.",
+        "source": "Scientific American",
+        "url": "https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/",
+        "date": "Nov 11",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": "✦ Fun Fact",
+    "color": "#27ae60",
+    "custom": "fun"
+  },
+  {
+    "id": "puzzle",
+    "title": "🧩 Puzzle",
+    "color": "#e67e22",
+    "custom": "puzzle"
+  },
+  {
+    "id": "wpuzzle",
+    "title": "🔤 Word Puzzles",
+    "color": "#16a085",
+    "custom": "wpuzzle"
+  }
+];
+
+const FUN_FACT = {
+  "text": "The Hundred Years&rsquo; War between England and France was neither a hundred years long nor a single war. Conventionally dated from 1337 to 1453, it actually ran for 116 years &mdash; a patchwork of separate campaigns, truces and uneasy pauses that later historians bundled under one name. The label &lsquo;Hundred Years&rsquo; War&rsquo; itself was not coined until the 19th century.",
+  "tag": "Category &middot; History"
+};
+
+const PUZZLE = {
+  "type": "Visual",
+  "title": "Opposite Faces",
+  "how": "Pick one square as the front, fold the four around it, and track where each flap lands.",
+  "question": "The six faces of a cube are shown below as an unfolded net, labelled A to F:\n\n          [ A ]\n[ B ]  [ C ]  [ D ]  [ E ]\n          [ F ]\n\nWhen the net is folded back into a cube, which face ends up opposite A, opposite B, and opposite C?",
+  "answer": "A is opposite F, B is opposite D, and C is opposite E.\n\nTake C as the front face. A folds up to become the top and F folds down to become the bottom, so A and F are opposite. B folds to the left and D to the right, so B and D are opposite. E sits at the far end of the strip and wraps around to the back, directly opposite the front, so C and E are opposite."
+};
+
+const WORD_PUZZLE = {
+  "type": "Connections",
+  "title": "Mixed Company",
+  "how": "Sort the 16 words into four groups of four by a hidden link &mdash; and watch the words that tempt more than one group.",
+  "question": "Put these 16 words into four groups of four:\n\nPOLAR &middot; TOUCH &middot; WALL &middot; BRAIN\nBROWN &middot; SMOKE &middot; MAY &middot; SAND\nPANDA &middot; SUN &middot; WILD &middot; THUNDER\nSLOTH &middot; SPLASH &middot; CORN &middot; SNOW\n\nEach group shares a hidden connection. One word looks like it could fit three different groups.",
+  "answer": "Types of BEAR: POLAR, BROWN, PANDA, SLOTH\n___ SCREEN: TOUCH, SMOKE, SUN, SPLASH\n___ FLOWER: WALL, MAY, WILD, CORN\n___ STORM: BRAIN, SAND, THUNDER, SNOW\n\nSUN is the trap: sunflower, sun bear and sunscreen all exist, but the flower and bear groups are already full, so SUN must complete SCREEN (sunscreen)."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

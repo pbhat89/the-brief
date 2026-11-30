@@ -4850,3 +4850,35 @@ is empty until the first run.
 2026-11-29	Tobacco relative engineered to make the cancer drug paclitaxel	ec037d2c	paclitaxel,taxol,copenhagen,biosynthesis,chemotherapy
 2026-11-29	A synthetic 'molecular glue' stabilises chromosomes in the eggs of ageing mice	419df3e0	cohesin,talhesin,eggs,fertility,max planck
 2026-11-29	Slime moulds build transport networks that rival human engineers'	7731beb4	slime mould,physarum,networks,optimisation,tokyo
+2026-12-01	Update: PM Wong calls US tariff findings 'misguided and wrong' as Singapore vows to contest	50dcdcd7	singapore,united states,ustr,tariffs,lawrence wong
+2026-12-01	Wong pledges to stop firms 'exploiting' Singapore to re-route US AI chips	86233155	singapore,megaspeed,nvidia,chip exports,entity list
+2026-12-01	Johor-Singapore Special Economic Zone blueprint to launch in December	bcc0d6e9	singapore,malaysia,johor,special economic zone,anwar ibrahim
+2026-12-01	Singapore and Australia widen supply pact to cover food and semiconductors	4d0e4a18	singapore,australia,mou,supply chain,semiconductors
+2026-12-01	India's economy grows 7.9% in July-September, beating forecasts	695a62fe	india,gdp,q2 fy27,mospi,growth
+2026-12-01	Update: Modi government introduces Parliament-expansion bills as vote nears	567ca2ad	india,parliament,delimitation,constitution amendment,women quota
+2026-12-01	Indian stocks cap best month since 1999 as rate-hike bets build	25f202f1	india,nifty 50,rupee,foreign inflows,rbi
+2026-12-01	Trump praises Modi on India's economy as the two push for a trade deal	3d9ec522	india,united states,donald trump,narendra modi,trade deal
+2026-12-01	Burnham confirms AI-assisted cyberattack hit UK systems, pushes global AI guardrails	e40edfc8	united kingdom,andy burnham,ai regulation,cyberattack,g20
+2026-12-01	Burnham's openness to a new EU referendum catches his cabinet off guard	f0a485cc	united kingdom,andy burnham,eu referendum,brexit,cabinet
+2026-12-01	Housebuilder Vistry crashes nearly 70% in its biggest one-day fall	1a8f4720	united kingdom,vistry,ftse 100,housebuilder,markets
+2026-12-01	London Stock Exchange chief urges government to act to bolster UK stocks	5b48109c	united kingdom,london stock exchange,equities,listings,markets
+2026-12-01	Zelensky offers a ceasefire along the current front line; Russia refuses to pause	4ac2536e	ukraine,russia,zelensky,ceasefire,peace talks
+2026-12-01	Spain's conservatives win election but need the far-right Vox to govern	6d70c1b6	spain,election,peoples party,vox,sanchez
+2026-12-01	Israel approves an initial deployment of an international stabilisation force for Gaza	5cb1c707	gaza,israel,stabilisation force,board of peace,hamas
+2026-12-01	Update: DR Congo's Ebola deaths pass 6,000 in the country's worst outbreak	a1d36463	dr congo,ebola,who,africa cdc,outbreak
+2026-12-01	Anthropic delays its next AI model as Amodei calls for laws to slow the frontier	47722f3a	anthropic,dario amodei,ai model,regulation,shares
+2026-12-01	Nvidia tightens chip-tracking rules as Jensen Huang heads to Congress	543ca702	nvidia,jensen huang,export controls,congress,china
+2026-12-01	Amazon launches AI-native Docs, Sheets and Slides to challenge Microsoft and Google	8c60bb1d	amazon,aws quick,microsoft,google,productivity
+2026-12-01	Apple is building an AI agent that can operate a Mac, report says	8a4d3bed	apple,ai agent,mac,bloomberg,agentic ai
+2026-12-01	OPEC+ delays 2027 output decisions and keeps quotas flat for early next year	5e44de68	opec,oil,output quotas,2027,iraq
+2026-12-01	Wall Street ends a bruising November in correction territory despite a late rebound	0e938fd6	wall street,s&p 500,nasdaq,dow,correction
+2026-12-01	Asian markets rally as South Korea's Kospi jumps 6.2%	df30f4db	south korea,kospi,nikkei,asx,stabilisation fund
+2026-12-01	ECB's Lagarde holds to a 'measured' policy as inflation risks persist	9e42570f	ecb,christine lagarde,inflation,rates,eurozone
+2026-12-01	🏎️ Antonelli wins the Qatar Grand Prix as debris wrecks Russell's race	400e5a39	formula 1,qatar grand prix,antonelli,russell,mercedes
+2026-12-01	🏎️ Abu Dhabi finale set to close the 2026 season this weekend	40cb8c85	formula 1,abu dhabi grand prix,yas marina,red bull,mclaren
+2026-12-01	🎾 Italy beat Spain to win a fourth straight Davis Cup	437a2d1f	davis cup,italy,spain,musetti,bologna
+2026-12-01	🎾 Alcaraz's wait for a Davis Cup title goes on after final defeat	ec738819	davis cup,alcaraz,spain,italy,final
+2026-12-01	Global temperatures briefly hit a record above 2.3C over pre-industrial levels	fe30de1a	climate,copernicus,temperature record,warming,pre-industrial
+2026-12-01	Astronomers watch a dying star swallow its companion in real time	fcf30630	astronomy,common envelope,andromeda,binary star,nature
+2026-12-01	Hubble finds dwarf galaxies are losing most of their oxygen	54f57394	hubble,dwarf galaxies,oxygen,supernovae,nasa
+2026-12-01	Experts affirm an AI-generated proof in quantum physics, stirring debate	5f37f66b	openai,yang-mills,ai proof,physics,verification

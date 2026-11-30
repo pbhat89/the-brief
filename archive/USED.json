@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-01",
-      "topic_key": "quarantine",
-      "text": "The word 'quarantine' comes from the Venetian quaranta giorni (forty days), the ship isolation period used in Black Death Venice."
-    },
-    {
       "date": "2026-10-02",
       "topic_key": "sea otter",
       "text": "Sea otters raft together and wrap in kelp (or hold paws) while sleeping to avoid drifting apart on the current."
@@ -279,14 +274,14 @@
       "date": "2026-11-29",
       "topic_key": "canada",
       "text": "About 62% of the world's lakes are in Canada"
+    },
+    {
+      "date": "2026-12-01",
+      "topic_key": "hundred years war",
+      "text": "The Hundred Years' War lasted 116 years"
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-10-31",
-      "type": "logic",
-      "title_key": "three-suspects"
-    },
     {
       "date": "2026-11-01",
       "type": "quantitative",
@@ -416,14 +411,14 @@
       "date": "2026-11-29",
       "type": "lateral",
       "title_key": "unopened-package"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "visual",
+      "title_key": "opposite-faces"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-10-31",
-      "type": "letterboxed",
-      "title_key": "spellbound"
-    },
     {
       "date": "2026-11-01",
       "type": "anagram",
@@ -553,6 +548,11 @@
       "date": "2026-11-29",
       "type": "spellingbee",
       "title_key": "castle-keep"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "grouping",
+      "title_key": "mixed-company"
     }
   ]
 }
