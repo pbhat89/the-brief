@@ -4882,3 +4882,29 @@ is empty until the first run.
 2026-12-01	Astronomers watch a dying star swallow its companion in real time	fcf30630	astronomy,common envelope,andromeda,binary star,nature
 2026-12-01	Hubble finds dwarf galaxies are losing most of their oxygen	54f57394	hubble,dwarf galaxies,oxygen,supernovae,nasa
 2026-12-01	Experts affirm an AI-generated proof in quantum physics, stirring debate	5f37f66b	openai,yang-mills,ai proof,physics,verification
+2026-12-02	HDB reserves converted flats of 114 sq m or more for households of five	f9cac9a6	singapore,hdb,conversion scheme,jumbo flats
+2026-12-02	Update: US praises Singapore's cooperation on new AI-chip export curbs	80485a86	singapore,united states,jacob helberg,ai chips,export controls
+2026-12-02	Straits Times editor Jaime Ho to step down in March after four years	8c5a6745	singapore,straits times,jaime ho,sph media
+2026-12-02	Man jailed 22 months over 2022 Bedok flat fire that killed four	2c56f5ee	singapore,bedok fire,ithnin hurdi,sentencing
+2026-12-02	Teen store worker redeemed 23 million Changi Rewards points for 50 iPhones	196a2ae6	singapore,changi rewards,jewel changi,fraud,iphones
+2026-12-02	Update: Lok Sabha passes bills to expand Parliament to 850 seats, 363-166	c5a776bf	india,lok sabha,delimitation,constitution amendment,women reservation
+2026-12-02	UK house prices fall for a third straight month as the market stalls	af408c32	united kingdom,house prices,nationwide,housing market
+2026-12-02	Almost 100 Labour MPs oppose Rosebank oilfield in challenge to Burnham	cb209d49	united kingdom,andy burnham,rosebank,labour,north sea oil
+2026-12-02	FTSE 100 holds near a two-week high as London shrugs off Wall Street's slide	0e04fc1f	united kingdom,ftse 100,london stocks,markets
+2026-12-02	Update: Oil jumps about 5% after Iran says three more tankers hit mines near Hormuz	3ea5eae0	iran,strait of hormuz,oil,tankers,araghchi
+2026-12-02	Russian daytime attacks kill civilians in Kyiv region as peace talks continue	2e77d4cb	russia,ukraine,kyiv,strikes,zaporizhia
+2026-12-02	Update: mRNA Ebola vaccine trials begin in Uganda and DR Congo	e7b70b55	dr congo,uganda,ebola,mrna vaccine,outbreak
+2026-12-02	Meta's $299 Muse Charm AI wearable goes on sale as a phone alternative	440bec2b	meta,muse charm,ai wearable
+2026-12-02	Amazon releases Ergo, its first open-weight model, built for long agent tasks	6b787d93	amazon,ergo,open-weight model,reinvent,bedrock
+2026-12-02	Nvidia and SpaceX unveil 'Kyber Galaxy' servers to run AI chips in orbit	e0772efc	nvidia,spacex,kyber galaxy,vera rubin,space
+2026-12-02	OpenAI's 2026 cash burn on track to reach about $45 billion, report says	7e2d52e0	openai,cash burn,the information,anthropic
+2026-12-02	India's government leads $27M seed round for sovereign-AI startup Soket	86835e68	india,soket ai,sovereign model,seed round
+2026-12-02	US 10-year Treasury yield tops 5% on bets for a December Fed hike	a89dd56b	united states,treasury yield,federal reserve,rate hike
+2026-12-02	Chip stocks add over $500 billion as Wall Street rebounds from a brutal November	4ce0bbc5	wall street,s&p 500,nasdaq,nvidia,chip stocks
+2026-12-02	Trump floats a US government equity stake in Nvidia, report says	944bfa85	united states,donald trump,nvidia,equity stake
+2026-12-02	🏎️ Russell leads a three-way British fight for third into the Abu Dhabi finale	31766067	formula 1,abu dhabi grand prix,george russell,hamilton,norris
+2026-12-02	🏎️ Red Bull and McLaren arrive level on points in the fight for third	ce813909	formula 1,abu dhabi grand prix,red bull,mclaren,constructors
+2026-12-02	🏏 Rain-hit draw leaves the India–New Zealand Test series level at 0-0	2c3c0440	india,new zealand,christchurch,test,draw
+2026-12-02	🎾 Jannik Sinner has knee surgery and will miss the 2027 Australian Open	72c829a5	tennis,jannik sinner,knee surgery,australian open
+2026-12-02	🏎️ Bearman re-signs with Haas to complete the 2027 F1 grid	dc46a20f	formula 1,oliver bearman,haas,2027 grid
+2026-12-02	NASA locks in the design of its first nuclear-reactor Mars spacecraft	9c84547c	nasa,sr-1 freedom,mars,nuclear reactor,spacecraft
