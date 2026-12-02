@@ -4908,3 +4908,13 @@ is empty until the first run.
 2026-12-02	🎾 Jannik Sinner has knee surgery and will miss the 2027 Australian Open	72c829a5	tennis,jannik sinner,knee surgery,australian open
 2026-12-02	🏎️ Bearman re-signs with Haas to complete the 2027 F1 grid	dc46a20f	formula 1,oliver bearman,haas,2027 grid
 2026-12-02	NASA locks in the design of its first nuclear-reactor Mars spacecraft	9c84547c	nasa,sr-1 freedom,mars,nuclear reactor,spacecraft
+2026-12-03	Singapore Airlines to inject up to US$936 million into Air India to hold its 25.1% stake	71a6b9a5	singapore airlines,air india,tata sons,25.1% stake,sgx
+2026-12-03	UAE quits the four-nation Quad on Sudan as the US presses for a 60- to 90-day truce	dc6ed37f	uae,sudan,quad,rapid support forces,marco rubio
+2026-12-03	Trump administration clears Syria to receive US military assistance	6bed7b91	united states,syria,donald trump,military assistance,congress
+2026-12-03	Nvidia's Jensen Huang defends its China chip strategy and denies breaking security law	224074ca	nvidia,jensen huang,china,congress,export controls
+2026-12-03	Update: Oil extends its rally for a second day as Hormuz attacks lift Brent above $96	2daf159a	brent crude,wti,strait of hormuz,iran,federal reserve
+2026-12-03	Nvidia shares slide as Huang tells Congress some chips reached China	20c4afd6	nvidia,jensen huang,china,nasdaq,congress
+2026-12-03	🏎️ Stroll a fitness doubt for the Abu Dhabi finale as champions Antonelli and Mercedes close out 2026	7bf9d7b9	formula 1,abu dhabi grand prix,lance stroll,kimi antonelli,mercedes
+2026-12-03	🏎️ Season-ending Abu Dhabi Grand Prix runs this weekend, with Verstappen favourite for the final win	ffc642e1	formula 1,abu dhabi grand prix,max verstappen,yas marina,season finale
+2026-12-03	NASA releases BridgeRNA, an open-source AI model trained on spaceflight biology data	1625d8b0	nasa,bridgerna,open-source model,biology,cancer
+2026-12-03	NASA's Europa Clipper swings past Earth for a gravity assist on its way to Jupiter	70ed4b65	nasa,europa clipper,earth flyby,jupiter,europa

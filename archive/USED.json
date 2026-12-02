@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-03",
-      "topic_key": "armillaria",
-      "text": "The largest living organism on Earth is a honey fungus (Armillaria ostoyae) in Oregon's Blue Mountains, spanning about 9.6 sq km and estimated to be up to roughly 8,650 years old."
-    },
-    {
       "date": "2026-10-04",
       "topic_key": "point nemo",
       "text": "Point Nemo is so remote the nearest humans are often astronauts in orbit"
@@ -279,14 +274,14 @@
       "date": "2026-12-02",
       "topic_key": "bubble wrap",
       "text": "Bubble wrap was invented in 1957 and first sold, unsuccessfully, as a textured plastic wallpaper."
+    },
+    {
+      "date": "2026-12-03",
+      "topic_key": "honey",
+      "text": "Honey is one of the only foods that essentially never spoils; edible 3,000-year-old honey has been found in Egyptian tombs, thanks to low water, high acidity and trace hydrogen peroxide."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-02",
-      "type": "lateral",
-      "title_key": "pushed-to-the-brink"
-    },
     {
       "date": "2026-11-06",
       "type": "visual",
@@ -416,14 +411,14 @@
       "date": "2026-12-02",
       "type": "logic",
       "title_key": "attic-bulb"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "quantitative",
+      "title_key": "two-taps-and-a-leak"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-02",
-      "type": "spellingbee",
-      "title_key": "reactor-core"
-    },
     {
       "date": "2026-11-06",
       "type": "grouping",
@@ -553,6 +548,11 @@
       "date": "2026-12-02",
       "type": "ladder",
       "title_key": "base-metal"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "anagram",
+      "title_key": "add-it-up"
     }
   ]
 }
