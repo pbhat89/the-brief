@@ -4918,3 +4918,30 @@ is empty until the first run.
 2026-12-03	🏎️ Season-ending Abu Dhabi Grand Prix runs this weekend, with Verstappen favourite for the final win	ffc642e1	formula 1,abu dhabi grand prix,max verstappen,yas marina,season finale
 2026-12-03	NASA releases BridgeRNA, an open-source AI model trained on spaceflight biology data	1625d8b0	nasa,bridgerna,open-source model,biology,cancer
 2026-12-03	NASA's Europa Clipper swings past Earth for a gravity assist on its way to Jupiter	70ed4b65	nasa,europa clipper,earth flyby,jupiter,europa
+2026-12-04	Singaporeans can now claim MediSave for medical scans in Johor Bahru	ec13550e	singapore,medisave,ong ye kung,johor bahru
+2026-12-04	Seatrium to cut about 220 Singapore jobs in first restructuring since 2023 merger	d173a9b1	singapore,seatrium,layoffs,restructuring
+2026-12-04	Update: Rajya Sabha clears Modi's plan to expand Parliament to 850 seats	837b7c4e	india,rajya sabha,delimitation,constitution amendment,women reservation
+2026-12-04	RBI seen raising rates on Friday as inflation hits a two-year high	e28eeb16	india,reserve bank of india,repo rate,inflation,nomura
+2026-12-04	Rupee caps its best month in eight years	9e9da037	india,rupee,currency,foreign inflows
+2026-12-04	Indian stocks outperform Asian peers by the most since 1999	a0e83af3	india,nifty 50,stocks,asia
+2026-12-04	Burnham says Europe's rightward shift complicates his EU-reset plan	21c6b3d0	united kingdom,andy burnham,european union,brexit
+2026-12-04	Bank of England keeps a December rate rise on the table	5fe6be28	united kingdom,bank of england,interest rates,inflation
+2026-12-04	UN warns famine signs are 'flashing red' in Sudan, Somalia and South Sudan	36657861	united nations,sudan,somalia,south sudan,famine
+2026-12-04	Update: Russian strikes kill at least 24 in Ukraine as drone war escalates	97568a49	russia,ukraine,kyiv,drones,strikes
+2026-12-04	Iran threatens Gulf oil exports as Trump says he is not seeking a deal	086e6020	iran,strait of hormuz,oil,donald trump
+2026-12-04	Four Syrian soldiers killed during a military exercise in Saudi Arabia	d7512699	syria,saudi arabia,military exercise
+2026-12-04	OpenAI rolls out its 'Dots' agent to ChatGPT Plus	afc2205b	openai,chatgpt,dots agent
+2026-12-04	Tesla revamps service centres for the Cybercab	deb0c596	tesla,cybercab,robotaxi
+2026-12-04	Twitch CEO Dan Clancy to step down after nearly four years	79329c7e	twitch,dan clancy,amazon
+2026-12-04	Apple names an AI-free camera app its iPhone App of the Year	a1fe1c3e	apple,app of the year,not boring
+2026-12-04	Spotify Wrapped 2026 adds 'Audio Twins' and artist trading cards	ffa142e1	spotify,spotify wrapped,music
+2026-12-04	Dow snaps a seven-day winning run as Nvidia weighs on the market	2afb35bf	wall street,s&p 500,nasdaq,dow,federal reserve
+2026-12-04	Update: Huang grilled in public as Congress opens its Nvidia inquiry	afbbdb91	nvidia,jensen huang,congress,china
+2026-12-04	Bitcoin plunges about 12% on fears AI could crack cryptography	c01b9c72	bitcoin,crypto,nsa,cryptography
+2026-12-04	Citi sets a 2027 year-end S&P 500 target of 8,300	5ccfc88d	citigroup,s&p 500,forecast
+2026-12-04	🏎️ Abu Dhabi finale begins with only minor places left to settle	396dce25	formula 1,abu dhabi grand prix,george russell,hamilton,norris
+2026-12-04	🏎️ Verstappen confirms Abu Dhabi is Lambiase's last Red Bull race	14171516	formula 1,max verstappen,gianpiero lambiase,red bull,mclaren
+2026-12-04	Gaia unveils a two-billion-star map of the Milky Way	6baa806c	esa,gaia,milky way,black holes,exoplanets
+2026-12-04	BepiColombo settles into Mercury orbit ahead of orbiter split	06ed25a9	esa,bepicolombo,mercury,spacecraft
+2026-12-04	Euclid breaks its own record for the most distant quasar	c7a04ba4	esa,euclid,quasar,cosmology
+2026-12-04	Voyager 1 becomes the first spacecraft to reach one light-day from Earth	68635f82	nasa,voyager 1,interstellar,milestone

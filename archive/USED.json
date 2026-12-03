@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-04",
-      "topic_key": "point nemo",
-      "text": "Point Nemo is so remote the nearest humans are often astronauts in orbit"
-    },
-    {
       "date": "2026-10-05",
       "topic_key": "pluto",
       "text": "Pluto has not completed a single orbit around the Sun since its 1930 discovery; its orbital period is about 248 years."
@@ -279,6 +274,11 @@
       "date": "2026-12-03",
       "topic_key": "honey",
       "text": "Honey is one of the only foods that essentially never spoils; edible 3,000-year-old honey has been found in Egyptian tombs, thanks to low water, high acidity and trace hydrogen peroxide."
+    },
+    {
+      "date": "2026-12-04",
+      "topic_key": "nutmeg",
+      "text": "In the 17th century, nutmeg was worth more by weight than gold, grown almost nowhere but a cluster of tiny volcanic isla"
     }
   ],
   "puzzle_log": [
@@ -416,6 +416,11 @@
       "date": "2026-12-03",
       "type": "quantitative",
       "title_key": "two-taps-and-a-leak"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "lateral",
+      "title_key": "going-up"
     }
   ],
   "word_puzzle_log": [
@@ -553,6 +558,11 @@
       "date": "2026-12-03",
       "type": "anagram",
       "title_key": "add-it-up"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "spellingbee",
+      "title_key": "a-list"
     }
   ]
 }
