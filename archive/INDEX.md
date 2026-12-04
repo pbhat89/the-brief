@@ -4945,3 +4945,36 @@ is empty until the first run.
 2026-12-04	BepiColombo settles into Mercury orbit ahead of orbiter split	06ed25a9	esa,bepicolombo,mercury,spacecraft
 2026-12-04	Euclid breaks its own record for the most distant quasar	c7a04ba4	esa,euclid,quasar,cosmology
 2026-12-04	Voyager 1 becomes the first spacecraft to reach one light-day from Earth	68635f82	nasa,voyager 1,interstellar,milestone
+2026-12-05	Vivian Balakrishnan calls US tariffs on Singapore 'sloppy work'	0b24fe31	singapore,vivian balakrishnan,us tariffs,lawrence wong
+2026-12-05	One worker killed, six injured in Jurong Island biomass silo explosion	31ecf57d	singapore,jurong island,silo explosion,manpower ministry
+2026-12-05	Power bank sparks fire in Circle Line train, commuters evacuated at Caldecott	b2cc672e	singapore,circle line,power bank fire,caldecott
+2026-12-05	Two teens investigated for displaying modified Singapore flag with communist symbol	999471cf	singapore,national flag,teens,police
+2026-12-05	Mercedes crashes into Serangoon Road aquarium shop, repairs could hit S$50,000	85da57c1	singapore,serangoon road,car crash,aquarium shop
+2026-12-05	RBI delivers surprise 50-basis-point hike, lifting the repo rate to 6%	ad3712db	india,reserve bank of india,repo rate,sanjay malhotra,inflation
+2026-12-05	India's top court upholds Adani's Dharavi slum redevelopment contract	cb6c1fb7	india,supreme court,adani,dharavi,seclink
+2026-12-05	Amit Shah's slur in Parliament debate triggers opposition uproar	3f9e7be7	india,amit shah,parliament,opposition
+2026-12-05	Weakest monsoon in over a decade devastates Maharashtra farms, stoking food-price fears	d82cc643	india,monsoon,maharashtra,food prices,el nino
+2026-12-05	Nomura says AI threat to India's IT industry is 'overblown'	121ca42e	india,nomura,it industry,nifty it,ai
+2026-12-05	Update: Economists now forecast a Bank of England rate hike to 4.25% on 17 December	8b51437b	united kingdom,bank of england,interest rates,inflation
+2026-12-05	UK shop-price inflation climbs to a 33-month high as food costs rise	5aa3490a	united kingdom,shop price inflation,british retail consortium,food prices
+2026-12-05	Russia lost 68,000 soldiers in November to gain under 20 sq km, ISW says	0979744a	russia,ukraine,casualties,institute for the study of war
+2026-12-05	Ukraine's Western allies vow a tougher clampdown on Russia's 'shadow fleet'	38763153	ukraine,russia,shadow fleet,france,united kingdom
+2026-12-05	Israeli forces kill six near southern Syria buffer zone	db414646	israel,syria,buffer zone,strike
+2026-12-05	Indonesian police say at least 62 killed in Papua unrest	deed1197	indonesia,papua,unrest,police
+2026-12-05	Fire at Russian nuclear research centre in Sarov kills five	bd238cc1	russia,sarov,nuclear research centre,fire
+2026-12-05	Cognition hits $78 billion valuation three months after a $48 billion round	89cb24bc	cognition,devin,ai coding,valuation
+2026-12-05	Baseten raises $3 billion at a $30 billion valuation for AI inference	ae825291	baseten,ai inference,series g,altimeter
+2026-12-05	Aikido becomes Europe's most valuable cybersecurity startup at $4 billion	38050229	aikido,cybersecurity,europe,valuation
+2026-12-05	Ora emerges from stealth with $75 million to make the web ready for AI agents	22a2d736	ora,ai agents,sequoia,stealth
+2026-12-05	US payrolls unexpectedly fall by 6,000 as unemployment dips to 4%	1b94db14	united states,nonfarm payrolls,unemployment,bureau of labor statistics
+2026-12-05	S&P 500 slides 1.5% as OpenAI revenue fears rattle AI stocks	bf9de8ca	s&p 500,nasdaq,openai,nvidia,ai stocks
+2026-12-05	Update: Bitcoin drops below US$50,000 to a two-year low on encryption fears	b8a9ffe7	bitcoin,crypto,quantum,encryption
+2026-12-05	Gold holds near record highs around US$3,700 as haven demand builds	8896b721	gold,haven demand,federal reserve,markets
+2026-12-05	Norris edges Verstappen in Abu Dhabi second practice as finale nears	d7c30a88	formula 1,abu dhabi grand prix,lando norris,max verstappen,practice
+2026-12-05	Hamilton endures a difficult Friday as Ferrari wrestle with a power deficit	7fffa862	formula 1,lewis hamilton,ferrari,power deficit,abu dhabi
+2026-12-05	Antonelli plays down Mercedes' advantage before the season finale	19da55a3	formula 1,kimi antonelli,mercedes,abu dhabi,finale
+2026-12-05	Antonelli picks up the bill as F1 drivers mark the end of 2026	5a197317	formula 1,kimi antonelli,drivers dinner,max verstappen
+2026-12-05	Asteroid Bennu samples yield first evidence of abiotic phosphorylation	9a971e80	bennu,osiris-rex,phosphorylation,origins of life,nasa
+2026-12-05	Hera reveals a stadium-sized crater on the asteroid Dimorphos	3c58db08	esa,hera,dimorphos,dart,asteroid
+2026-12-05	Gut bacteria pick up mutations to adapt to our ageing bodies, study finds	5327478a	gut microbiome,ageing,mutations,oxidative stress
+2026-12-05	First drug designed for menstrual migraine shows promise in a phase 3 trial	a3ad63f8	ubrogepant,menstrual migraine,abbvie,phase 3 trial

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Sat, 5 Dec 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Saturday, 5 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Saturday, 5 December 2026 · 🔍 24 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Vivian Balakrishnan calls US tariffs on Singapore &lsquo;sloppy work&rsquo;", summary:"Foreign Minister Vivian Balakrishnan pushed back on new US tariffs that could reach 20%, telling critics &lsquo;we&rsquo;re not idiots either&rsquo; and vowing to negotiate in good faith without surrendering Singapore&rsquo;s long-term interests. The USTR has signalled the rate could fall to 10% if a deal is reached, and PM Lawrence Wong called the US claims &lsquo;misguided and wrong&rsquo;.", source:"Mothership", url:"https://mothership.sg/2026/12/us-tariffs-singapore/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"One worker killed, six injured in Jurong Island biomass silo explosion", summary:"A 24-year-old worker died and six others were injured in an explosion at a silo holding biomass material on Jurong Island on 3 December. The Ministry of Manpower is investigating and has ordered the occupier to stop all work involving biomass materials.", source:"Mothership", url:"https://mothership.sg/2026/12/1-worker-dead-explosion-jurong-island-silo/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Power bank sparks fire in Circle Line train, commuters evacuated at Caldecott", summary:"Smoke and fire broke out in a Circle Line carriage on 3 December, forcing commuters to disembark at Caldecott station. The SCDF said the fire was caused by a power bank and had been put out by a member of the public before responders arrived.", source:"Mothership", url:"https://mothership.sg/2026/12/smoke-cabin-circle-line/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Two teens investigated for displaying modified Singapore flag with communist symbol", summary:"Police are investigating two teenagers who held up a modified Singapore flag bearing a hammer-and-sickle symbol in public. The case is being looked into under laws governing the national flag and public order.", source:"Mothership", url:"https://mothership.sg/2026/12/teens-singapore-flag-communist-symbol/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Mercedes crashes into Serangoon Road aquarium shop, repairs could hit S$50,000", summary:"A Mercedes car drove into an aquarium shop along Serangoon Road, damaging tanks and stock. The shop estimated repair and replacement costs of up to S$50,000.", source:"Mothership", url:"https://mothership.sg/2026/12/mercedes-accident-serangoon/", date:"Dec 3", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"RBI delivers surprise 50-basis-point hike, lifting the repo rate to 6%", summary:"The Reserve Bank of India&rsquo;s monetary policy committee voted 5-1 on 4 December to raise the benchmark repo rate by 50 basis points to 6% from 5.50%, double the quarter-point most economists had expected and its biggest increase in more than four years. Governor Sanjay Malhotra said inflation was becoming &lsquo;more entrenched and broad-based&rsquo;; the 10-year bond yield jumped as much as nine basis points to 7.39% while the rupee held near 92.89 per dollar.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"India&rsquo;s top court upholds Adani&rsquo;s Dharavi slum redevelopment contract", summary:"The Supreme Court on 4 December dismissed an appeal by UAE-based Seclink Technologies challenging the award of Mumbai&rsquo;s Dharavi slum-redevelopment project to the Adani Group. A two-judge bench rejected the appeal, with a detailed order to follow.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-04/india-top-court-upholds-adani-contract-for-dharavi-slum-revamp", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Amit Shah&rsquo;s slur in Parliament debate triggers opposition uproar", summary:"Home Minister Amit Shah used a communal slur during debate on the bill to overhaul India&rsquo;s electoral constituencies, setting off a furore in Parliament. Opposition leaders demanded an apology.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/indian-minister-an-aide-to-modi-uses-islamophobic-slur-in-parliament", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Weakest monsoon in over a decade devastates Maharashtra farms, stoking food-price fears", summary:"Bloomberg reports that the weakest monsoon rains in more than a decade have ravaged farmland in rural Maharashtra, raising concern about food inflation just as the RBI tightens policy. The damage adds to pressure on rural incomes across one of India&rsquo;s largest farm states.", source:"Bloomberg", url:"https://www.bloomberg.com/news/features/2026-12-03/india-sounds-early-warning-of-el-nino-s-economic-toll", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Nomura says AI threat to India&rsquo;s IT industry is &lsquo;overblown&rsquo;", summary:"In a note cited by CNBC, Nomura argued that fears of obsolescence for India&rsquo;s IT services sector due to frontier AI are overstated, pointing to resilient demand. The Nifty IT index has been under pressure amid the broader AI-driven market jitters.", source:"CNBC", url:"https://www.cnbc.com/2026/12/03/india-ai-software-niftyit-tech.html", date:"Dec 3", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"Update: Economists now forecast a Bank of England rate hike to 4.25% on 17 December", summary:"Morgan Stanley, Bloomberg Economics, Pantheon Macroeconomics and BNP Paribas are among forecasters now expecting the Bank of England to lift its benchmark rate by a quarter point to 4.25% on 17 December, as inflation pressures build. The Bank had earlier left a December move on the table after raising rates to 4% on 5 November.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-04/a-pre-christmas-boe-rate-hike-comes-into-focus-for-economists", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"UK shop-price inflation climbs to a 33-month high as food costs rise", summary:"The British Retail Consortium said overall shop-price inflation rose to 2.2% year-on-year in November, the highest since February 2024, with food prices a key driver. The data lands as the Bank of England weighs a further rate rise.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says", date:"Dec 1", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Russia lost 68,000 soldiers in November to gain under 20 sq km, ISW says", summary:"Citing the Institute for the Study of War, Al Jazeera reported that Russian forces suffered about 68,000 casualties in November while netting less than 20 square kilometres of Ukrainian territory. The figures underline the grinding cost of Russia&rsquo;s offensive as US-brokered talks continue.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/russia-lost-68000-soldiers-in-november-to-gain-20sq-km-of-ukraine", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Ukraine&rsquo;s Western allies vow a tougher clampdown on Russia&rsquo;s &lsquo;shadow fleet&rsquo;", summary:"Ukraine&rsquo;s allies, led by France and the United Kingdom, agreed to step up interceptions of vessels in Russia&rsquo;s so-called shadow fleet of oil tankers used to evade sanctions. The move aims to squeeze the revenue funding Moscow&rsquo;s war.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/ukraines-western-allies-vow-tougher-clampdown-on-russias-shadow-fleet", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Israeli forces kill six near southern Syria buffer zone", summary:"The Israeli military said it killed six people it described as armed suspects near the security zone in southern Syria. It is the latest cross-border strike two years after the fall of Bashar al-Assad.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Indonesian police say at least 62 killed in Papua unrest", summary:"Indonesian police raised the death toll from two days of unrest in the Papua region to at least 62 people. Authorities have deployed additional forces as tensions persist.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Fire at Russian nuclear research centre in Sarov kills five", summary:"A fire at a nuclear research centre in the closed Russian city of Sarov killed five staff, authorities said, adding that it posed no wider radiation risk. The facility is central to Russia&rsquo;s nuclear-weapons programme.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/five-staff-killed-in-incident-at-russian-nuclear-research-centre", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Cognition hits $78 billion valuation three months after a $48 billion round", summary:"Cognition, the startup behind the AI coding agent Devin, raised more than $3 billion at a $78 billion valuation, just three months after a $2 billion round valued it at $48 billion. The jump underscores continued investor appetite for AI coding tools.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Baseten raises $3 billion at a $30 billion valuation for AI inference", summary:"AI inference startup Baseten raised a $3 billion Series G in two tranches valuing it at $26 billion and then $30 billion, led by Sands Capital and Altimeter Capital. The round reflects booming demand for infrastructure that serves AI models.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Aikido becomes Europe&rsquo;s most valuable cybersecurity startup at $4 billion", summary:"Belgium-based Aikido Security raised $370 million at a $4 billion valuation, quadrupling its worth and making it Europe&rsquo;s most valuable cybersecurity startup. It plans to expand cloud, endpoint and workforce security products.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Ora emerges from stealth with $75 million to make the web ready for AI agents", summary:"San Francisco startup Ora came out of stealth with $75 million from Sequoia, Index and Bessemer at a $435 million valuation. The company aims to rebuild web infrastructure so autonomous AI agents can navigate and transact online.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/", date:"Dec 2", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"US payrolls unexpectedly fall by 6,000 as unemployment dips to 4%", summary:"US nonfarm payrolls fell by 6,000 in November against a consensus for an 86,000 gain, the Bureau of Labor Statistics reported on 4 December, while the unemployment rate eased to 4%, its lowest in almost two years, as the labour force shrank. October was revised down by 21,000 and average hourly earnings rose 3% from a year earlier.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"S&amp;P 500 slides 1.5% as OpenAI revenue fears rattle AI stocks", summary:"The S&amp;P 500 fell about 1.5% to 7,297.07 on 4 December and the Nasdaq dropped roughly 2.4% to 24,186.78, led lower by Nvidia and other chipmakers. The selloff followed a Wall Street Journal report that OpenAI is struggling to meet its internal fourth-quarter revenue targets.", source:"CNBC", url:"https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Update: Bitcoin drops below US$50,000 to a two-year low on encryption fears", summary:"Bitcoin fell as much as 9.5% on 4 December, dipping below US$50,000 to as low as about US$47,500, its weakest since February 2024, after intelligence agencies and tech firms urged a shift to post-quantum cryptography. The total value of Bitcoin slipped below US$1 trillion for the first time since 2024.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Gold holds near record highs around US$3,700 as haven demand builds", summary:"Spot gold traded around US$3,700 an ounce on 4 December, close to record levels, as investors sought safety amid the rout in equities and crypto. The metal has drawn steady haven demand ahead of next week&rsquo;s Federal Reserve decision.", source:"CNBC", url:"https://cnbc.com/select/the-price-of-gold-today-dec-4-2026", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏎️ Norris edges Verstappen in Abu Dhabi second practice as finale nears", summary:"Lando Norris set the fastest time in Friday&rsquo;s second practice at Yas Marina with a 1:25.178, about a tenth and a half clear of Max Verstappen, who had topped the opening session. McLaren and Red Bull arrive level on points in the fight for third in the constructors&rsquo; standings ahead of Sunday&rsquo;s season finale.", source:"Autosport", url:"https://www.autosport.com/f1/news/f1-abu-dhabi-gp-fp2-report-10880420/10880420/", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"🏎️ Hamilton endures a difficult Friday as Ferrari wrestle with a power deficit", summary:"Lewis Hamilton could manage only eighth in second practice in Abu Dhabi as Ferrari struggled, with both cars reporting shift problems. Hamilton, who has put Ferrari&rsquo;s power deficit to Mercedes and Red Bull at about 40 brake horsepower, said the team was still trying to understand its lack of pace.", source:"Sky Sports", url:"https://www.skysports.com/f1/news/13618363/lewis-hamilton-reveals-extent-of-ferrari-power-deficit-to-mercedes-and-red-bull-ahead-of-abu-dhabi-grand-prix", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"🏎️ Antonelli plays down Mercedes&rsquo; advantage before the season finale", summary:"Newly crowned champion Kimi Antonelli said Abu Dhabi was a &lsquo;different story compared to Qatar&rsquo;, downplaying Mercedes&rsquo; pace advantage after a lock-up compromised his qualifying simulation in practice. With both titles settled, Antonelli is chasing another win to cap a record-breaking rookie season.", source:"Formula 1", url:"https://www.formula1.com/en/latest/article/different-story-compared-to-qatar-antonelli-downplays-mercedes-pace-advantage-in-abu-dhabi.1kRF1x8Dzsabq1qP3mxUMp", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"🏎️ Antonelli picks up the bill as F1 drivers mark the end of 2026", summary:"At Formula 1&rsquo;s traditional end-of-season drivers&rsquo; dinner, champion Kimi Antonelli appeared to foot the bill, with Max Verstappen jokingly demanding the whole menu be ordered. The light-hearted gathering closed a season that ends this weekend at Yas Marina.", source:"Sky Sports", url:"https://www.skysports.com/f1/news/13619454/f1-drivers-dinner-kimi-antonelli-vows-to-pick-up-2026-meal-tab-as-max-verstappen-jokingly-demands-whole-menu-is-ordered", date:"Dec 3", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"Asteroid Bennu samples yield first evidence of abiotic phosphorylation", summary:"A Nature study reports methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA&rsquo;s OSIRIS-REx mission, the first evidence of naturally occurring abiotic phosphorylation. The authors say evaporating phosphate-rich brines on Bennu&rsquo;s parent body could have formed the phosphate-ester bonds that life relies on, though they stress no sign of life itself was found.", source:"Nature", url:"https://www.nature.com/articles/s41586-026-11329-2", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Hera reveals a stadium-sized crater on the asteroid Dimorphos", summary:"ESA&rsquo;s Hera spacecraft returned close-up images of Dimorphos, the asteroid NASA&rsquo;s DART probe struck in 2022, showing one face flattened by a stadium-sized crater and the body tumbling with hundreds of small orbiting boulders nearby. Hera plans to deploy two CubeSats in January 2027 for closer study.", source:"ESA", url:"https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact", date:"Dec 1", spectrum:null, bias:null },
+    { headline:"Gut bacteria pick up mutations to adapt to our ageing bodies, study finds", summary:"A study of more than 10,000 people reported in Nature found specific mutations arising in gut bacteria as humans age, few of them linked to disease. One adaptation may help a common gut species better withstand the oxidative stress that rises with age.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03268-9", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"First drug designed for menstrual migraine shows promise in a phase 3 trial", summary:"A phase 3 trial of AbbVie&rsquo;s ubrogepant in 535 women with menstrual migraine found about 69% of those taking the drug had at least a 50% reduction in migraine days, versus roughly 41% on placebo, Scientific American reported. Already approved for acute migraine, it would be the first drug aimed specifically at the menstrual form if cleared for that use.", source:"Scientific American", url:"https://www.scientificamerican.com/article/first-of-its-kind-menstrual-migraine-drug-shows-promise-in-late-stage-clinical-trial/", date:"Dec 1", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "Tardigrades &mdash; microscopic &lsquo;water bears&rsquo; under a millimetre long &mdash; are the only animals known to have survived direct exposure to the vacuum of open space. In the European Space Agency&rsquo;s 2007 TARDIS experiment aboard the FOTON-M3 mission, dehydrated tardigrades were exposed to the vacuum and solar ultraviolet radiation of space for 10 days; many revived once back on Earth, and some even produced viable offspring. They endure by curling into a dried-out &lsquo;tun&rsquo; state that all but shuts their metabolism down.",
+  tag: "Category · Biology & Space"
+};
+
+const PUZZLE = {
+  type: "Visual",
+  title: "Punch Lines",
+  how: "Each fold doubles the layers, so a single punch pierces every layer at once.",
+  question: "A square sheet of paper is folded in half from left to right, then folded in half again from top to bottom, giving a small square that is four layers thick. A single hole is punched straight through all four layers, near the centre of the folded square.\n\nWhen the paper is completely unfolded, how many holes are there &mdash; and how are they arranged?",
+  answer: "Four holes, in a symmetric 2&times;2 pattern &mdash; one in each quarter of the original sheet.\n\nThe first fold stacks 2 layers and the second stacks 4, so one punch goes through all four layers at once. Unfolding undoes each fold and mirrors the hole across that fold line: 1 hole becomes 2, then 2 become 4. Because the punch was near the centre of the folded square, the four holes sit at matching distances from the sheet&rsquo;s centre, mirrored across both the vertical and horizontal fold lines."
+};
+
+const WORD_PUZZLE = {
+  type: "Letter Boxed",
+  title: "Boxed Clever",
+  how: "Chain words so each starts with the previous word&rsquo;s last letter; never use two letters from the same side in a row, and use all 12 letters.",
+  question: "Letter Boxed. Twelve letters sit three to a side of a square. Make words of 3+ letters by moving between sides &mdash; consecutive letters must come from DIFFERENT sides. Each new word must start with the letter the previous word ended on. Use all 12 letters. Target: solve it in just TWO words.\n\n  TOP:     D  I  O\n  RIGHT:   U  N  W\n  BOTTOM:  M  G  T\n  LEFT:    P  R  H",
+  answer: "DUMPING &rarr; GROWTH\n\n&bull; DUMPING: D(top) &middot; U(right) &middot; M(bottom) &middot; P(left) &middot; I(top) &middot; N(right) &middot; G(bottom) &mdash; every step crosses to a different side.\n&bull; GROWTH: G(bottom) &middot; R(left) &middot; O(top) &middot; W(right) &middot; T(bottom) &middot; H(left) &mdash; again no two consecutive letters share a side.\n\nThe second word starts with G, the last letter of the first, and between them the two words use all twelve letters exactly once."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
