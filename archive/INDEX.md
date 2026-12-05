@@ -4978,3 +4978,25 @@ is empty until the first run.
 2026-12-05	Hera reveals a stadium-sized crater on the asteroid Dimorphos	3c58db08	esa,hera,dimorphos,dart,asteroid
 2026-12-05	Gut bacteria pick up mutations to adapt to our ageing bodies, study finds	5327478a	gut microbiome,ageing,mutations,oxidative stress
 2026-12-05	First drug designed for menstrual migraine shows promise in a phase 3 trial	a3ad63f8	ubrogepant,menstrual migraine,abbvie,phase 3 trial
+2026-12-06	MAS puts financial sector on heightened alert after breaches at two investment firms	8a82a055	MAS,UOB Kay Hian,Azalea,data breach
+2026-12-06	Singapore and Malaysia agree to re-record their Johor Strait sea boundary on the GPS datum	a0b1d7f3	Singapore,Malaysia,Leaders Retreat,maritime boundary
+2026-12-06	Jetstar to end all Singapore flights in 2027 after 17 years	35bbff19	Jetstar,Singapore,Qantas
+2026-12-06	Man jailed six months for helping lawyer Lim Tean flee to Johor Bahru	94a2b52b	Lim Tean,Sulaiman Muhammad Firdaus,Johor Bahru
+2026-12-06	RBI proposes letting banks issue general-purpose bonds to ease a funding squeeze	06f87cd4	RBI,banks,bonds
+2026-12-06	RBI eases foreign-investment rules for India's corporate-bond market	4a9014ba	RBI,corporate bonds,foreign investment
+2026-12-06	Kim Jong Un makes first state visit to China, pledging closer ties with Xi	a51fbad5	Kim Jong Un,Xi Jinping,China,North Korea
+2026-12-06	Gaza stabilisation force could receive up to 500 troops within 60 days, commander says	e4a9198c	Gaza,International Stabilisation Force,Jeffers,Rafah
+2026-12-06	Russian strike on a Kyiv shopping mall kills at least four	94365ed8	Russia,Kyiv,shopping mall,Klitschko
+2026-12-06	UN report says Israel may have committed crimes against humanity in Lebanon	39983f8a	UN,Israel,Lebanon,Hezbollah
+2026-12-06	Trump joins groundbreaking for TSMC's fifth Arizona chip plant	f67b7d52	TSMC,Trump,Arizona,chips
+2026-12-06	Jeff Dean's AI-for-science startup Discovery Loop raises $1.2 billion seed round	b711a57a	Jeff Dean,Discovery Loop,Radical Ventures,Khosla Ventures
+2026-12-06	Nvidia delays its quarterly 10-Q filing amid a reported SEC inquiry	4ed30b48	Nvidia,10-Q,SEC,Colette Kress
+2026-12-06	Oil eases as a looming 2027 supply glut outweighs Gulf tensions	14a659a1	oil,Brent crude,supply glut
+2026-12-06	F1 Hadjar takes shock maiden pole for Abu Dhabi finale, out-qualifying Verstappen	f9c092af	Isack Hadjar,Verstappen,Antonelli,Abu Dhabi GP
+2026-12-06	F1 Antonelli already crowned 2026 champion as Mercedes seal the constructors' title	9a613467	Antonelli,Mercedes,championship
+2026-12-06	F1 Red Bull and McLaren head into the finale fighting for third in the constructors'	10acbbe7	Red Bull,McLaren,constructors
+2026-12-06	F1 Norris starts seventh as McLaren struggle for pace in qualifying	7f8f11a2	Norris,McLaren,Leclerc
+2026-12-06	Tardigrades survive drying out by turning their cells into a glass-like solid	7abd2a1b	tardigrade,desiccation,Nature
+2026-12-06	Astronomers explain an extreme double neutron star without exotic physics	83197ff1	neutron star,pulsar,eccentricity
+2026-12-06	Physicists observe an 'inverted' rarefaction shock wave for the first time	3f8c6762	rarefaction shock,Delft,siloxane
+2026-12-06	A 'super' El Nino is linked to mass animal die-offs across the Pacific	f3f18d7b	El Nino,die-off,Pacific

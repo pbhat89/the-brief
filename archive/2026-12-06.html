@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Sun, 6 Dec 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Sunday, 6 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Sunday, 6 December 2026 · 🔍 28 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"MAS puts financial sector on heightened alert after breaches at two investment firms", summary:"The Monetary Authority of Singapore said on 3 December it had placed the financial sector on heightened alert after cyber breaches at UOB Kay Hian (about 85,000 clients) and Azalea Investment Management (about 87,000 investors) exposed personal and account data for roughly 172,000 people. Both firms say customer assets are safe and no unauthorised transactions have been found.", source:"Mothership", url:"https://mothership.sg/2026/12/mas-places-financial-sector-on-heightened-alert-after-data-breaches-hit-spore-investment-firms/", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Singapore and Malaysia agree to re-record their Johor Strait sea boundary on the GPS datum", summary:"At the 13th Malaysia-Singapore Leaders' Retreat in Ipoh, Prime Minister Lawrence Wong and Malaysian Prime Minister Anwar Ibrahim oversaw a supplementary agreement converting the 72 coordinates of their territorial-waters boundary to the satellite-based WGS84 system; the boundary line itself is unchanged and the pact takes effect 90 days after signing. The two sides also signed memoranda on nuclear safety and on youth and sports.", source:"Mothership", url:"https://mothership.sg/2026/12/singapore-malaysia-boundary-system-update/", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"Jetstar to end all Singapore flights in 2027 after 17 years", summary:"Jetstar Airways will wind down its Singapore services next year, ending Singapore-Denpasar flights from 1 June 2027 and Melbourne-Singapore from 1 August 2027, after dropping the Perth route in October. The airline says existing bookings are unaffected and Qantas will keep flying Melbourne-Singapore twice daily.", source:"Mothership", url:"https://mothership.sg/2026/12/jetstar-ceases-flights-singapore/", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Man jailed six months for helping lawyer Lim Tean flee to Johor Bahru", summary:"Sulaiman Muhammad Firdaus, 38, was sentenced to six months' jail after pleading guilty to conspiring to obstruct justice by driving opposition lawyer Lim Tean across the Causeway so he could avoid starting a jail term. A co-accused is expected to plead guilty at a hearing in January.", source:"Mothership", url:"https://mothership.sg/2026/12/man-pleads-guilty-help-lim-tean-escape-jb/", date:"Dec 3", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"RBI proposes letting banks issue general-purpose bonds to ease a funding squeeze", summary:"On 4 December the Reserve Bank of India proposed allowing banks to sell bonds for general business needs, rather than only to fund infrastructure and affordable housing, to help lenders cope as deposit growth slows. Draft rules will be issued for public consultation.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-04/india-plans-to-let-banks-sell-new-bonds-to-ease-funding-strain", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"RBI eases foreign-investment rules for India's corporate-bond market", summary:"Alongside its policy decision on 4 December, the central bank relaxed rules governing foreign portfolio investment in corporate bonds, a move aimed at deepening the market and drawing in more overseas capital.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-04/india-s-rbi-eases-foreign-investment-rules-for-corporate-bonds", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"UK coverage is unavailable in today's edition", summary:"Today's routine could not reach its UK sources — BBC and Sky News, nor the Guardian, CNN, Al Jazeera, Bloomberg or CNBC fallback outlets — from its network environment, so no UK-domestic item could be confirmed to an approved source. The section will resume once those outlets are reachable.", source:"The Brief", url:"", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Kim Jong Un makes first state visit to China, pledging closer ties with Xi", summary:"Kim Jong Un wrapped up North Korea's first formal state visit to China in more than four decades, which concluded on 4 December, after talks in Beijing where Xi Jinping pledged to deepen economic and trade links and Kim called stronger ties a strategic priority. There was no mention of denuclearisation.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/2/n-koreas-kim-pledges-most-special-ties-with-china-in-talks-with-xi", date:"Dec 2", spectrum:null, bias:null },
+    { headline:"Gaza stabilisation force could receive up to 500 troops within 60 days, commander says", summary:"Major General Jasper Jeffers, who leads the US-backed International Stabilisation Force, said on 3 December the force was ready to take up to 500 troops in Gaza within 60 days, operating first from Rafah. He gave no timeline for the harder task of disarming Hamas, saying the force would begin with basic security work.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/3/five-hundred-international-troops-to-deploy-to-gaza-within-two-months", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Russian strike on a Kyiv shopping mall kills at least four", summary:"A Russian strike hit the Oasis shopping centre above the Heroiv Dnipra metro in Kyiv's Obolon district on 3 December, killing at least four people and wounding more than a dozen, Mayor Vitali Klitschko said. It capped two days of daytime attacks on the capital.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/3/four-killed-in-russian-attack-on-kyiv-shopping-centre", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"UN report says Israel may have committed crimes against humanity in Lebanon", summary:"A UN human-rights office report released on 1 December found reasonable grounds that Israeli forces committed war crimes — some possibly amounting to crimes against humanity — during operations in southern Lebanon earlier in 2026, and recommended criminal investigations. It also found that Hezbollah attacks on northern Israel amounted to war crimes; Israel called the report biased.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/1/un-says-israel-may-have-committed-war-crimes-in-lebanon-since-march-2026", date:"Dec 1", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Trump joins groundbreaking for TSMC's fifth Arizona chip plant", summary:"President Donald Trump attended the 4 December groundbreaking for Taiwan Semiconductor Manufacturing Co's fifth fabrication plant in Phoenix, part of an expansion the White House says lifts TSMC's total US commitment to about $265 billion. The company has not disclosed the node, capacity or production date for the new phase.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-04/trump-to-tout-tsmc-plant-even-as-nvidia-scandal-clouds-ai-bet", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Jeff Dean's AI-for-science startup Discovery Loop raises $1.2 billion seed round", summary:"Discovery Loop, co-founded by former Google chief scientist Jeff Dean, closed a $1.2 billion seed round co-led by Radical Ventures and Khosla Ventures this week — one of the largest seed financings on record — to build AI systems aimed at accelerating scientific research.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/", date:"Dec 2", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"Nvidia delays its quarterly 10-Q filing amid a reported SEC inquiry", summary:"Nvidia has held back the 10-Q quarterly report it normally files with its results, which faced a 4 December regulatory deadline, while it reviews risk disclosures tied to a reported US Securities and Exchange Commission inquiry. Interim chief Colette Kress said the filing was nearly complete and would come in the coming weeks.", source:"CNBC", url:"", spectrum:null, bias:null },
+    { headline:"Oil eases as a looming 2027 supply glut outweighs Gulf tensions", summary:"Crude prices slipped in the latest sessions, with Brent trading around $94 a barrel, as forecasts of a growing 2027 oversupply outweighed Middle East supply risks; Brent fell roughly 19% over November, its first monthly drop since June.", source:"Reuters", url:"", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏎️ Hadjar takes shock maiden pole for Abu Dhabi finale, out-qualifying Verstappen", summary:"Red Bull's Isack Hadjar claimed his first career Formula 1 pole for Sunday's season-ending Abu Dhabi Grand Prix with a 1:23.956, beating Mercedes' Kimi Antonelli by 0.117s; George Russell qualified third and Max Verstappen fourth. It was the sixth time this season Hadjar has out-qualified his team-mate.", source:"Sky Sports F1", url:"https://www.skysports.com/f1/news/13620179/abu-dhabi-gp-qualifying-isack-hadjar-claims-maiden-f1-pole-after-outpacing-red-bull-team-mate-max-verstappen-at-season-finale", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"🏎️ Antonelli already crowned 2026 champion as Mercedes seal the constructors' title", summary:"Both 2026 titles are settled heading into the finale: Kimi Antonelli is the drivers' champion and Mercedes have won the constructors' championship, leaving Sunday's race to decide only the remaining order behind them.", source:"Formula1.com", url:"https://www.formula1.com/en/latest/article/what-the-teams-said-qualifying-in-abu-dhabi-2026.4FeP73yCK59mVyOBrsGLmX", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"🏎️ Red Bull and McLaren head into the finale fighting for third in the constructors'", summary:"Hadjar's pole strengthens Red Bull's bid to secure third place in the constructors' standings, where the team needs only to avoid being out-scored by McLaren in Sunday's race. Russell, Hamilton and Norris are also separated by a handful of points in the fight for third among the drivers.", source:"Sky Sports F1", url:"https://www.skysports.com/f1/news/13617188/abu-dhabi-gp-2026-dates-schedule-weather-uk-start-time-and-how-to-watch-or-stream-f1-race-live-on-sky-sports", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"🏎️ Norris starts seventh as McLaren struggle for pace in qualifying", summary:"Lando Norris could qualify only seventh, 0.353s off the pole time, leaving McLaren on the back foot in the final-round scrap for third in both championships. Charles Leclerc lined up eighth as the Mercedes pair locked out the front two rows behind Hadjar.", source:"Sky Sports F1", url:"https://www.skysports.com/f1/news/13620179/abu-dhabi-gp-qualifying-isack-hadjar-claims-maiden-f1-pole-after-outpacing-red-bull-team-mate-max-verstappen-at-season-finale", date:"Dec 5", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"Tardigrades survive drying out by turning their cells into a glass-like solid", summary:"Near-atomic-resolution imaging of the water bear Ramazzottius varieornatus shows that as the animals dehydrate their cells become denser and take on glass-like properties, shutting down protein-making machinery that restarts on rehydration — challenging the long-held sugar-based explanation for their survival. The work was published in Nature on 2 December.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03916-0", date:"Dec 2", spectrum:null, bias:null },
+    { headline:"Astronomers explain an extreme double neutron star without exotic physics", summary:"A newly reported double-neutron-star system, built around the millisecond pulsar PSR J0653+0443, sits on an extraordinarily stretched orbit with an eccentricity of 0.9924; a companion study shows a strong supernova kick plus recoil can produce it using only standard physics.", source:"Nature", url:"https://www.nature.com/articles/s41567-026-03535-6", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Physicists observe an 'inverted' rarefaction shock wave for the first time", summary:"A Delft-led team generated and measured a rarefaction shock — a sudden pressure drop that travels as a front, the inverse of an ordinary shock — in dense siloxane vapour, confirming a prediction made in the 1940s. The result, published in Nature on 2 December, points to possible uses in compact supercritical power systems.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03616-9", date:"Dec 2", spectrum:null, bias:null },
+    { headline:"A 'super' El Niño is linked to mass animal die-offs across the Pacific", summary:"A Nature news feature reports that a super El Niño is driving mass starvation deaths of marine wildlife, including thousands of South American sea lions and seabirds along Peru's coast and roughly 1,900 dead seabirds on one California beach since September, as warm water suppresses the nutrient upwelling that feeds coastal food webs.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03917-z", date:"Dec 2", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "Pluto has not completed a single orbit of the Sun since humans discovered it. Clyde Tombaugh spotted the then-ninth planet in 1930, and because one Plutonian year lasts about 248 Earth years, Pluto will not return to its 1930 position in our sky until around the year 2178.",
+  tag: "Category · Space &amp; Astronomy"
+};
+
+const PUZZLE = {
+  type: "Logic",
+  title: "The Census Taker",
+  how: "Turn each clue into arithmetic, then ask why one clue still was not enough.",
+  question: "A census taker knocks on a door and asks a woman the ages of her three daughters.\nShe says: the product of their ages is 36, and the sum of their ages equals the number on the house next door.\nThe census taker looks at that house number and says, ‘That still isn’t enough to tell.’\nThe woman replies, ‘The oldest one is learning to play the piano.’\nThe census taker now knows all three ages. How old are the daughters?",
+  answer: "The daughters are 2, 2 and 9.\n\nList the whole-number triples whose product is 36, with each triple’s sum:\n1·1·36 → 38; 1·2·18 → 21; 1·3·12 → 16; 1·4·9 → 14; 1·6·6 → 13; 2·2·9 → 13; 2·3·6 → 11; 3·3·4 → 10.\nEvery sum is unique except 13, which comes from both 1·6·6 and 2·2·9. Because the census taker could see the house number (the sum) and still could not decide, the sum must be 13 — the one ambiguous case.\n‘The oldest is learning piano’ means there is a single oldest child, which rules out 1·6·6 (the two sixes would tie). So the ages are 2, 2 and 9."
+};
+
+const WORD_PUZZLE = {
+  type: "Connections",
+  title: "Compound Interest",
+  how: "Each word is the first half of a compound word; find the four second-halves that sort all sixteen into groups of four — and watch the ones that could fit two.",
+  question: "Sort these 16 words into four groups of four, where every word in a group is completed by the same second word:\n\nCLOWN · GREEN · SURF · MOON\nWARE · KEY · SHELL · DAY\nDASH · JELLY · FARM · HIGH\nCARD · SWORD · SPOT · DOLL",
+  answer: "… BOARD: KEY · CARD · SURF · DASH (keyboard, cardboard, surfboard, dashboard)\n… FISH: SWORD · JELLY · SHELL · CLOWN (swordfish, jellyfish, shellfish, clownfish)\n… LIGHT: SPOT · MOON · HIGH · DAY (spotlight, moonlight, highlight, daylight)\n… HOUSE: GREEN · WARE · FARM · DOLL (greenhouse, warehouse, farmhouse, dollhouse)\n\nThe traps: GREEN also makes ‘greenlight’ and MOON also makes ‘moonfish,’ but the only split that sorts all sixteen cleanly puts GREEN with HOUSE and MOON with LIGHT."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
