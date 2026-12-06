@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-07",
-      "topic_key": "carrot",
-      "text": "Carrots were originally purple, white or yellow; the orange carrot was bred by Dutch growers, first recorded in 1721, and gets its colour from beta-carotene."
-    },
-    {
       "date": "2026-10-08",
       "topic_key": "webcam",
       "text": "The world’s first webcam was created in 1991 to watch the Trojan Room coffee pot at the University of Cambridge."
@@ -279,14 +274,14 @@
       "date": "2026-12-06",
       "topic_key": "pluto",
       "text": "Pluto has not completed a single orbit of the Sun since humans discovered it. Clyde Tombaugh spotted the then-ninth planet in 1930, and beca"
+    },
+    {
+      "date": "2026-12-07",
+      "topic_key": "quarantine",
+      "text": "The word quarantine comes from the Italian quaranta giorni (forty days); during the Black Death, Venice and its port of Ragusa made arriving ships wait 40 days before anyone could come ashore."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-06",
-      "type": "visual",
-      "title_key": "painted-cube"
-    },
     {
       "date": "2026-11-07",
       "type": "logic",
@@ -431,14 +426,14 @@
       "date": "2026-12-06",
       "type": "logic",
       "title_key": "census-taker"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "quantitative",
+      "title_key": "the-messenger-dog"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-06",
-      "type": "grouping",
-      "title_key": "birds-of-a-feather"
-    },
     {
       "date": "2026-11-07",
       "type": "ladder",
@@ -583,6 +578,11 @@
       "date": "2026-12-06",
       "type": "grouping",
       "title_key": "compound-interest"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "ladder",
+      "title_key": "warming-up"
     }
   ]
 }

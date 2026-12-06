@@ -5000,3 +5000,34 @@ is empty until the first run.
 2026-12-06	Astronomers explain an extreme double neutron star without exotic physics	83197ff1	neutron star,pulsar,eccentricity
 2026-12-06	Physicists observe an 'inverted' rarefaction shock wave for the first time	3f8c6762	rarefaction shock,Delft,siloxane
 2026-12-06	A 'super' El Nino is linked to mass animal die-offs across the Pacific	f3f18d7b	El Nino,die-off,Pacific
+2026-12-07	Update: Workers' Party rejects 'unjustified' US tariffs, says Singapore should not change policies to win relief	5f9e5b60	singapore,workers party,us tariffs,lawrence wong
+2026-12-07	Singapore says it will help the US vet local firms that use advanced chips	b91c064f	singapore,lawrence wong,export controls,advanced chips
+2026-12-07	Singapore PM Lawrence Wong targeted by hundreds of Chinese-language fake AI videos	0d1d1ce0	singapore,lawrence wong,fake ai videos,disinformation
+2026-12-07	Driver who left a Yishun boy permanently disabled jailed 12 months	ffb71be1	singapore,yishun,driver jailed,court
+2026-12-07	Singaporean couple jailed for setting fire to a family home after a dispute	fe139c18	singapore,hougang,arson,court
+2026-12-07	Update: India's Parliament clears Modi bill to expand the Lok Sabha to 850 seats	cbe0865d	india,lok sabha,delimitation,modi,parliament
+2026-12-07	Foreign investors poured a record US$17 billion into Indian stocks in November	2ddfa7f8	india,foreign investors,stocks,markets
+2026-12-07	Modi economic adviser warns 'silent killer' inflation could sap growth	de17ae28	india,shamika ravi,inflation,rbi
+2026-12-07	Indian rupee caps its best month against the dollar in eight years	e174a47c	india,rupee,dollar,rbi
+2026-12-07	UK coverage is unavailable in today's edition	b61e7b4f	uk,sources unavailable
+2026-12-07	Russian missile and drone barrage kills at least 12 across Ukraine	1899328f	russia,ukraine,kyiv,missile strike
+2026-12-07	Israeli strike in Gaza City kills Hamas armed-wing chief Nafez Sabih	482c6f16	israel,gaza,hamas,nafez sabih,katz
+2026-12-07	Pro-Maduro crowd attacks Venezuelan opposition convoy during a pilgrimage	7d23586c	venezuela,maduro,machado,gonzalez
+2026-12-07	Hezbollah protests shake Beirut as Lebanon's president urges calm	8728c8ed	lebanon,hezbollah,beirut,aoun,salam
+2026-12-07	Vibe-coding startup Anything shuts down a year after a $100 million valuation	2e2d008a	anything,vibe coding,ai app builder,shutdown
+2026-12-07	Amazon unveils Ergo, its first open-weight AI model, at re:Invent	68384e8f	amazon,ergo,open-weight model,trainium3,re:invent
+2026-12-07	Microsoft's buyout offer to 60,000 workers nears its deadline	837e5f70	microsoft,buyout,layoffs,ai
+2026-12-07	Automattic buys AI design tool Miles for WordPress amid a reorganization	d032d94a	automattic,wordpress,miles,acquisition
+2026-12-07	AWS to let enterprises run Anthropic's Claude on-premises for the first time	2bc4f4ad	aws,anthropic,claude,on-premises
+2026-12-07	US Federal Reserve expected to raise rates to 4%-4.25% at this week's meeting	1f03c1fc	federal reserve,interest rates,waller,inflation
+2026-12-07	Safran agrees to buy night-vision maker Theon for 3.7 billion euros	d52343b9	safran,theon,acquisition,defence
+2026-12-07	Dangote refinery lists in Africa's biggest IPO, handing its founder a $1.24 billion payout	6a451d24	dangote,refinery,ipo,nigeria
+2026-12-07	Bank of Canada set to resume rate hikes in a year-end central-bank round	a2a79be1	bank of canada,interest rates,central banks,inflation
+2026-12-07	Verstappen wins the Abu Dhabi season finale, passing Piastri late	6b4ccc0c	formula 1,verstappen,piastri,abu dhabi grand prix
+2026-12-07	Norris penalised to fifth, costing McLaren third in the constructors'	4d71f6dd	formula 1,norris,mclaren,red bull,constructors
+2026-12-07	Hadjar starts on pole but fades to eighth at Yas Marina	143f3918	formula 1,hadjar,ferrari,yas marina
+2026-12-07	Verstappen's emotional finale win comes amid a family loss and an engineer's farewell	e4e4fed8	formula 1,verstappen,lambiase,abu dhabi
+2026-12-07	Gaia's final data release maps two billion stars and a new family of black holes	ff8527d5	gaia,esa,black holes,star map
+2026-12-07	OpenAI says an AI model has disproved a form of the Poincare conjecture	f100a659	openai,poincare conjecture,ai,mathematics
+2026-12-07	Study explains how eggshells resist damage yet stay weak enough to hatch	509a413b	eggshell,biomechanics,nature,emu
+2026-12-07	Exercise-made 'vesicles' restore memory in Alzheimer's mice, study finds	479533bc	exercise,extracellular vesicles,irisin,alzheimers,mice
