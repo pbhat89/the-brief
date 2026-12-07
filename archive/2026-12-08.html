@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Tue, 8 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Tuesday, 8 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Tuesday, 8 December 2026 · 🔍 26 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"One worker killed, six injured in explosion at a Jurong Island biomass silo", summary:"A 24-year-old worker died and six others were hurt in an explosion at a silo holding biomass material on Jurong Island. The Ministry of Manpower is investigating and has ordered the operator to stop all work involving biomass.", source:"Mothership", url:"https://mothership.sg/2026/12/1-worker-dead-explosion-jurong-island-silo/", date:"Dec 6", spectrum:null, bias:null },
+    { headline:"Self-driving vehicles not at fault in two of seven incidents since July: LTA", summary:"In its first autonomous-vehicle pulse report, the Land Transport Authority said AVs were not at fault in two of the seven incidents logged since trials widened in July 2026, and that no AV-related crash has caused injury or death.", source:"Mothership", url:"https://mothership.sg/2026/12/launch-of-autonomous-vehicles-pulse-report/", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"MediSave to cover scans in Johor Bahru under an expanded overseas scheme", summary:"Health Minister Ong Ye Kung said the overseas MediSave scheme will be extended to cover standard imaging such as ultrasound, CT and MRI scans in Johor Bahru, with a relaunch targeted for the middle of next year.", source:"Mothership", url:"https://mothership.sg/2026/12/ong-ye-kung-overseas-medisave/", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"About 35,000 travellers fined S$8.3 million for undeclared purchases at checkpoints", summary:"Singapore Customs fined roughly 35,000 travellers a total of about S$8.3 million between January and October 2026 for failing to declare overseas purchases at the country's land, air and sea checkpoints.", source:"Mothership", url:"https://mothership.sg/2026/12/35000-travellers-fined-over-s8-3-million-for-failing-to-declare-overseas-purchases-at-spore-checkpoints-in-jan-oct-2026/", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Soh Rui Yong wins a seventh straight national marathon title", summary:"Distance runner Soh Rui Yong, 35, won the Singapore national marathon for a seventh consecutive year, extending a run of titles that stretches back about a decade.", source:"Mothership", url:"https://mothership.sg/2026/12/soh-rui-yong-2026-marathon/", date:"Dec 6", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"Delhi's toxic air tied to a rise in stillbirths and premature births, doctors say", summary:"Doctors in New Delhi report rising pregnancy complications, including stillbirths and premature deliveries, that they link to prolonged exposure to hazardous air. PM10 reached 339 micrograms per cubic metre on 19 November, more than seven times the WHO 24-hour guideline.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/6/premature-births-deformities-the-newborn-victims-of-new-delhis-toxic-air", date:"Dec 6", spectrum:null, bias:null },
+    { headline:"Minister and Modi aide uses Islamophobic slur in Parliament, drawing opposition fury", summary:"A junior minister and aide to Prime Minister Narendra Modi used an Islamophobic slur during a parliamentary exchange, Al Jazeera reported, prompting condemnation from opposition MPs amid a heated session dominated by the government's electoral-overhaul bills.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/indian-minister-an-aide-to-modi-uses-islamophobic-slur-in-parliament", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"US offers India a 17% tariff if a trade deal is reached, down from 25%", summary:"The US Trade Representative's proposal would set India's tariff at 17 percent with a deal and 25 percent without, with written comments due 5 January. Analysts expect any signing around the G20 summit in Miami on 14-15 December, as Modi also prepares a visit to Canada.", source:"SCMP", url:"https://www.scmp.com/week-asia/economics/article/3376888/why-trumps-tariff-pressure-tactic-offers-india-slim-gains-steep-political-cost", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"India's central bank raises rates 50 basis points to 6%, double most forecasts", summary:"The Reserve Bank of India lifted its benchmark rate by a sharper-than-expected 50 basis points to 6 percent, with Governor Sanjay Malhotra warning that inflation pressures were turning 'entrenched and broad-based' and signalling that further increases could follow.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"Burnham pledges a 'significant' long-range cruise-missile package for Ukraine", summary:"UK Prime Minister Andy Burnham, after meeting President Volodymyr Zelenskyy in London, confirmed Britain will supply Ukraine with a significant package of long-range cruise missiles next month.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/7/ukraines-zelenskyy-warns-of-russian-attacks-on-european-financial-systems", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"UK delays a decision on the Rosebank oil field to 2027, splitting Labour MPs", summary:"The energy secretary pushed back a ruling on developing the North Sea Rosebank oil field to 2027, a delay that has divided Labour MPs and angered climate campaigners; officials signalled no decision before Christmas.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/4/why-is-burnham-pushing-a-call-on-uks-rosebank-oil-field-back-to-2027", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Burnham's 10-year 'Plan for Britain' hits drafting snags before a 17 December speech", summary:"Prime Minister Andy Burnham is due to set out a 10-year plan for Britain on 17 December, but Bloomberg reported the long-term strategy has proved harder to draft than expected amid rapid AI-driven change.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-05/burnham-finds-long-term-plans-aren-t-so-easy-in-age-of-ai", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"UK to launch a 350 million pound fund to support its chemicals industry", summary:"Business Secretary Jonathan Reynolds announced a 350 million pound Critical Chemicals fund to shore up domestic producers, with a separate 120 million pound pool planned for the ceramics sector in the new year.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-05/uk-to-launch-funds-to-support-chemicals-and-ceramics-industries", date:"Dec 5", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Romania rejects Russian demands for NATO to pull forces from Eastern Europe", summary:"Romania dismissed Russian demands that NATO withdraw forces from its eastern flank, and alliance chief Mark Rutte said NATO's posture is not up for negotiation in US-brokered Ukraine peace talks.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/7/romania-rejects-russias-demands-on-natos-eastern-flank-posture", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Update: Lebanon's pro-Hezbollah protests enter a seventh day as injuries pass 115", summary:"Hezbollah supporters blocked roads and burned tyres in Beirut for a seventh day over the referral of an explosives case to a security court. Information Minister Paul Morcos said more than 115 soldiers and police have been injured, while PM Nawaf Salam refused to back down.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/7/hezbollah-supporters-block-roads-burn-tyres-as-protests-in-lebanon-persist", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"US soldier's insider-trading trial over betting on Maduro's ouster opens in New York", summary:"Jury selection began in Manhattan for Master Sgt. Gannon Ken Van Dyke, accused of using classified information to bet on Nicolas Maduro's ouster via Polymarket. He pleaded not guilty to five counts, including wire fraud, after allegedly making about $400,000 on 13 wagers.", source:"Al Jazeera", url:"https://www.aljazeera.com/economy/2026/12/7/trial-begins-for-us-soldier-in-maduro-betting-scandal", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Nigeria declared Ebola-free after 42 days with no new infection", summary:"Health Minister Muhammad Ali Pate declared Nigeria Ebola-free in Abuja after the required 42-day monitoring period passed without a new case. The outbreak of the Bundibugyo strain, brought under control within about 21 days, caused 20 infections and eight deaths.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection", date:"Dec 7", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"OpenAI and Anthropic set a mid-2027 deadline to move to post-quantum cryptography", summary:"OpenAI and Anthropic said they will finish migrating their systems to post-quantum cryptography by the first half of 2027 after researchers found weaknesses in widely used internet encryption. Both stressed the flaws are not an immediate, widespread threat and said findings were shared with the US government.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"AI video startup Higgsfield nears a $15 billion valuation", summary:"Higgsfield is closing in on a funding round valuing the AI video-generation startup at about $15 billion, Bloomberg reported, an extension of its August Series B that would push that round past $1.5 billion.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"AI coding startup Cognition raises over $3 billion at a $78 billion valuation", summary:"Cognition raised more than $3 billion in a round led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed, valuing the AI coding startup at about $78 billion, Bloomberg reported.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Pangram's CEO says its AI-text detector is not 'infallible' after a $50 million round", summary:"Days after raising $50 million led by Andreessen Horowitz, the chief executive of AI-text detector Pangram pushed back on criticism by conceding the tool should not be treated as infallible, TechCrunch reported.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible", date:"Dec 6", spectrum:null, bias:null },
+    { headline:"Meta nears a deal to lease AI chips from a Google-Blackstone venture", summary:"Meta is close to renting AI chips from Crux, a computing venture backed by Blackstone, and is separately near a deal with Google Cloud for capacity that could be worth tens of billions of dollars, Bloomberg reported.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-02/meta-nears-deal-to-lease-ai-chips-from-google-blackstone-venture", date:"Dec 2", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"US stocks drop as the AI trade wobbles; S&P 500 falls 1% to 7,222", summary:"Wall Street fell Monday on fresh jitters over AI spending and revenue. The S&P 500 lost 1.02 percent to 7,222.54, the Nasdaq Composite dropped 1.49 percent to 23,826.04, and the Dow slid 340 points, or 0.67 percent, to 50,420.61.", source:"CNBC", url:"https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Bitcoin posts its biggest three-day slide since 2013 on quantum-security fears", summary:"Bitcoin fell about 30 percent from Thursday to Saturday in what CNBC called its largest three-day loss since 2013, dropping below $50,000 for the first time in two years after US agencies and AI labs urged a shift to post-quantum encryption. It traded near $46,000 on Monday.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"Tesla and SpaceX call off merger talks over valuation", summary:"Tesla and SpaceX said they have terminated discussions about a potential merger after failing to agree on terms, including valuation. Tesla shares fell 10.37 percent on Monday.", source:"CNBC", url:"https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Blue Origin valued at about $140 billion after its first outside funding round", summary:"Jeff Bezos's rocket company Blue Origin closed its first external funding round, reaching a valuation of roughly $140 billion, CNBC reported.", source:"CNBC", url:"https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"OpenAI revenue miss hits AI chip stocks as Broadcom and AMD slide", summary:"AI chip and 'neocloud' stocks sold off after a Wall Street Journal report said OpenAI ended November near $50 billion in annualized revenue, roughly 20 percent below its internal fourth-quarter target; Broadcom fell about 7.8 percent and AMD about 8 percent.", source:"CNBC", url:"https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏎️ F1's post-season test opens at Yas Marina as young drivers take over", summary:"Formula 1's post-season running began at the Yas Marina Circuit, with teams handing their 2026 cars to young drivers. Audi fielded junior Freddie Slater, who had earlier made rookie practice outings in Mexico City and Sao Paulo.", source:"Formula1.com", url:"https://www.formula1.com/en/latest/article/slater-to-drive-for-audi-in-abu-dhabi-post-season-test.vpzPMVWHL9FedzM0uZF9m", date:"Dec 8", spectrum:null, bias:null },
+    { headline:"🏎️ Verstappen skips the Abu Dhabi post-season test", summary:"Fresh off his Abu Dhabi win, Max Verstappen sat out the post-season test, saying he was happy to miss it after a season in which he was open about disliking the current generation of car and power unit.", source:"Sky Sports F1", url:"https://www.skysports.com/f1/news/13621182/max-verstappen-explains-absence-from-post-season-abu-dhabi-test-and-why-he-is-not-going-to-miss-f1-2026-red-bull-car", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"🏎️ Verstappen to race the 2027 Daytona 24 Hours with Mercedes", summary:"Max Verstappen will contest the Daytona 24 Hours on 28-31 January 2027 in a Mercedes, Autosport reported, though he will miss the official Daytona test on 10-11 December because he is required at the FIA gala.", source:"Autosport", url:"https://www.autosport.com/imsa/news/verstappen-to-contest-daytona-24-hours-with-mercedes/10879912/", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"🏎️ Antonelli to collect his title trophy at the FIA gala in Shanghai", summary:"Newly crowned 2026 champion Kimi Antonelli will receive the drivers' trophy at the FIA's annual prize-giving gala in Shanghai on 12 December, about six weeks after he clinched the title; the top three finishers are required to attend.", source:"ESPN", url:"https://www.espn.com/f1/story/_/id/50354613/kimi-antonelli-f1-champion-why-trophy-2026", date:"Dec 7", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"Physicists report the rare 'glueball', a particle made of pure force, after a 20-year hunt", summary:"A Nature feature describes how the BESIII collaboration in Beijing, sifting nearly 10 billion J/psi meson decays, built the case that the particle X(2370), first glimpsed in 2009, is a glueball, a knot of the strong force with no quarks. Some physicists say other explanations remain open.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03732-6", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Asteroid Bennu yields first evidence of life's phosphate bonds forming without life", summary:"Analysis of NASA OSIRIS-REx samples found trace methyl and ethyl phosphoesters, the first evidence of naturally occurring abiotic phosphorylation, Nature reported. Researchers say evaporating phosphate-rich fluids on Bennu's parent body likely forged the compounds.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03611-0", date:"Dec 2", spectrum:null, bias:null },
+    { headline:"Gene therapy restores hearing in children born deaf, early trial finds", summary:"In a Nature Medicine trial, eight children and adults with DFNB9 congenital deafness received a single inner-ear injection of an AAV gene therapy. Hearing improved in every treated ear with no dose-limiting toxicities over 26 weeks, though the authors say longer follow-up is needed.", source:"Nature Medicine", url:"https://www.nature.com/articles/s41591-026-04763-2", date:"Dec 4", spectrum:null, bias:null },
+    { headline:"Lab-grown heart muscle passes an early clinical milestone in heart-failure patients", summary:"Nature reported interim results from the BioVAT-HF trial, in which patients with advanced heart failure received grafts of engineered heart muscle grown from induced pluripotent stem cells. An eight-patient dose-finding phase showed gains in heart-wall thickness, pumping function and quality of life at three months.", source:"Nature", url:"https://www.nature.com/articles/d41591-026-00031-5", date:"Dec 4", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "Nintendo is far older than most of its games: it was founded in Kyoto in 1889 by Fusajiro Yamauchi to make hanafuda, handmade Japanese playing cards. For most of its first century it sold cards and toys, and only moved into electronic games and home consoles in the 1970s - more than 80 years after it began.",
+  tag: "Category · History & Business"
+};
+
+const PUZZLE = {
+  type: "Lateral Thinking",
+  title: "What the Field Remembers",
+  how: "Ask what everyday thing could leave exactly those objects behind, with no person involved.",
+  question: "Early one afternoon, a walker crossing an open field finds five lumps of coal, a carrot and a scarf lying together on the grass. No one is nearby, and no one placed them there on purpose. How did they come to be there?",
+  answer: "They are what is left of a melted snowman.\nChildren had built a snowman on the field, using the coal for its eyes and buttons, the carrot for its nose, and the scarf around its neck. When the weather warmed and the snow melted away, only the non-melting decorations stayed behind on the grass."
+};
+
+const WORD_PUZZLE = {
+  type: "Anagram",
+  title: "Fit for Purpose",
+  how: "Rearrange every letter of each clue to spell a word or phrase whose meaning matches the clue.",
+  question: "Each clue is an anagram of a word or phrase that aptly describes it. Unscramble all four, using every letter exactly once:\n\n1. DORMITORY\n2. THE EYES\n3. A DECIMAL POINT\n4. SLOT MACHINES",
+  answer: "1. DORMITORY -> DIRTY ROOM\n2. THE EYES -> THEY SEE\n3. A DECIMAL POINT -> I'M A DOT IN PLACE\n4. SLOT MACHINES -> CASH LOST IN ME\nEach solution uses exactly the same letters as its clue."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

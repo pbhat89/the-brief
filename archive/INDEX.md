@@ -5031,3 +5031,38 @@ is empty until the first run.
 2026-12-07	OpenAI says an AI model has disproved a form of the Poincare conjecture	f100a659	openai,poincare conjecture,ai,mathematics
 2026-12-07	Study explains how eggshells resist damage yet stay weak enough to hatch	509a413b	eggshell,biomechanics,nature,emu
 2026-12-07	Exercise-made 'vesicles' restore memory in Alzheimer's mice, study finds	479533bc	exercise,extracellular vesicles,irisin,alzheimers,mice
+2026-12-08	One worker killed, six injured in explosion at a Jurong Island biomass silo	532604f7	singapore,jurong island,explosion,biomass
+2026-12-08	Self-driving vehicles not at fault in two of seven incidents since July: LTA	c388b013	singapore,lta,autonomous vehicles
+2026-12-08	MediSave to cover scans in Johor Bahru under an expanded overseas scheme	42b5bef5	singapore,medisave,ong ye kung,johor bahru
+2026-12-08	About 35,000 travellers fined S$8.3 million for undeclared purchases at checkpoints	9da99f73	singapore,customs,undeclared purchases
+2026-12-08	Soh Rui Yong wins a seventh straight national marathon title	8601316e	singapore,soh rui yong,marathon
+2026-12-08	Delhi's toxic air tied to a rise in stillbirths and premature births, doctors say	1c6c6d49	india,delhi,air pollution,health
+2026-12-08	Minister and Modi aide uses Islamophobic slur in Parliament, drawing opposition fury	2ce516f2	india,parliament,modi,islamophobic slur
+2026-12-08	US offers India a 17% tariff if a trade deal is reached, down from 25%	f4a004b3	india,us tariffs,trade deal,g20
+2026-12-08	India's central bank raises rates 50 basis points to 6%, double most forecasts	a6f2f88c	india,rbi,interest rates,malhotra
+2026-12-08	Burnham pledges a 'significant' long-range cruise-missile package for Ukraine	8290c999	uk,burnham,ukraine,cruise missiles
+2026-12-08	UK delays a decision on the Rosebank oil field to 2027, splitting Labour MPs	2752c51a	uk,rosebank,oil field,labour
+2026-12-08	Burnham's 10-year 'Plan for Britain' hits drafting snags before a 17 December speech	f81c9cde	uk,burnham,ten year plan
+2026-12-08	UK to launch a 350 million pound fund to support its chemicals industry	56a66687	uk,chemicals,reynolds,industry fund
+2026-12-08	Romania rejects Russian demands for NATO to pull forces from Eastern Europe	b6453fd5	romania,nato,russia,rutte
+2026-12-08	Update: Lebanon's pro-Hezbollah protests enter a seventh day as injuries pass 115	247c06dd	lebanon,hezbollah,beirut,salam
+2026-12-08	US soldier's insider-trading trial over betting on Maduro's ouster opens in New York	24bf5f60	venezuela,maduro,van dyke,polymarket
+2026-12-08	Nigeria declared Ebola-free after 42 days with no new infection	ecd25f98	nigeria,ebola,pate,who
+2026-12-08	OpenAI and Anthropic set a mid-2027 deadline to move to post-quantum cryptography	c2a27270	openai,anthropic,post-quantum,cryptography
+2026-12-08	AI video startup Higgsfield nears a $15 billion valuation	d9d297a9	higgsfield,ai video,funding
+2026-12-08	AI coding startup Cognition raises over $3 billion at a $78 billion valuation	6355b0fc	cognition,ai coding,funding
+2026-12-08	Pangram's CEO says its AI-text detector is not 'infallible' after a $50 million round	e3629a46	pangram,ai detector,andreessen horowitz
+2026-12-08	Meta nears a deal to lease AI chips from a Google-Blackstone venture	f7ac88f7	meta,google,blackstone,ai chips
+2026-12-08	US stocks drop as the AI trade wobbles; S&P 500 falls 1% to 7,222	85f6c8ff	sp500,nasdaq,stocks,ai trade
+2026-12-08	Bitcoin posts its biggest three-day slide since 2013 on quantum-security fears	ad2844b3	bitcoin,crypto,quantum,selloff
+2026-12-08	Tesla and SpaceX call off merger talks over valuation	d75f17ff	tesla,spacex,merger,musk
+2026-12-08	Blue Origin valued at about $140 billion after its first outside funding round	8b5bd094	blue origin,bezos,funding,space
+2026-12-08	OpenAI revenue miss hits AI chip stocks as Broadcom and AMD slide	94fa4127	openai,broadcom,amd,chip stocks
+2026-12-08	F1's post-season test opens at Yas Marina as young drivers take over	9840d7f1	formula 1,post-season test,yas marina,slater
+2026-12-08	Verstappen skips the Abu Dhabi post-season test	537892fc	formula 1,verstappen,abu dhabi test
+2026-12-08	Verstappen to race the 2027 Daytona 24 Hours with Mercedes	7453db20	formula 1,verstappen,daytona,mercedes
+2026-12-08	Antonelli to collect his title trophy at the FIA gala in Shanghai	ef0b3088	formula 1,antonelli,fia gala,shanghai
+2026-12-08	Physicists report the rare 'glueball', a particle made of pure force, after a 20-year hunt	d5570250	glueball,besiii,particle physics
+2026-12-08	Asteroid Bennu yields first evidence of life's phosphate bonds forming without life	899fcb5f	bennu,phosphoesters,osiris-rex,astrobiology
+2026-12-08	Gene therapy restores hearing in children born deaf, early trial finds	9a220318	gene therapy,deafness,dfnb9,hearing
+2026-12-08	Lab-grown heart muscle passes an early clinical milestone in heart-failure patients	16528561	engineered heart muscle,biovat-hf,stem cells,heart failure
