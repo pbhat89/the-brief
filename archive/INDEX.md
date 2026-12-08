@@ -5066,3 +5066,33 @@ is empty until the first run.
 2026-12-08	Asteroid Bennu yields first evidence of life's phosphate bonds forming without life	899fcb5f	bennu,phosphoesters,osiris-rex,astrobiology
 2026-12-08	Gene therapy restores hearing in children born deaf, early trial finds	9a220318	gene therapy,deafness,dfnb9,hearing
 2026-12-08	Lab-grown heart muscle passes an early clinical milestone in heart-failure patients	16528561	engineered heart muscle,biovat-hf,stem cells,heart failure
+2026-12-09	Former EDB manager charged under Official Secrets Act over 64 emailed documents	18e101d6	edb,official secrets act,singapore,charged
+2026-12-09	Fire guts a Woodlands HDB flat a day after a wedding; neighbours help free a trapped man	3570ffc2	woodlands,hdb,fire,singapore
+2026-12-09	Man allegedly punches a stranger unprovoked at a Marina Bay Sands nightclub	c6280fd2	marina bay sands,assault,police,singapore
+2026-12-09	Singapore matriarch who survived the Japanese Occupation dies at 107	76784180	centenarian,japanese occupation,singapore,dies
+2026-12-09	Body of a man, 35, recovered from Punggol Waterway after he was seen swimming	cf728fb8	punggol waterway,body,police,singapore
+2026-12-09	RBI starts unwinding its dollar defence after the rupee's sharp rebound	9ef57753	rbi,rupee,currency intervention,india
+2026-12-09	India's stock rally fuels record leveraged bets by retail traders	b29c7b84	nifty 50,retail traders,margin loans,india
+2026-12-09	Gukesh wins Game 11 of the World Chess Championship as a broadcast racism row erupts	b1dbee6f	gukesh,world chess championship,sindarov,india
+2026-12-09	Nipah virus alert in Telangana after illnesses linked to contaminated palm toddy	cba134af	nipah virus,telangana,palm toddy,india
+2026-12-09	Modi to make his first Canada visit since 2015 as Carney stays silent on a Toronto rally	c877830f	modi,carney,canada,toronto rally
+2026-12-09	UK coverage is unavailable in today's edition	b61e7b4f	uk,placeholder
+2026-12-09	Trump threatens troop pullbacks and an end to Ukraine aid if a shutdown hits Friday	f9df1a6d	trump,us shutdown,ukraine aid,troops
+2026-12-09	UN Security Council adopts a resolution to protect medical care in war zones	896da430	un security council,resolution,medical care,denmark
+2026-12-09	Eisenkot forms an Israeli government, moving to end Netanyahu's rule	7c720556	eisenkot,israel,netanyahu,government
+2026-12-09	Pakistan says its air strikes killed Afghan soldiers in Nimroz province	3f6900b4	pakistan,afghanistan,nimroz,air strikes
+2026-12-09	Google launches Nano Banana 3, an image model with layers and non-destructive editing	61fac871	google,nano banana 3,image model,gemini
+2026-12-09	Microsoft calls for laws to limit the 'most dangerous' AI capabilities	2275671b	microsoft,brad smith,ai regulation,encryption
+2026-12-09	Inco AI raises $45 million to speed up AI inference using AI agents	10399e50	inco ai,funding,ai inference,b capital
+2026-12-09	AI startup Concept emerges from stealth with $18 million to build 'coworker' agents	80fc0287	concept,andreessen horowitz,operator agent,funding
+2026-12-09	US stocks rebound before the Fed; S&P 500 climbs 0.5% to 7,257	b09e024d	sp 500,nasdaq,federal reserve,stocks
+2026-12-09	Samsung nears a $15 billion deal for AI-cooling maker Modexus Solutions	4e06cbee	samsung,modexus solutions,acquisition,ai cooling
+2026-12-09	Brighthouse Financial shares drop after it scraps a $4.1 billion Aquarian merger	427827f3	brighthouse financial,aquarian capital,merger,terminated
+2026-12-09	Eli Lilly rises on positive drug-trial data as AI-linked stocks wobble	b76cd282	eli lilly,drug trial,obesity,stocks
+2026-12-09	Pirelli brings back its softest C6 tyre, taking F1 to six dry compounds for 2027	754c1a2b	pirelli,c6 tyre,f1,2027
+2026-12-09	Update: Ferrari power units fail on the final day of the Abu Dhabi test as Hadjar sets the pace	58b28af4	ferrari,abu dhabi test,hadjar,f1
+2026-12-09	South Africa complete a 3-0 ODI sweep of Bangladesh in Cape Town	6035152c	south africa,bangladesh,odi,stubbs
+2026-12-09	NASA unveils the first images from the Nancy Grace Roman Space Telescope	219d7ec7	roman space telescope,nasa,first images,carina nebula
+2026-12-09	November was the first month on record more than 2C above pre-industrial levels	d6b8ea6b	copernicus,climate record,el nino,warming
+2026-12-09	Study suggests Venus may have stayed habitable for only about 130 million years	642712c3	venus,habitability,runaway greenhouse,study
+2026-12-09	Brain gene therapy cuts seizures by more than 90% in a small epilepsy trial	4cfc44e0	gene therapy,epilepsy,seizures,nature
