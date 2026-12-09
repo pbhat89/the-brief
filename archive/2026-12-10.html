@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Thu, 10 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Thursday, 10 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Thursday, 10 December 2026 · 🔍 62 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  {
+    "id": "sg",
+    "title": "🇸🇬 Singapore",
+    "color": "#e74c3c",
+    "items": [
+      {
+        "headline": "Resorts World Sentosa VIP manager among four charged in S$11 million laundering probe",
+        "summary": "A 42-year-old VIP relationship manager at Resorts World Sentosa was charged on 9 December alongside three others after police seized more than S$11 million in cash and cryptocurrency. Prosecutors allege he converted scam-linked crypto into casino chips, and the casino has suspended him.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/4-arrested-money-laundering/",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Singapore to more than halve its drink-driving limits from March 2027",
+        "summary": "Law and Second Home Affairs Minister Edwin Tong announced on 8 December that the legal breath-alcohol limit will fall from 35 to 15 micrograms and the blood limit from 80 to 30 milligrams, the first change since 1985, after 888 drink-driving arrests in the first half of 2026.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/singapore-lower-drink-driving-limits/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Two Singaporeans deported from Bali charged over cross-border loanshark syndicate",
+        "summary": "Bryan Neo Shi Jie, 36, and Desmund Tong Mao Yin, 38, were charged on 8 December after being deported from Bali, where they had been detained since October. Police link the unlicensed-moneylending syndicate to at least 1,500 reports, and both were remanded.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/singaporean-men-deported-singapore-bali-moneylending/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "PM Lawrence Wong opens exhibition on China's Four Great Classic Novels",
+        "summary": "Prime Minister Lawrence Wong opened a free exhibition on China's four great classic novels at the National Library on 8 December. The show runs until 6 June 2027.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/four-classics-national-library-singapore-exhibition/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "title": "🇮🇳 India",
+    "color": "#e67e22",
+    "items": [
+      {
+        "headline": "Update: Sindarov beats Gukesh in Game 12 to move within a draw of the world chess title",
+        "summary": "On his 21st birthday in Geneva, Uzbekistan's Javokhir Sindarov beat defending champion D Gukesh in 33 moves of a Petrov Defence, finishing with a queen sacrifice on e2 to lead the FIDE World Championship 7-5. A single draw in either of the last two games would make Sindarov champion, while Gukesh must win both.",
+        "source": "ESPN",
+        "url": "https://www.espn.com/chess/story/_/id/50720887/gukesh-sindarov-live-fide-world-chess-championship-2026-game-12-latest-updates",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Odisha hooch tragedy toll passes 38 as opposition enforces a statewide shutdown",
+        "summary": "At least 38 people have died after drinking methanol-laced spurious liquor in Balasore district's Simulia area, with some reports putting the toll as high as 42. The opposition BJD enforced a statewide bandh on 9 December, demanding the state excise minister's resignation and compensation for victims' families.",
+        "source": "The Print",
+        "url": "https://theprint.in/india/odisha-hooch-tragedy-toll-mounts-to-42-bandh-underway-in-balasore/3119534/",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Indore child's rape and murder: accused shot in police action as chief minister orders probe",
+        "summary": "An eight-year-old girl was raped and killed in Indore, and police say the arrested e-rickshaw driver, Pankaj Talgaiya, 33, was shot in both legs during an escape attempt. On 9 December, Madhya Pradesh Chief Minister Mohan Yadav sought a report on an alleged delay in acting on the family's missing-person complaint.",
+        "source": "The Print",
+        "url": "https://theprint.in/india/indore-rape-murder-case-report-sought-from-adg-on-delay-in-taking-action-mp-cm/3122399",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Asian Development Bank raises India's FY27 growth forecast to 7.1 percent",
+        "summary": "In its December outlook, the Asian Development Bank lifted India's growth projection for the year to March 2027 to 7.1 percent from 7 percent, citing stronger domestic demand and exports, while raising its retail-inflation forecast to 5.2 percent from 5 percent.",
+        "source": "Business Today",
+        "url": "https://www.businesstoday.in/latest/economy/story/adb-raises-indias-fy27-gdp-forecast-to-7-1-but-flags-higher-inflation-whats-driving-the-economy-572118-2026-12-09",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "uk",
+    "title": "🇬🇧 UK News",
+    "color": "#3949ab",
+    "items": [
+      {
+        "headline": "UK bans public-sector ransom payments in a new national cyber action plan",
+        "summary": "Security Minister Dan Jarvis unveiled a National Cyber Action Plan on 9 December barring public-sector bodies and critical-infrastructure operators from paying ransomware demands. The government separately said Iranian state actors were highly likely to have been behind a July attack on UK industrial systems.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/uk-warns-firms-they-face-moment-of-reckoning-on-cybersecurity",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "UK sets 26 May 2027 start date for its under-16 social media ban",
+        "summary": "The government said on 8 December that its ban on under-16s using algorithmic social media will take effect on 26 May 2027, enforced by Ofcom. Non-compliant platforms face fines of up to 18 million pounds or 10 percent of global turnover.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Economists shift to expecting a back-to-back Bank of England rate rise on 17 December",
+        "summary": "With Bank Rate at 4 percent after November's first increase in three years and inflation projected near 5 percent by mid-2027, forecasters including Morgan Stanley and Pantheon moved to expecting a quarter-point rise to 4.25 percent at the 17 December meeting.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-04/a-pre-christmas-boe-rate-hike-comes-into-focus-for-economists",
+        "date": "Dec 4",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Burnham declines to rule out a new household levy to fund the BBC",
+        "summary": "Prime Minister Andy Burnham left open the option of a household levy to replace the TV licence fee as his government prepares revamped BBC funding plans, with Culture Secretary Lisa Nandy drawing up proposals.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/burnham-refuses-to-rule-out-fresh-household-levy-to-fund-bbc",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "title": "🌍 Global / Geopolitics",
+    "color": "#2980b9",
+    "items": [
+      {
+        "headline": "Update: US House passes stopgap funding bill 344-74 as shutdown deadline nears",
+        "summary": "The House voted 344-74 on 9 December for a short-term bill funding the government through 19 March, but the Senate held off to pursue a broader package. Funding lapses at midnight on Friday, and no shutdown had begun.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "South Korea's ruling party moves to impeach the chief justice",
+        "summary": "The Democratic Party and allied parties filed a motion on 9 December to impeach Chief Justice Jo Hee-de, citing the Supreme Court's handling of President Lee Jae-myung's election-law case. It would be the first such attempt in 41 years, with a floor vote possible within days.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/9/south-koreas-governing-party-files-motion-to-impeach-chief-justice",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Brazil's top court leans toward a law that could shorten Bolsonaro's sentence",
+        "summary": "Six of ten Supreme Court justices have voted to uphold a dosimetry law that changes how sentences for coup-related crimes are calculated and could cut Jair Bolsonaro's 27-year term. The virtual session remains open, with the remaining votes expected by mid-December.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/6/brazil-supreme-court-backs-law-that-could-slash-bolsonaros-prison-sentence",
+        "date": "Dec 6",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Lebanon escalates as president refers deadly case to the Judicial Council",
+        "summary": "President Joseph Aoun referred a politically charged explosives case to the Judicial Council on 8 December, saying there was no going back, as Hezbollah-led protests entered a second week, more than 100 security personnel were injured and a nationwide strike was called.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-standoff-with-lebanese-government-escalates-as-protests-spread",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Iran says tankers struck mines in the Strait of Hormuz as the US tightens sanctions",
+        "summary": "Iran's Revolutionary Guard said four non-compliant tankers caught fire after hitting naval mines in the 24 hours to 8 December, a claim not independently verified. Washington announced fresh sanctions on Iran, and a missile was reported downed over Riyadh.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/8/iran-war-live-tehran-wants-real-peace-deal-missile-downed-over-riyadh",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "💻 Tech & AI",
+    "color": "#27ae60",
+    "items": [
+      {
+        "headline": "New York Times sues SpaceX's AI unit over Grok training data",
+        "summary": "The New York Times sued SpaceX Super Intelligence, the renamed xAI, in San Francisco federal court, alleging its Grok model was trained on millions of Times articles and reproduces paywalled stories. The suit seeks billions in damages and the destruction of the infringing models.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-08/new-york-times-sues-spacex-s-ai-unit-for-copyright-infringement",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Google launches Gemini 'minis,' small assistants that take on recurring work tasks",
+        "summary": "Google unveiled minis on 9 December, task-focused Gemini assistants such as Dots and Muse that workers can hand recurring jobs across Workspace apps, as it widened its enterprise agent to web and mobile.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Broadcom's AI chip revenue jumps to about $22 billion as it guides higher",
+        "summary": "Broadcom reported quarterly AI semiconductor revenue of about 22.3 billion dollars, driven by custom-silicon work for OpenAI, Anthropic, Meta and Google, and guided the current quarter's AI chip sales to roughly 26 billion dollars.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/broadcom-s-forecast-tops-estimates-in-sign-of-further-ai-inroads",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "AI search startup Exa raises $500 million at a $7 billion valuation",
+        "summary": "Exa, which builds a web index and retrieval tools for AI agents, closed a 500 million dollar round led by Menlo Ventures at a 7 billion dollar valuation, more than triple its mark seven months earlier, citing over 100 million dollars in annualised revenue.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Robotics-data startup Mecka raises $126 million at a $1.4 billion valuation",
+        "summary": "Mecka, which sells real-world training data and evaluations for robots, raised about 126 million dollars led by Lightspeed at a 1.4 billion dollar valuation, roughly two months after a 60 million dollar round, and says it has passed 100 million dollars in annualised revenue.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "biz",
+    "title": "📈 Business & Markets",
+    "color": "#8e44ad",
+    "items": [
+      {
+        "headline": "Federal Reserve raises rates to 4%-4.25% and signals more hikes in 2027",
+        "summary": "The Federal Reserve raised its target range a quarter point to 4 percent to 4.25 percent on 9 December, its second increase of 2026, and projected two further hikes in 2027. Chair Kevin Warsh said inflation was not deteriorating and resisted pressure to cut.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Melrose receives an 8.8 billion pound takeover approach from Advent and Bain",
+        "summary": "GKN Aerospace owner Melrose Industries said it received a proposal from Advent International and Bain Capital worth up to about 705 pence a share, roughly 8.8 billion pounds and a 31 percent premium, sending its shares up as much as 26 percent in London.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-09/melrose-gets-bain-consortium-takeover-bid-backs-proposal",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Lululemon shares drop about 9% as sales fall and it exits footwear",
+        "summary": "Lululemon reported third-quarter revenue down 9 percent to 2.34 billion dollars, with comparable sales in the Americas off 19 percent, cut its full-year guidance and said it would exit the footwear business. New chief executive Heidi O'Neill called 2027 a reset year.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/08/lululemon-lulu-q3-2026-earnings.html",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Micron jumps about 10% as a buyback restriction expires",
+        "summary": "Micron shares rose about 10 percent on 9 December after a CHIPS Act restriction tied to its 2024 federal funding expired, freeing the chipmaker to repurchase stock. Analysts at Melius estimated it could buy back around 15 percent of its shares, though no program has been announced.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/09/stocks-moving-the-most-today-live-updates.html",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Thor Industries tumbles on an earnings miss and a weak RV outlook",
+        "summary": "Recreational-vehicle maker Thor Industries reported quarterly earnings of 3 cents a share on 2.13 billion dollars in revenue, well short of forecasts, and guided full-year profit far below expectations, sending its shares sharply lower.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/08/stocks-moving-the-most-today-live-updates.html",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "🎾🏏🏎️ Sports",
+    "color": "#c0392b",
+    "items": [
+      {
+        "headline": "🎾 Kouame saves eight match points in a Next Gen ATP Finals epic",
+        "summary": "On the opening day of the Next Gen ATP Finals in Reggio Calabria on 9 December, Moise Kouame beat Pierluigi Basile after saving eight match points, including five in a deciding-set tie-break he had trailed 2-6.",
+        "source": "ATP Tour",
+        "url": "https://www.atptour.com/en/news/kouame-basile-sakamoto-kumstat-next-gen-atp-finals-2026-wednesday",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Kumstat records the fastest match in Next Gen ATP Finals history",
+        "summary": "Jan Kumstat beat Rei Sakamoto in just 48 minutes at the Next Gen ATP Finals in Reggio Calabria on 9 December, the quickest match in the event's history, beating the previous mark of 54 minutes set in 2023.",
+        "source": "ATP Tour",
+        "url": "https://www.atptour.com/en/news/kouame-basile-sakamoto-kumstat-next-gen-atp-finals-2026-wednesday",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Eala draws a Philippine-record crowd for a Bulacan exhibition",
+        "summary": "Alex Eala played compatriot Janice Tjen in an exhibition at the Philippine Arena in Bulacan on 8 December before 31,128 fans, a record attendance for a tennis event in the Philippines.",
+        "source": "ESPN",
+        "url": "https://www.espn.com/tennis/story/_/id/50726532/alex-eala-brings-nation-together-philippine-arena",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏏 Clayton's debut century lifts Australia to 294-6 against New Zealand in Perth",
+        "summary": "Debutant Jack Clayton made an unbeaten 109 from 267 balls on day one of the first Test at Perth Stadium on 9 December, with captain Pat Cummins 34 not out, carrying Australia to 294 for 6 at stumps.",
+        "source": "ESPNcricinfo",
+        "url": "https://www.espncricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-1st-test-1528711/full-scorecard",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "title": "🔬 Other Miscellaneous News",
+    "color": "#1abc9c",
+    "items": [
+      {
+        "headline": "BepiColombo's twin orbiters separate in orbit around Mercury",
+        "summary": "On the night of 9-10 December, Europe's Mercury Planetary Orbiter released Japan's Mio spacecraft into its own orbit, making BepiColombo the first mission to place two orbiters around Mercury at once. The combined spacecraft had reached Mercury on 21 November.",
+        "source": "ESA",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Scientists publish a cell-by-cell atlas of the early human embryo",
+        "summary": "Researchers reported a spatial atlas in Nature Cell Biology mapping how human embryos build their organs from gastrulation through early organogenesis, one of the most detailed maps of early human development to date.",
+        "source": "Nature",
+        "url": "https://www.nature.com/articles/s41556-026-02081-w",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Gaia data reveals thousands of candidate exoplanets",
+        "summary": "NASA highlighted new results from Europe's Gaia mission that identified thousands of potential exoplanets, detected through tiny wobbles in the motions of their host stars and drawn from the observatory's final data release.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": "✦ Fun Fact",
+    "color": "#27ae60",
+    "custom": "fun"
+  },
+  {
+    "id": "puzzle",
+    "title": "🧩 Puzzle",
+    "color": "#e67e22",
+    "custom": "puzzle"
+  },
+  {
+    "id": "wpuzzle",
+    "title": "🔤 Word Puzzles",
+    "color": "#16a085",
+    "custom": "wpuzzle"
+  }
+];
+
+const FUN_FACT = {
+  "text": "The largest desert on Earth is not the Sahara but Antarctica. A desert is defined by how little precipitation falls, not by heat, and Antarctica — about 14 million square kilometres — gets so little snow or rain each year that it qualifies as a polar desert, making it the biggest on the planet.",
+  "tag": "Category · Geography & Earth Science"
+};
+
+const PUZZLE = {
+  "type": "Logic",
+  "title": "All Labels Wrong",
+  "how": "Every label is wrong, so start with the jar whose wrong label rules out the most.",
+  "question": "Three sealed jars sit on a shelf. One holds only red marbles, one only blue marbles, and the third a mix of red and blue. Each jar wears a label — RED, BLUE, or MIXED — but you are told that every single label is wrong. Reaching in without looking, you may draw one marble from exactly one jar of your choosing. What is the fewest draws you need to label all three jars correctly, and from which jar should you draw?",
+  "answer": "One draw, from the jar labelled MIXED.\nBecause every label is wrong, that jar cannot be mixed — it is pure red or pure blue, and the single marble you draw tells you which. Say it is red: that jar is RED.\nNow the jar labelled RED cannot be red (its label is wrong) and cannot be mixed (we have just identified the mixed jar as pure), so it must be BLUE. The last jar, labelled BLUE, is therefore the MIXED one.\n(If the drawn marble were blue, the same reasoning runs the other way.) A single draw settles all three."
+};
+
+const WORD_PUZZLE = {
+  "type": "Letter Boxed",
+  "title": "Around the Square",
+  "how": "Find two words that chain end-to-start and together touch all twelve letters; the knack is a short word ending in a letter that opens a long second one.",
+  "question": "Letter Boxed. Consecutive letters in a word must come from DIFFERENT sides of the square; each new word must begin with the previous word's last letter; use all twelve letters.\n\n        P   C   B\n      +-----------+\n   A  |           |  N\n   R  |           |  U\n   L  |           |  E\n      +-----------+\n        I   M   D\n\nGoal: cover all twelve letters in just two words.",
+  "answer": "One solution: PANIC → CRUMBLED.\nPANIC ends in C, so CRUMBLED can follow it. Together they use every letter — P, A, N, I, C, R, U, M, B, L, E, D — and no step ever links two letters from the same side.\n(Other two-word chains exist; any that uses all twelve letters with legal side-jumps is valid.)"
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

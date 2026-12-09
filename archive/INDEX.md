@@ -5096,3 +5096,37 @@ is empty until the first run.
 2026-12-09	November was the first month on record more than 2C above pre-industrial levels	d6b8ea6b	copernicus,climate record,el nino,warming
 2026-12-09	Study suggests Venus may have stayed habitable for only about 130 million years	642712c3	venus,habitability,runaway greenhouse,study
 2026-12-09	Brain gene therapy cuts seizures by more than 90% in a small epilepsy trial	4cfc44e0	gene therapy,epilepsy,seizures,nature
+2026-12-10	Resorts World Sentosa VIP manager among four charged in S$11 million laundering probe	8d0a11fe	resorts world sentosa,money laundering,charged,singapore
+2026-12-10	Singapore to more than halve its drink-driving limits from March 2027	0dcb2224	edwin tong,drink-driving,alcohol limit,singapore
+2026-12-10	Two Singaporeans deported from Bali charged over cross-border loanshark syndicate	2286d7d0	bryan neo,desmund tong,bali,moneylending,singapore
+2026-12-10	PM Lawrence Wong opens exhibition on China's Four Great Classic Novels	6923f756	lawrence wong,national library,exhibition,singapore
+2026-12-10	Update: Sindarov beats Gukesh in Game 12 to move within a draw of the world chess title	9d605f5a	gukesh,sindarov,world chess championship,game 12
+2026-12-10	Odisha hooch tragedy toll passes 38 as opposition enforces a statewide shutdown	12088215	odisha,balasore,bjd bandh,methanol
+2026-12-10	Indore child's rape and murder: accused shot in police action as chief minister orders probe	3b4fdcf0	indore,mohan yadav,madhya pradesh,rape-murder
+2026-12-10	Asian Development Bank raises India's FY27 growth forecast to 7.1 percent	d50340f6	adb,india gdp,fy27,inflation
+2026-12-10	UK bans public-sector ransom payments in a new national cyber action plan	bf0e68a8	dan jarvis,ransomware,cyber action plan,uk
+2026-12-10	UK sets 26 May 2027 start date for its under-16 social media ban	43052ba7	ofcom,social media ban,under-16s,uk
+2026-12-10	Economists shift to expecting a back-to-back Bank of England rate rise on 17 December	5937613e	bank of england,interest rates,inflation,uk
+2026-12-10	Burnham declines to rule out a new household levy to fund the BBC	2791c43c	burnham,bbc,lisa nandy,uk
+2026-12-10	Update: US House passes stopgap funding bill 344-74 as shutdown deadline nears	fdd6ce28	us house,senate,government shutdown,continuing resolution
+2026-12-10	South Korea's ruling party moves to impeach the chief justice	6355b286	jo hee-de,democratic party,lee jae-myung,south korea
+2026-12-10	Brazil's top court leans toward a law that could shorten Bolsonaro's sentence	7c8e5a45	bolsonaro,supreme court,dosimetry law,brazil
+2026-12-10	Update: Lebanon escalates as president refers deadly case to the Judicial Council	3b4d8707	lebanon,joseph aoun,hezbollah,judicial council
+2026-12-10	Iran says tankers struck mines in the Strait of Hormuz as the US tightens sanctions	a653f0af	irgc,strait of hormuz,oil tankers,iran
+2026-12-10	New York Times sues SpaceX's AI unit over Grok training data	861aefcf	new york times,spacex,grok,xai
+2026-12-10	Google launches Gemini 'minis,' small assistants that take on recurring work tasks	4feac2fa	google,gemini,workspace,ai agents
+2026-12-10	Broadcom's AI chip revenue jumps to about $22 billion as it guides higher	d31a3bad	broadcom,ai chips,custom silicon,earnings
+2026-12-10	AI search startup Exa raises $500 million at a $7 billion valuation	43b12e34	exa,menlo ventures,ai search,funding
+2026-12-10	Robotics-data startup Mecka raises $126 million at a $1.4 billion valuation	6acb2577	mecka,lightspeed,robotics data,funding
+2026-12-10	Federal Reserve raises rates to 4%-4.25% and signals more hikes in 2027	a64cef57	federal reserve,fomc,kevin warsh,interest rates
+2026-12-10	Melrose receives an 8.8 billion pound takeover approach from Advent and Bain	f0aa54a9	melrose industries,advent international,bain capital,takeover
+2026-12-10	Lululemon shares drop about 9% as sales fall and it exits footwear	b7202c90	lululemon,heidi oneill,earnings,footwear
+2026-12-10	Micron jumps about 10% as a buyback restriction expires	9f151edc	micron,chips act,buyback,semiconductors
+2026-12-10	Thor Industries tumbles on an earnings miss and a weak RV outlook	47c722ca	thor industries,rv,earnings,guidance
+2026-12-10	🎾 Kouame saves eight match points in a Next Gen ATP Finals epic	2a6c7927	moise kouame,next gen atp finals,reggio calabria,basile
+2026-12-10	🎾 Kumstat records the fastest match in Next Gen ATP Finals history	d098c600	jan kumstat,rei sakamoto,next gen atp finals,fastest match
+2026-12-10	🎾 Eala draws a Philippine-record crowd for a Bulacan exhibition	00db4b39	alex eala,janice tjen,philippine arena,exhibition
+2026-12-10	🏏 Clayton's debut century lifts Australia to 294-6 against New Zealand in Perth	929b2e70	jack clayton,australia,new zealand,perth
+2026-12-10	BepiColombo's twin orbiters separate in orbit around Mercury	09854a0c	bepicolombo,esa,jaxa,mercury
+2026-12-10	Scientists publish a cell-by-cell atlas of the early human embryo	30a8e56b	human embryo,organogenesis,spatial atlas,nature
+2026-12-10	Gaia data reveals thousands of candidate exoplanets	8caf3af2	gaia,exoplanets,astrometry,nasa

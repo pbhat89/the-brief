@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-10",
-      "topic_key": "venus",
-      "text": "A day on Venus is longer than its year: it rotates once in about 243 Earth days but orbits the Sun in about 225."
-    },
-    {
       "date": "2026-10-11",
       "topic_key": "hawaiian pizza",
       "text": "Hawaiian pizza was invented in Canada by Sam Panopoulos (1962), not in Hawaii or the US."
@@ -279,14 +274,14 @@
       "date": "2026-12-09",
       "topic_key": "sea otter",
       "text": "Sea otters often sleep holding hands, gripping paws in rafts (and anchoring in kelp) so the current does not carry them apart."
+    },
+    {
+      "date": "2026-12-10",
+      "topic_key": "antarctica",
+      "text": "The largest desert on Earth is Antarctica, a polar desert, not the Sahara."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-09",
-      "type": "lateral",
-      "title_key": "glass-of-water"
-    },
     {
       "date": "2026-11-10",
       "type": "visual",
@@ -431,14 +426,14 @@
       "date": "2026-12-09",
       "type": "visual",
       "title_key": "painted-cube"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "logic",
+      "title_key": "all-labels-wrong"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-09",
-      "type": "spellingbee",
-      "title_key": "fresh-coat"
-    },
     {
       "date": "2026-11-10",
       "type": "letterboxed",
@@ -583,6 +578,11 @@
       "date": "2026-12-09",
       "type": "spellingbee",
       "title_key": "full-circle"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "letterboxed",
+      "title_key": "around-the-square"
     }
   ]
 }
