@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-11",
-      "topic_key": "hawaiian pizza",
-      "text": "Hawaiian pizza was invented in Canada by Sam Panopoulos (1962), not in Hawaii or the US."
-    },
-    {
       "date": "2026-10-12",
       "topic_key": "ok",
       "text": "The word OK began as an 1839 joke spelling of 'oll korrect' (all correct)."
@@ -279,14 +274,14 @@
       "date": "2026-12-10",
       "topic_key": "antarctica",
       "text": "The largest desert on Earth is Antarctica, a polar desert, not the Sahara."
+    },
+    {
+      "date": "2026-12-11",
+      "topic_key": "giraffe",
+      "text": "A giraffe's neck can stretch to about 1.8 metres, yet it is built from just seven bones - exactly the same number of nec"
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-10",
-      "type": "visual",
-      "title_key": "counting-the-squares"
-    },
     {
       "date": "2026-11-11",
       "type": "logic",
@@ -431,14 +426,14 @@
       "date": "2026-12-10",
       "type": "logic",
       "title_key": "all-labels-wrong"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "quantitative",
+      "title_key": "doubling-down"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-10",
-      "type": "letterboxed",
-      "title_key": "boxed-in"
-    },
     {
       "date": "2026-11-11",
       "type": "grouping",
@@ -583,6 +578,11 @@
       "date": "2026-12-10",
       "type": "letterboxed",
       "title_key": "around-the-square"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "grouping",
+      "title_key": "bear-with-me"
     }
   ]
 }

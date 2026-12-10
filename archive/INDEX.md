@@ -5130,3 +5130,37 @@ is empty until the first run.
 2026-12-10	BepiColombo's twin orbiters separate in orbit around Mercury	09854a0c	bepicolombo,esa,jaxa,mercury
 2026-12-10	Scientists publish a cell-by-cell atlas of the early human embryo	30a8e56b	human embryo,organogenesis,spatial atlas,nature
 2026-12-10	Gaia data reveals thousands of candidate exoplanets	8caf3af2	gaia,exoplanets,astrometry,nasa
+2026-12-11	Changi Airport Group says cyberattack exposed 1.7 million passengers' passport data	5a83b2a3	changi airport group,cyberattack,passport data,singapore
+2026-12-11	Two teenagers die in a drowning off Sentosa's Tanjong Beach	0ba9d385	tanjong beach,sentosa,drowning,singapore
+2026-12-11	About 3 million Singaporeans receive the final enhanced Assurance Package cash payout	227ecc03	assurance package,cash payout,ministry of finance,singapore
+2026-12-11	More than 782,000 older Singaporeans get CPF top-ups of up to S$1,500	f88a35b5	cpf top-up,seniors,budget 2026,singapore
+2026-12-11	Update: Sindarov dethrones Gukesh to become world chess champion	3cc1944e	gukesh,sindarov,world chess championship,game 13
+2026-12-11	Update: Telangana Nipah outbreak kills five as nearly 700 are quarantined	66bc3aa9	nipah,telangana,palm toddy,india
+2026-12-11	Update: Modi and Carney set to sign an India-Canada trade and intelligence pact in Ottawa	0c7afc8c	modi,carney,india-canada trade,ottawa
+2026-12-11	Rupee rebound prompts analysts to lift forecasts toward 94 per dollar	6fcd496f	rupee,forecasts,oil prices,india
+2026-12-11	Delhi enjoys its cleanest December air in over a decade as winds clear the smog	7da1e51a	delhi,air quality,smog,india
+2026-12-11	UK imposes its first blanket visitor-visa ban on a single country, targeting Eritrea	b2f2c402	home office,eritrea,visa ban,uk
+2026-12-11	Update: Conservatives lose a Commons vote against the BBC streaming levy, 289-95	3b586799	bbc,streaming levy,commons vote,uk
+2026-12-11	UK house prices post their steepest monthly fall in three years, surveyors say	f48f1e89	rics,house prices,pound,uk
+2026-12-11	UK cancels the travel permit of Swedish academic Andreas Malm, who is then deported by France	3206fed4	andreas malm,home office,travel authorisation,uk
+2026-12-11	Update: Eisenkot ousts Netanyahu as Israeli PM after winning a confidence vote	d9140e43	eisenkot,netanyahu,knesset,israel
+2026-12-11	Rubio defends Trump's threat to pull troops and cut Ukraine aid if a shutdown hits	8308b62b	rubio,trump,government shutdown,ukraine aid
+2026-12-11	Putin says Russia will reinforce Kaliningrad and claims big Donbas gains	c6fc2825	putin,kaliningrad,donbas,russia
+2026-12-11	Ukraine, the US and Europe weigh a new round of talks to end the war	59996471	ukraine,umerov,kushner,peace talks
+2026-12-11	Iran's foreign minister visits Baghdad amid US pressure on Iraq	c5ba0ef0	araghchi,iran,iraq,baghdad
+2026-12-11	Nvidia discloses US probes in a delayed filing as its stock hits a 2026 low	c511d9f5	nvidia,sec,jensen huang,10-q
+2026-12-11	Nscale halts Anthropic's West Virginia data centre over a financing crunch	137af059	nscale,anthropic,monarch compute campus,nvidia
+2026-12-11	Meta brings its Muse AI agent to Messenger	36614fad	meta,muse,messenger,ai agents
+2026-12-11	Canva launches an AI assistant, Cora, after layoffs and slowing growth	be3e760e	canva,cora,ai assistant,layoffs
+2026-12-11	Wall Street tumbles in its worst day since November as AI fears deepen	68a2632b	s&p 500,nasdaq,dow,selloff
+2026-12-11	Update: Samsung agrees to buy data-centre cooling firm Modexus for $14.5 billion	f26994c8	samsung,modexus solutions,data-centre cooling,acquisition
+2026-12-11	Synopsys beats estimates while GameStop stumbles on a revenue miss	39d302ac	synopsys,gamestop,earnings,markets
+2026-12-11	Marvell's chief defends the Lumentum deal despite a steep share slide	98e63b9d	marvell,lumentum,acquisition,shares
+2026-12-11	Kumstat becomes the first player into the Next Gen ATP Finals semis	948ffdcc	jan kumstat,next gen atp finals,semi-finals,reggio calabria
+2026-12-11	Update: Clayton makes 144 on debut as New Zealand reach 148-2 in Perth	67c2c097	jack clayton,australia,new zealand,perth
+2026-12-11	McLaren overhauls its junior driver programme for 2027	4b8ae972	mclaren,junior programme,alex dunne,formula 1
+2026-12-11	Landaluce and Blanch win their Red Group openers at the Next Gen Finals	0a82e8d7	martin landaluce,darwin blanch,next gen atp finals,red group
+2026-12-11	Chandra confirms the tightest known pair of supermassive black holes	16a6e2cf	chandra,black holes,young universe,nasa
+2026-12-11	Astronomers spot three candidate exomoons around a single distant planet	833d16b1	exomoons,exoplanet,astrophysical journal letters,astronomy
+2026-12-11	A power plant tied to a huge AI data centre emits 19 times its permitted pollution	0151f38b	colossus 2,tempo satellite,nitrogen oxides,pnas
+2026-12-11	Oldest known elephant butchery site is found in Ethiopia, dated to 2.6 million years	36863c58	ali toyta,ethiopia,elephant butchery,stone tools
