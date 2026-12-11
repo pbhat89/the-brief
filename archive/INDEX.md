@@ -5164,3 +5164,37 @@ is empty until the first run.
 2026-12-11	Astronomers spot three candidate exomoons around a single distant planet	833d16b1	exomoons,exoplanet,astrophysical journal letters,astronomy
 2026-12-11	A power plant tied to a huge AI data centre emits 19 times its permitted pollution	0151f38b	colossus 2,tempo satellite,nitrogen oxides,pnas
 2026-12-11	Oldest known elephant butchery site is found in Ethiopia, dated to 2.6 million years	36863c58	ali toyta,ethiopia,elephant butchery,stone tools
+2026-12-12	PM Wong opens Punggol Digital District, with a robot precinct and 28,000 jobs planned	7add8dac	lawrence wong,punggol digital district,robot precinct,singapore
+2026-12-12	HDB to launch 20,000 BTO flats in 2027, its largest-ever supply of two-room Flexi units	2dec846f	hdb,bto flats,two-room flexi,singapore
+2026-12-12	Scoot flight from Sydney declares an emergency before landing safely at Changi	f45e9a7a	scoot,changi airport,sydney,emergency
+2026-12-12	Working parents in Singapore to get up to 12 days of childcare leave a year from 2028	247caac1	singapore,childcare leave,working parents,2028
+2026-12-12	Man who scanned vegetable price tags to steal an air fryer from Giant is jailed	1e748084	giant supermarket,theft,jail,singapore
+2026-12-12	Modi begins a multi-nation tour, with an India-EU free trade pact set to be signed in Brussels	88bf904d	narendra modi,india-eu,free trade agreement,brussels
+2026-12-12	Trump drops his 'dead economy' jibe to praise India as a US trade deal nears at the G20	a09f25c5	trump,india,us trade deal,g20
+2026-12-12	Drones and elephants join the hunt for a tiger that escaped a Tamil Nadu zoo	c444b909	tamil nadu,tiger,arignar anna zoological park,chennai
+2026-12-12	India's Parliament clears a bill to expand the Lok Sabha by 50%, which the opposition calls a power grab	e9e39454	lok sabha,delimitation,parliament,bjp
+2026-12-12	SpiceJet's auditor resigns and flights are grounded as the Iran war squeezes Indian aviation	78af7eb6	spicejet,auditor,india,aviation
+2026-12-12	UK ministers weigh a universal 'Netflix tax' as a watchdog finds BBC licence income down 26%	5eb166b5	bbc,licence fee,national audit office,uk
+2026-12-12	PM Burnham discloses 54 Manchester City events amid conflict-of-interest questions	9215958b	andy burnham,manchester city,conflict of interest,uk
+2026-12-12	UK sets out a 'war readiness' plan as it faces questions over a 3% defence-spending goal	699959a8	uk,defence spending,war readiness,burnham
+2026-12-12	Burnham delays a decision on the Rosebank oil field to 2027 as 92 Labour MPs object	e51fa877	rosebank,oil field,labour mps,burnham
+2026-12-12	Rubio calls for an immediate 90-day ceasefire in Sudan's civil war	3674dbcc	marco rubio,sudan,ceasefire,quad
+2026-12-12	US ends Temporary Protected Status for Lebanese nationals despite the ongoing conflict	c54ffdbc	united states,lebanon,temporary protected status,deportation
+2026-12-12	A fifth round of US-backed talks opens in Venezuela with no election date in sight	2c9d0d78	venezuela,us-backed talks,jorge rodriguez,elections
+2026-12-12	A researcher's breach exposes passport data of Harry, Meghan, Modi and Sam Altman	33c69ac8	eaton zveare,passport data,immigration systems,data breach
+2026-12-12	AI finance startup Rogo raises $400 million at a $3.75 billion valuation	6c8eb2d1	rogo,series e,bessemer,general catalyst
+2026-12-12	Palantir alumni's startup Conduct hits a $1.35 billion valuation with a $100 million raise	c8ec2a16	conduct,palantir,iconiq,ai coding
+2026-12-12	AI agent Instinct launches its own app ahead of a WhatsApp removal	3277124b	instinct,ai agent,whatsapp,app
+2026-12-12	World Mechanics launches with $30 million to make robot AI more interpretable	395a607b	world mechanics,andreessen horowitz,robots,interpretability
+2026-12-12	Wall Street claws back on Friday but logs a second straight losing week	8b9e3dc3	s&p 500,nasdaq,dow,wall street
+2026-12-12	Adobe shares fall about 6.5% as its 2027 revenue outlook disappoints	9e3f78d2	adobe,revenue outlook,earnings,shares
+2026-12-12	Ciena tumbles more than 11% after a quarterly profit miss	a047bfee	ciena,earnings miss,networking,shares
+2026-12-12	Costco revenue beats but earnings miss as IT-outage panic buying lifts November sales	26896e6a	costco,earnings,november sales,it outages
+2026-12-12	Landaluce, Kumstat and Sakamoto reach the Next Gen ATP Finals semis in Reggio Calabria	82e36b69	next gen atp finals,landaluce,kumstat,sakamoto
+2026-12-12	Update: New Zealand edge four runs ahead of Australia on Day 3 of the Perth Test	0e916068	australia,new zealand,perth test,nicholls
+2026-12-12	F1's youngest-ever champion Antonelli to collect his title at the Shanghai gala	739990e6	kimi antonelli,fia prize giving,shanghai,f1 champion
+2026-12-12	Verstappen confirms a Daytona 24 Hours debut in a Mercedes GT3 in January	e32ae506	max verstappen,daytona 24 hours,mercedes gt3,lone star racing
+2026-12-12	NASA's Voyager 1 resumes sending data to Earth after a three-week silence	87f49990	voyager 1,nasa,engineering data,spacecraft
+2026-12-12	A vast new dust map suggests the Milky Way is riddled with superbubbles	daba6396	milky way,superbubbles,radcliffe wave,dust map
+2026-12-12	Asteroid Bennu samples reveal polyphosphates, the chemistry behind life's energy	d27d253e	asteroid bennu,polyphosphates,atp,origin of life
+2026-12-12	An experimental drug is tested on muscle aboard the ISS to fight spaceflight muscle loss	dc4b9f4c	international space station,muscle loss,experimental drug,nasa
