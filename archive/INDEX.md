@@ -5198,3 +5198,35 @@ is empty until the first run.
 2026-12-12	A vast new dust map suggests the Milky Way is riddled with superbubbles	daba6396	milky way,superbubbles,radcliffe wave,dust map
 2026-12-12	Asteroid Bennu samples reveal polyphosphates, the chemistry behind life's energy	d27d253e	asteroid bennu,polyphosphates,atp,origin of life
 2026-12-12	An experimental drug is tested on muscle aboard the ISS to fight spaceflight muscle loss	dc4b9f4c	international space station,muscle loss,experimental drug,nasa
+2026-12-13	Changi Airport investigates a cyberattack that exposed data on 1.7 million passengers	9232af53	changi airport,cyberattack,passenger data,singapore
+2026-12-13	Singapore court throws out a woman's case against shirtless joggers after 35 police reports	7311828d	singapore,court,shirtless joggers,police reports
+2026-12-13	Singapore's judges swap gavels for microphones in a music video marking 200 years of the rule of law	9938d287	singapore judiciary,rule of law,music video,200 years
+2026-12-13	Survey finds more Chinese firms keeping Singapore headquarters while moving factories out	d555b8cd	chinese firms,singapore,headquarters,factories,kpmg
+2026-12-13	Malaysia to bar Singapore-registered vehicles with unpaid fines from leaving the country	b5fdd51c	malaysia,singapore vehicles,unpaid fines,causeway
+2026-12-13	Modi hails a reset in India-Canada ties in Toronto and says a trade pact will be finalised within a year	9bc8acb5	narendra modi,canada,toronto,mark carney,cepa
+2026-12-13	India and the Czech Republic elevate ties to a strategic partnership and sign seven agreements	a9e6e113	india,czech republic,strategic partnership,babis,defence
+2026-12-13	J&K Congress chief's call for Muslim nations to cut ties over Amit Shah's 'Kathmulla' remark sparks a row	af6cc5fc	tariq hameed karra,amit shah,kathmulla,congress,bjp
+2026-12-13	Three women commissioned as fighter pilots as women make up 21% of the IAF's latest 252 cadets	19fdcb41	indian air force,women fighter pilots,dundigal,cadets
+2026-12-13	Update: Chennai's escaped tiger is still free on day eight after a dart, as the zoo counts a Rs 35-lakh loss	e050e079	vandalur zoo,tiger,chennai,madras high court
+2026-12-13	At least 11 killed and about 1,770 injured in blasts at a Serbian explosives factory	04c2f6bf	serbia,explosives factory,baric,blast,mourning
+2026-12-13	Russia and Ukraine agree to Trump-mediated holiday ceasefires and a large prisoner exchange	ebc06ed2	russia,ukraine,trump,ceasefire,prisoner exchange
+2026-12-13	Four killed in a drone strike on Aden's coastguard HQ as the Iran-linked war widens	531d2199	yemen,aden,drone attack,houthis,iran
+2026-12-13	Update: Netanyahu calls for protests against new PM Eisenkot, who holds his first cabinet meeting	e49d0a14	netanyahu,eisenkot,israel,protests,cabinet
+2026-12-13	OpenAI reportedly sees a sharp revenue slowdown as enterprise sales miss targets	d89d06cb	openai,revenue slowdown,enterprise,ipo
+2026-12-13	Robotics-data startup Mecka raises $126 million at a $1.4 billion valuation	6acb2577	mecka,robotics data,lightspeed,funding
+2026-12-13	AI drug-discovery startup Valkai hits a $1.5 billion valuation	41c801dc	valkai,ai drug discovery,valuation,sequoia
+2026-12-13	AgentPhone raises $4.5 million to give AI agents their own phone numbers	4466868a	agentphone,ai agents,phone numbers,seed
+2026-12-13	AI-agent security startup Formal raises a $35 million Series A	4f9fb780	formal,ai agent security,a16z,series a
+2026-12-13	India's markets defy a Wall Street selloff as the Sensex jumps over 765 points	eb1b1a9f	sensex,nifty,fii,wall street
+2026-12-13	Brent crude slides 6% to $84.77, its lowest since August, on Iran de-escalation hopes	7bd41c0b	brent crude,oil prices,iran,goldman sachs
+2026-12-13	Ananya Birla's Svatantra Microfin sets a Rs 2,115-crore IPO at Rs 104-110 a share	bd19a169	svatantra microfin,ananya birla,ipo,price band
+2026-12-13	Atomberg Technologies' Rs 1,330-crore IPO is fully booked on day one	24e9f35d	atomberg,ipo,subscription,retail
+2026-12-13	ADB approves a $500 million credit-enhancement facility for Indian infrastructure bonds	228a09e5	asian development bank,nabfid,infrastructure bonds,india
+2026-12-13	🎾 Landaluce beats Sakamoto to reach the Next Gen ATP Finals final in Reggio Calabria	ddcc4ed6	martin landaluce,next gen atp finals,reggio calabria,final
+2026-12-13	🏏 Update: Perth Test finely poised as New Zealand press Australia after a 480 reply	ddce5a25	australia,new zealand,perth test,blundell
+2026-12-13	🏎️ Antonelli names Verstappen his biggest threat for the 2027 title defence	b0a2f232	kimi antonelli,max verstappen,mercedes,2027,f1
+2026-12-13	🏎️ F1's 2027 calendar sets 24 races and 10 sprints, opening in Bahrain	6eee97b8	formula 1,2027 calendar,sprints,bahrain
+2026-12-13	NASA's Roman Space Telescope reveals its first images, led by a 10-billion-pixel Carina Nebula mosaic	4815bd46	roman space telescope,nasa,carina nebula,first images
+2026-12-13	Gaia's data flags about 9,600 candidate exoplanets across the Milky Way	3129667d	gaia,exoplanets,astrometry,milky way
+2026-12-13	NASA's IMAP probe finds new structures, including a wispy 'filament', at the edge of the solar system	0b31bfa2	imap,heliosphere,filament,nasa
+2026-12-13	Biologists work out how the 'immortal' jellyfish rewinds itself to a younger state	0f56108d	turritopsis,immortal jellyfish,rejuvenation,genome
