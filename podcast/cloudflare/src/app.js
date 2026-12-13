@@ -80,6 +80,7 @@ function renderDailyQuote(){const day=singaporeDay(),index=Math.floor(Date.parse
 function resetBranding(){document.title='The Brief · Your daily perspective';$('#brand-label').textContent='the brief';$('#brand-dot').hidden=false;$('#brand-link').setAttribute('aria-label','The Brief home');renderDailyQuote();}
 function applyPersonalization(value){const p=value&&typeof value==='object'?value:{};const clean=(x,max)=>typeof x==='string'?x.replace(/[\x00-\x1f\x7f]/g,'').trim().slice(0,max):'';const brand=clean(p.brand,80);$('#brand-label').textContent=brand||'the brief';$('#brand-dot').hidden=!!brand;$('#brand-link').setAttribute('aria-label',brand?brand+' home':'The Brief home');document.title=brand?brand+' · Listen':'The Brief · Listen';renderDailyQuote();}
 function episodeDay(e){return /^\d{4}-\d{2}-\d{2}$/.test(e.edition||'')?e.edition:singaporeDay(e.created*1000);}
+function dailyEpisodeDate(e){return date(episodeDay(e)+'T12:00:00+08:00');}
 function todayEpisode(){return catalog.daily.find(e=>episodeDay(e)===singaporeDay())||null;}
 function renderToday(){const report=REPORTS.find(r=>r.id===singaporeDay()),canonical=READER_DATES.includes(singaporeDay());$('#today-read').hidden=!report&&!canonical;$('#today-read-note').textContent=report?'Read today’s edition in its original design, or switch to the verified companion.':canonical?'Today’s original email edition is ready in HTML Brief.':'Today’s written brief is not available yet. Earlier editions remain in Previous or HTML Brief.';$('#today-read').onclick=()=>{if(report)openReport(report,'latest');else if(canonical){emailBriefDate=singaporeDay();openTab('brief');}};$('#today-empty').hidden=!!todayEpisode();}
 // The first title segment is the editorial title. Technical annotations belong to metadata, not the heading.
@@ -129,7 +130,7 @@ function chooseEpisode(e){
  const kind=collectionOf(e);renderEpisodeSource(e);if(currentEpisode?.id===e.id){showTab(kind==='personal'?'personal':episodeDay(e)===singaporeDay()?'latest':'previous');return;}
  if(currentEpisode&&Number.isFinite(audio.currentTime))positions.set(currentEpisode.id,audio.currentTime);
  audio.pause();currentEpisode=e;selected[kind]=e;audio.src='/api/media/'+encodeURIComponent(e.id);audio.load();
- $('#error').textContent='';$('#title').textContent=episodeTitle(e);$('#episode-date').textContent=(kind==='personal'?'PERSONAL PODCAST · ':'')+date(e.created*1000).toUpperCase();$('#status').textContent='Ready when you are';$('#seek').value=0;$('#elapsed').textContent=time(positions.get(e.id)||0);$('#duration').textContent=time(e.duration);$('#chapters').replaceChildren();setControls(true);
+ $('#error').textContent='';$('#title').textContent=episodeTitle(e);$('#episode-date').textContent=(kind==='personal'?'PERSONAL PODCAST · '+date(e.created*1000):dailyEpisodeDate(e)).toUpperCase();$('#status').textContent='Ready when you are';$('#seek').value=0;$('#elapsed').textContent=time(positions.get(e.id)||0);$('#duration').textContent=time(e.duration);$('#chapters').replaceChildren();setControls(true);
  for(const c of e.chapters||[]){const b=document.createElement('button');b.textContent=time(c.start)+' · '+c.title;b.onclick=()=>audio.currentTime=c.start;$('#chapters').append(b);}
  showTab(kind==='personal'?'personal':episodeDay(e)===singaporeDay()?'latest':'previous');
 }
@@ -176,7 +177,19 @@ function setReportView(kind){
 function openReport(report,origin='previous'){clearReport();reportReturn=origin;showTab('previous');currentReport=report;$('#listening').hidden=true;$('#reader-back').textContent=origin==='latest'?'← Back to Today':'← All previous editions';document.body.classList.add('reader');$('#archive-list').hidden=true;$('#viewer').hidden=false;$('#viewer-title').textContent=report.title;$('#viewer-date').textContent=date(report.published_at);for(const block of report.blocks)renderBlock($('#reader-content'),block);$('#reader-original').disabled=!report.original;setReportView(report.original?'original':'verified');$('#viewer-title').focus();}
 $('#reader-original').onclick=()=>setReportView('original');$('#reader-verified').onclick=()=>setReportView('verified');
 $('#reader-back').onclick=()=>{clearReport();document.body.classList.remove('reader');$('#viewer').hidden=true;$('#archive-list').hidden=false;openTab(reportReturn);$(reportReturn==='latest'?'#today-read':'#tab-previous').focus();};
-function renderReports(){$('#reports').replaceChildren();for(const r of REPORTS)$('#reports').append(card(r.title,date(r.published_at)+' · Read edition','≡',()=>openReport(r)));}
+function writtenArchive(){
+ const entries=new Map(REPORTS.map(r=>[r.id,{id:r.id,report:r}]));
+ const today=singaporeDay();
+ for(const id of READER_DATES)if(id<=today&&!entries.has(id))entries.set(id,{id,report:null});
+ return [...entries.values()].sort((a,b)=>b.id.localeCompare(a.id));
+}
+function renderReports(){
+ $('#reports').replaceChildren();
+ for(const {id,report} of writtenArchive()){
+  if(report)$('#reports').append(card(report.title,date(report.published_at)+' · Read edition','≡',()=>openReport(report)));
+  else $('#reports').append(card(date(id+'T12:00:00+08:00')+' · Morning news','Original HTML','≡',()=>{emailBriefDate=id;openTab('brief');}));
+ }
+}
 function renderPersonal(){
  $('#personal-episodes').replaceChildren();
  for(const e of catalog.personal){const label=date(e.created*1000)+(e.duration?' · '+time(e.duration):'')+' · '+(e.chapters?.length||0)+' chapters · Kept until you delete';$('#personal-episodes').append(personalCard(e,label));}
@@ -188,7 +201,7 @@ async function load(personalization={}){
  const active=data.episodes.filter(e=>episodeAvailable(e)&&!removed.has(e.id)).sort((a,b)=>b.created-a.created);
  catalog={daily:active.filter(e=>collectionOf(e)==='daily').slice(0,20),personal:active.filter(e=>collectionOf(e)==='personal')};
  for(const kind of ['daily','personal'])selected[kind]=catalog[kind].find(e=>e.id===selected[kind]?.id)||catalog[kind][0]||null;
- for(const e of catalog.daily){const label=date(e.created*1000)+(e.duration?' · '+time(e.duration):'')+' · Audio available until '+date(e.expires*1000);$('#previous-audio').append(card('Play '+episodeTitle(e),label,'▶',()=>playPreviousEpisode(e)));}
+ for(const e of catalog.daily){const label=dailyEpisodeDate(e)+(e.duration?' · '+time(e.duration):'')+' · Audio available until '+date(e.expires*1000);$('#previous-audio').append(card('Play '+episodeTitle(e),label,'▶',()=>playPreviousEpisode(e)));}
  renderPersonal();
  if(!catalog.daily.length){
   const note=document.createElement('div');note.className='empty-state';note.textContent='No recordings from the last seven days. Written editions are available below.';$('#previous-audio').append(note);
