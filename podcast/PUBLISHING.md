@@ -29,6 +29,49 @@ The existing upstream Claude/Gmail workflow is unchanged.
    separate authenticated listener check. Only then mark the corresponding delivery
    stage complete; record unavailable checks honestly.
 
+## Preventing another stale edition
+
+Treat the audio upload, written player archive, upstream GitHub Pages archive and
+chat delivery as separate checks. Report an edition as published only where it
+was actually verified. For timing, use the currently saved schedule and cutoff;
+editing this repository does not change the scheduled job.
+
+- **Private audio:** From the scheduled cloud runtime, get fresh native service
+  access with the ordinary Sites `get_site(project_id)` call for the approved
+  owner-private relay. Do **not** request `include_mcp_connection`: this relay
+  is an HTTPS service, not an MCP server. Confirm the expected origin and
+  owner-only audience, then use the non-publishing probe below early in the
+  run. A user Cloudflare login or connector reconnect is not part of daily
+  publishing. Keep the bearer value in memory or hidden standard input only;
+  never put it in files, logs, prompts, URLs or repository state.
+- **Audio completion:** Preserve the exact released MP3, date, title and chapter
+  metadata. Verify the receipt against size, SHA-256 and the daily retention
+  rule. An exact completed replay verifies the same receipt without a duplicate;
+  it does not replace authenticated playback verification. Do not bypass a
+  reservation after an ambiguous upload. If publishing is blocked, deliver
+  privately in chat and report the actual failing step.
+- **Written player archive:** Verify the same-date public upstream HTML and the
+  matching main-branch Worker regression **and production deploy**. A GitHub
+  Pages success alone does not refresh the player. The worker build regenerates
+  the canonical Reader from the latest public archive dates; Previous uses the
+  verified companion when present and otherwise offers Original HTML, sorted
+  by Singapore edition date. Use an exact-date reader check after rollout if
+  available. Never publish private HTML, personalisation or audio for this check.
+- **If a rollout stops:** Inspect the latest matched GitHub Actions run before
+  retrying Cloudflare sign-in. A failed regression step means the Worker may
+  still be serving the previous successful build. Fix dependency findings by
+  updating the affected package and lockfile, with the audit, browser and runtime
+  gates intact. Verify the subsequent deployment rather than assuming a green
+  source commit is live. Do not drop checks, broaden permissions or change the
+  prior working audience to make a deployment pass.
+
+The 13 December 2026 recovery verified all seven approved daily audio transfers
+for 7–13 December, plus an exact repeat receipt for the latest edition. A
+separate [verified Worker deployment](https://github.com/pbhat89/the-brief/actions/runs/49054448426)
+restored the written archive after a dependency audit failure. No change was
+made to the listener PIN, publisher secrets, seven-day audio retention, or
+upstream news schedule. Physical-device playback was not independently tested.
+
 ## Non-publishing preflight
 
 `POST /api/operations/relay/check` on the configured private Site:
