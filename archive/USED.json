@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-14",
-      "topic_key": "russia",
-      "text": "Russia spans 11 time zones, from Kaliningrad to Chukotka - more than any other country."
-    },
-    {
       "date": "2026-10-15",
       "topic_key": "africa",
       "text": "Africa is the only continent that lies in all four hemispheres."
@@ -279,14 +274,14 @@
       "date": "2026-12-13",
       "topic_key": "venus",
       "text": "A day on Venus is longer than its year. Venus takes about 243 Earth days to spin once on its axis, but only about 225 Earth days to orbit th"
+    },
+    {
+      "date": "2026-12-14",
+      "topic_key": "diomede islands",
+      "text": "Big Diomede (Russia) and Little Diomede (US) are ~3.8 km apart in the Bering Strait with the International Date Line between them, so they are nicknamed Tomorrow Island and Yesterday Isle (~21-hour gap)."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-13",
-      "type": "lateral",
-      "title_key": "running-home"
-    },
     {
       "date": "2026-11-14",
       "type": "visual",
@@ -431,14 +426,14 @@
       "date": "2026-12-13",
       "type": "visual",
       "title_key": "three-shadows"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "logic",
+      "title_key": "third-islander"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-13",
-      "type": "anagram",
-      "title_key": "anagram-trio"
-    },
     {
       "date": "2026-11-14",
       "type": "spellingbee",
@@ -583,6 +578,11 @@
       "date": "2026-12-13",
       "type": "anagram",
       "title_key": "hidden-meanings"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "spellingbee",
+      "title_key": "making-a-splash"
     }
   ]
 }

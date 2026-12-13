@@ -5230,3 +5230,27 @@ is empty until the first run.
 2026-12-13	Gaia's data flags about 9,600 candidate exoplanets across the Milky Way	3129667d	gaia,exoplanets,astrometry,milky way
 2026-12-13	NASA's IMAP probe finds new structures, including a wispy 'filament', at the edge of the solar system	0b31bfa2	imap,heliosphere,filament,nasa
 2026-12-13	Biologists work out how the 'immortal' jellyfish rewinds itself to a younger state	0f56108d	turritopsis,immortal jellyfish,rejuvenation,genome
+2026-12-14	Man, 37, jailed for molesting three women at Marina Bay Sands casino in one night	171be760	le thanh hai,marina bay sands,molestation,singapore
+2026-12-14	Vivian Balakrishnan calls out ‘sloppy work’ behind new US tariffs on Singapore	008eaeb7	vivian balakrishnan,us tariffs,singapore
+2026-12-14	Update: India and Canada conclude a trade pact targeting US$48 billion in trade and a joint terror task force	f27c23d4	modi,mark carney,india,canada,cepa
+2026-12-14	BSF uncovers and destroys a cross-border tunnel in J&K’s Samba after foiling an infiltration bid	8952894a	bsf,samba,jammu and kashmir,tunnel,infiltration
+2026-12-14	Sanjay Jha named JD(U) national president as Nitish Kumar steps aside	314290a1	sanjay jha,nitish kumar,jdu,bihar
+2026-12-14	Rahul Gandhi calls DMK’s support for delimitation the ‘biggest betrayal’ of Tamil Nadu	81a95117	rahul gandhi,dmk,delimitation,tamil nadu,stalin
+2026-12-14	Rajnath Singh opens a Rs 500-crore National Military Drone Technology Hub at IIT-Kanpur	55bf3fd2	rajnath singh,yogi adityanath,iit-kanpur,drone hub
+2026-12-14	Update: Russia and Ukraine lock in a 1,702-per-side prisoner swap and two holiday truces, but Kushner says much work remains	3ea05143	russia,ukraine,kushner,ceasefire,prisoner swap
+2026-12-14	AI-agent security startup Runlayer raises a $90 million Series B at an $850 million valuation	14b4ca06	runlayer,iconiq,satya nadella,mustafa suleyman
+2026-12-14	Concept emerges from stealth with $18 million to make AI agents better ‘coworkers’	abbc4c52	concept,andreessen horowitz,ai agents
+2026-12-14	Inco AI raises $45 million to speed up AI inference using AI agents	10399e50	inco ai,b capital,ai inference
+2026-12-14	India leads a $27 million round for Bengaluru AI-model startup Soket	d15428f2	soket ai,india,bengaluru,sovereign ai
+2026-12-14	Carlsberg India sets a Rs 3,700-crore IPO opening December 17	f651941a	carlsberg india,ipo,south asian breweries
+2026-12-14	Marriott invests Rs 50 crore in OYO parent Prism’s IPO	e2f4a53b	marriott,oyo,prism,ipo
+2026-12-14	Titan to raise Rs 2,500 crore through non-convertible debentures	ee86d0fa	titan company,ncd,tata
+2026-12-14	Foreign investors pull Rs 1,590 crore from Indian equities as cheaper oil offers hope	36820eff	fii,indian equities,crude oil,rupee
+2026-12-14	SBI sees India’s 10-year bond yield easing to 7.1% by end-December	49db9700	sbi,g-sec yield,bonds,india
+2026-12-14	🏏 Update: Carey and Cummins dig in to save the Perth Test as the first Test is drawn	0ccd44b2	australia,new zealand,perth test,carey,cummins
+2026-12-14	🎾 Martin Landaluce beats Darwin Blanch to win the Next Gen ATP Finals unbeaten	644e367b	martin landaluce,darwin blanch,next gen atp finals
+2026-12-14	🏎️ Toto Wolff expects a ‘full-on fight’ in 2027 as Red Bull and Verstappen rebound	2aea59aa	toto wolff,red bull,verstappen,f1 2027
+2026-12-14	🏎️ Red Bull plans major changes to Verstappen’s 2027 car	c81d5ff0	red bull,laurent mekies,verstappen,2027 car
+2026-12-14	BepiColombo’s two probes separate at Mercury, the first two-spacecraft mission to orbit the planet	190f6cfd	bepicolombo,esa,jaxa,mercury
+2026-12-14	DeepMind’s AlphaFold Kinome maps how cells switch proteins on and off	cf044913	deepmind,alphafold kinome,kinases,proteins
+2026-12-14	NASA’s Roman telescope captures the wreckage of the Fornax A galactic merger	5fd4fc0a	roman space telescope,fornax a,galactic merger,nasa

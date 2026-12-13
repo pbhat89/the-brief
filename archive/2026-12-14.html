@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Mon, 14 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Monday, 14 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Monday, 14 December 2026 · 🔍 54 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  {
+    "id": "sg",
+    "title": "🇸🇬 Singapore",
+    "color": "#e74c3c",
+    "items": [
+      {
+        "headline": "Man, 37, jailed for molesting three women at Marina Bay Sands casino in one night",
+        "summary": "A 37-year-old Vietnamese man, Le Thanh Hai, was given four months and two weeks’ jail after molesting three women at the Marina Bay Sands casino in a single night. He faced four molestation charges; the court proceeded with three and took one into consideration, after casino staff alerted police, who arrested him at about 1.35am.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/vietnam-man-molest-woman-sands-casino/",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Vivian Balakrishnan calls out ‘sloppy work’ behind new US tariffs on Singapore",
+        "summary": "Foreign Minister Vivian Balakrishnan criticised the methodology behind new US tariffs on Singapore, saying ‘we’re not idiots either’ and that the findings reflected sloppy work. Singapore says it will vigorously contest the levies of up to 20 per cent in January, as PM Lawrence Wong travels to the G20 leaders’ summit in the US (Dec 13-16), with DPM Gan Kim Yong as acting prime minister.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/2026/12/us-tariffs-singapore/",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "title": "🇮🇳 India",
+    "color": "#e67e22",
+    "items": [
+      {
+        "headline": "Update: India and Canada conclude a trade pact targeting US$48 billion in trade and a joint terror task force",
+        "summary": "Narendra Modi and Canadian PM Mark Carney announced in Ottawa the conclusion of CEPA negotiations, a deal expected to lift bilateral trade to C$70 billion (about US$48 billion) by 2030 and set to be formally signed during Carney’s visit to India next year. The leaders also agreed to deepen defence, security and critical-technology cooperation and to strengthen counter-terrorism coordination.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/india-canada-conclude-48-billion-cepa-trade-pact-modi-mark-carney-ottawa-11003392/",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "BSF uncovers and destroys a cross-border tunnel in J&K’s Samba after foiling an infiltration bid",
+        "summary": "The Border Security Force blew up, with two controlled explosions, a tunnel that ran about 150 metres into the Indian side of the international border in Samba district. It was found during searches launched after BSF personnel foiled an infiltration attempt at Sadde Chak in the Ghaghwal sector on Saturday night, with the suspected militants fleeing back to the Pakistan side.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/bsf-uncovers-blows-up-150-meter-cross-border-tunnel-samba-jammu-kashmir-11004065/",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Sanjay Jha named JD(U) national president as Nitish Kumar steps aside",
+        "summary": "The JD(U)’s national executive in Patna named Sanjay Jha, the party’s working president since June 2024, as its new national president, with Nitish Kumar himself proposing the name. Jha said his job is to carry forward Nitish’s ‘development with justice’ legacy; the RJD’s Rohini Acharya called the move the culmination of a BJP project to sideline Nitish.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/now-he-will-run-party-sanjay-jha-succeeds-nitish-kumar-as-jdu-national-president-11004052/",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Rahul Gandhi calls DMK’s support for delimitation the ‘biggest betrayal’ of Tamil Nadu",
+        "summary": "In an article in Tamil daily Dina Thanthi, Congress leader Rahul Gandhi made an emotional appeal — ‘I am a Tamil, not by birth, but by death’ — while attacking the DMK for backing the delimitation Bill in Parliament, which he called a spear aimed at the Tamil people. He alleged the BJP and RSS are using delimitation to entrench power at the expense of southern states; the DMK’s M K Stalin pushed back.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/rahul-gandhi-tamil-father-blood-dmk-delimitation-betrayal-mk-stalin-scratched-record-rajiv-gandhi-11004231/",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Rajnath Singh opens a Rs 500-crore National Military Drone Technology Hub at IIT-Kanpur",
+        "summary": "Defence Minister Rajnath Singh and Uttar Pradesh Chief Minister Yogi Adityanath inaugurated a Rs 500-crore National Military Drone Technology Hub at IIT-Kanpur, intended to build indigenous military drone design, testing and manufacturing capability.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/india/rajnath-singh-yogi-adityanath-inaugurate-national-military-drone-technology-hub-iit-kanpur-500-crore-11004160/",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "uk",
+    "title": "🇬🇧 UK News",
+    "color": "#3949ab",
+    "items": [
+      {
+        "headline": "UK coverage is unavailable in today’s edition",
+        "summary": "BBC and Sky News were unreachable from this session’s network, and the fallback outlets (The Guardian, CNN, Al Jazeera, Bloomberg, CNBC) did not yield a verifiable UK-domestic article with a working deep link in the window. Confirmed-but-uncitable stories included PM Andy Burnham’s forthcoming 10-year national renewal plan and a breach at payment processor Apexx affecting about 575,000 Ryanair, Jet2 and Wizz Air customers.",
+        "source": "The Brief",
+        "url": "",
+        "date": "Dec 14",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "title": "🌍 Global / Geopolitics",
+    "color": "#2980b9",
+    "items": [
+      {
+        "headline": "Update: Russia and Ukraine lock in a 1,702-per-side prisoner swap and two holiday truces, but Kushner says much work remains",
+        "summary": "After calls brokered by President Trump, Moscow and Kyiv backed two short holiday ceasefires — December 31 to January 2 and January 6 to 8 — and finalised a prisoner exchange of 1,702 captives from each side. US envoy Jared Kushner cautioned that ‘considerable’ work remains to end the war, and Zelenskyy said Russian forces were not yet complying along the front.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/12/11/kushner-says-considerable-work-left-to-end-ukraine-war",
+        "date": "Dec 11",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "💻 Tech & AI",
+    "color": "#27ae60",
+    "items": [
+      {
+        "headline": "AI-agent security startup Runlayer raises a $90 million Series B at an $850 million valuation",
+        "summary": "Runlayer, which builds security tooling for enterprise AI agents, raised a $90 million Series B at an $850 million valuation. The round was led by Iconiq, with backing from Microsoft CEO Satya Nadella and Microsoft AI chief Mustafa Suleyman.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/",
+        "date": "Dec 10",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Concept emerges from stealth with $18 million to make AI agents better ‘coworkers’",
+        "summary": "Applied-AI research startup Concept came out of stealth with $18 million in seed funding led by Andreessen Horowitz, aiming to teach AI agents the collaboration norms needed to work alongside people.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Inco AI raises $45 million to speed up AI inference using AI agents",
+        "summary": "Inco AI raised a $45 million seed round, led by B Capital, E14 and Tectonic, to accelerate AI inference by using agents to optimise how models are served.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/",
+        "date": "Dec 8",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "India leads a $27 million round for Bengaluru AI-model startup Soket",
+        "summary": "The Indian government led a $27 million seed round for Bengaluru-based Soket AI, which is building sovereign AI models, after some venture investors balked at its model ambitions.",
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+        "date": "Dec 1",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "biz",
+    "title": "📈 Business & Markets",
+    "color": "#8e44ad",
+    "items": [
+      {
+        "headline": "Carlsberg India sets a Rs 3,700-crore IPO opening December 17",
+        "summary": "Carlsberg India will open its Rs 3,700-crore IPO on December 17 and close it on December 21, entirely as an offer for sale by promoter South Asian Breweries; the Danish brewer is reportedly targeting a valuation of about Rs 24,500 crore. It leads a week of more than Rs 5,000 crore in fundraising that also features Svatantra Microfin.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/carlsberg-india-ipo-to-open-on-december-17-check-key-details/articleshow/136694650.cms",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Marriott invests Rs 50 crore in OYO parent Prism’s IPO",
+        "summary": "Marriott has committed about Rs 50 crore to the IPO of Prism, the parent of hospitality group OYO, according to sources, joining a line-up of high-profile backers ahead of the listing.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/marriott-invests-rs-50-crore-in-oyo-parent-prisms-ipo-sources/articleshow/136678565.cms",
+        "date": "Dec 11",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Titan to raise Rs 2,500 crore through non-convertible debentures",
+        "summary": "Tata group’s Titan Company said it will raise up to Rs 2,500 crore via non-convertible debentures.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Foreign investors pull Rs 1,590 crore from Indian equities as cheaper oil offers hope",
+        "summary": "Foreign institutional investors were net sellers of about Rs 1,590 crore of Indian shares in the week ended December 11, extending a difficult year, even as domestic institutions kept buying. A sharp fall in crude prices, a firmer rupee and moderating valuations could aid a year-end turnaround, though higher US bond yields and the Fed’s hawkish stance remain headwinds.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/fii-sell-rs-1500-crore-worth-of-indian-shares-last-week-will-falling-oil-prices-offer-a-year-end-reprieve/articleshow/136694678.cms",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "SBI sees India’s 10-year bond yield easing to 7.1% by end-December",
+        "summary": "An SBI research note projects India’s benchmark 10-year government bond yield easing to about 7.1 per cent by the end of December and to 6.75-7 per cent by March 2027, citing cooling inflation and softer oil prices.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/indias-10-year-g-sec-yield-may-ease-to-7-1-by-december-end-6-75-7-by-march-2027-sbi/articleshow/136695013.cms",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "🎾🏏🏎️ Sports",
+    "color": "#c0392b",
+    "items": [
+      {
+        "headline": "🏏 Update: Carey and Cummins dig in to save the Perth Test as the first Test is drawn",
+        "summary": "Alex Carey (60 not out) and captain Pat Cummins blocked out the final day in an unbroken stand as Australia finished on 307-6, denying New Zealand a first Test win in Australia since 2011. Australia 379 and 307-6 drew with New Zealand 480; Will O’Rourke took 5-44 but could not force a result, and the series stays level heading to Adelaide.",
+        "source": "ESPNcricinfo",
+        "url": "https://www.cricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-1st-test-1528711/match-report",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 Martin Landaluce beats Darwin Blanch to win the Next Gen ATP Finals unbeaten",
+        "summary": "Spain’s Martin Landaluce defeated American Darwin Blanch 4-0, 4-2, 3-4, 4-2 in Reggio Calabria to win the Next Gen ATP Finals without losing a match all week, capping a breakthrough year as the ninth champion of the 20-and-under event.",
+        "source": "ATP Tour",
+        "url": "https://www.atptour.com/en/news/landaluce-blanch-next-gen-atp-finals-2026-final-sunday",
+        "date": "Dec 13",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏎️ Toto Wolff expects a ‘full-on fight’ in 2027 as Red Bull and Verstappen rebound",
+        "summary": "Mercedes team principal Toto Wolff said a resurgent Red Bull and Max Verstappen add to the expectation of a multi-team title fight when Formula 1’s new technical regulations arrive in 2027.",
+        "source": "Sky Sports",
+        "url": "https://www.skysports.com/f1/news/13600888/f1-toto-wolff-says-max-verstappen-red-bull-resurgence-adds-to-expectation-of-full-on-fight-into-2027-season",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏎️ Red Bull plans major changes to Verstappen’s 2027 car",
+        "summary": "Red Bull team principal Laurent Mekies said the team will change a large amount of its car for 2027, conceding that the high-speed-corner weaknesses behind Verstappen’s complaints cannot be fully fixed this season and need bigger design changes.",
+        "source": "Autosport",
+        "url": "https://www.autosport.com/f1/news/red-bull-admits-verstappens-mysterious-car-issue-cannot-be-fully-fixed-until-2027/10857621",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "title": "🔬 Other Miscellaneous News",
+    "color": "#1abc9c",
+    "items": [
+      {
+        "headline": "BepiColombo’s two probes separate at Mercury, the first two-spacecraft mission to orbit the planet",
+        "summary": "Europe’s BepiColombo released its two science orbiters — ESA’s Mercury Planetary Orbiter and JAXA’s Mio — into orbit around Mercury on December 9, about 8,850 km above the surface and eight years after launch. It is the first mission to put two spacecraft in orbit around Mercury and only the second ever to orbit the planet.",
+        "source": "ESA",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+        "date": "Dec 9",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "DeepMind’s AlphaFold Kinome maps how cells switch proteins on and off",
+        "summary": "Google DeepMind unveiled AlphaFold Kinome, a model built on AlphaFold 3 that predicts how kinases phosphorylate — switch on and off — other proteins across several species. The responsible kinase is unknown for about 95% of such phosphorylation sites, and the new predictions are being added to the public AlphaFold database.",
+        "source": "Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04042-7",
+        "date": "Dec 10",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "NASA’s Roman telescope captures the wreckage of the Fornax A galactic merger",
+        "summary": "NASA’s Nancy Grace Roman Space Telescope imaged the galaxy Fornax A, revealing streams of displaced stars and the remains of a shredded dwarf galaxy around an active supermassive black hole — debris from mergers that began roughly 3 billion years ago.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+        "date": "Dec 12",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": "✦ Fun Fact",
+    "color": "#27ae60",
+    "custom": "fun"
+  },
+  {
+    "id": "puzzle",
+    "title": "🧩 Puzzle",
+    "color": "#e67e22",
+    "custom": "puzzle"
+  },
+  {
+    "id": "wpuzzle",
+    "title": "🔤 Word Puzzles",
+    "color": "#16a085",
+    "custom": "wpuzzle"
+  }
+];
+
+const FUN_FACT = {
+  "text": "The Russian island of Big Diomede and the US island of Little Diomede sit only about 3.8 km apart in the Bering Strait, yet the International Date Line runs between them — so they are nicknamed ‘Tomorrow Island’ and ‘Yesterday Isle.’ When it is Sunday on Big Diomede it is still Saturday on Little Diomede, a gap of roughly 21 hours across a few kilometres of water.",
+  "tag": "Category · Geography"
+};
+
+const PUZZLE = {
+  "type": "Logic",
+  "title": "The Third Islander",
+  "how": "Decide whether A is telling the truth or lying, and follow each case through to what it forces about C.",
+  "question": "On the Island of Knights and Knaves, knights always tell the truth and knaves always lie. You meet three islanders — A, B and C.\nA says: ‘B is a knave.’\nB says: ‘A and C are the same type.’\nUsing only these two statements, can you prove what C must be?",
+  "answer": "C is a knave.\n\nCase 1 — A is a knight: then A’s statement is true, so B is a knave. A knave lies, so B’s statement ‘A and C are the same type’ is false — A and C differ. Since A is a knight, C is a knave.\nCase 2 — A is a knave: then A’s statement is false, so B is a knight. A knight tells the truth, so ‘A and C are the same type’ is true — A and C match. Since A is a knave, C is a knave.\nEither way, C is a knave. (A and B can’t be pinned down on their own, but C always can.)"
+};
+
+const WORD_PUZZLE = {
+  "type": "Spelling Bee",
+  "title": "Making a Splash",
+  "how": "Every word must use the centre letter O and only the seven given letters; letters may repeat. One word — the pangram — uses all seven.",
+  "question": "Centre letter: O\nOuter letters: D · L · P · H · I · N\n\nMake as many words of four or more letters as you can. Every word must contain O, and may use only these seven letters (repeats allowed). Find the pangram that uses all seven.",
+  "answer": "Pangram: DOLPHIN (uses O, D, L, P, H, I, N).\n\nOther valid words include: HOLD, POND, PLOD, LOIN, LION, IDOL, DOLL, POLO, LOOP, POOL, HOOP, HIPPO, NOON, ONION and OPINION."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
