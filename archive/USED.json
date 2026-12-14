@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-15",
-      "topic_key": "africa",
-      "text": "Africa is the only continent that lies in all four hemispheres."
-    },
-    {
       "date": "2026-10-16",
       "topic_key": "banana",
       "text": "Bananas are mildly radioactive because of potassium-40 (banana equivalent dose)."
@@ -279,14 +274,14 @@
       "date": "2026-12-14",
       "topic_key": "diomede islands",
       "text": "Big Diomede (Russia) and Little Diomede (US) are ~3.8 km apart in the Bering Strait with the International Date Line between them, so they are nicknamed Tomorrow Island and Yesterday Isle (~21-hour gap)."
+    },
+    {
+      "date": "2026-12-15",
+      "topic_key": "human height",
+      "text": "You are slightly taller in the morning than at night because spinal discs compress under gravity during the day and rehydrate overnight."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-14",
-      "type": "visual",
-      "title_key": "through-the-looking-glass"
-    },
     {
       "date": "2026-11-15",
       "type": "logic",
@@ -431,14 +426,14 @@
       "date": "2026-12-14",
       "type": "logic",
       "title_key": "third-islander"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "quantitative",
+      "title_key": "there-and-back"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-14",
-      "type": "spellingbee",
-      "title_key": "deep-end"
-    },
     {
       "date": "2026-11-15",
       "type": "letterboxed",
@@ -583,6 +578,11 @@
       "date": "2026-12-14",
       "type": "spellingbee",
       "title_key": "making-a-splash"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "letterboxed",
+      "title_key": "slow-drip"
     }
   ]
 }

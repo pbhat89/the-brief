@@ -5254,3 +5254,33 @@ is empty until the first run.
 2026-12-14	BepiColombo’s two probes separate at Mercury, the first two-spacecraft mission to orbit the planet	190f6cfd	bepicolombo,esa,jaxa,mercury
 2026-12-14	DeepMind’s AlphaFold Kinome maps how cells switch proteins on and off	cf044913	deepmind,alphafold kinome,kinases,proteins
 2026-12-14	NASA’s Roman telescope captures the wreckage of the Fornax A galactic merger	5fd4fc0a	roman space telescope,fornax a,galactic merger,nasa
+2026-12-15	Singapore logs a record 76 mpox cases for 2026 after 14 new infections in a week	e5b7f45a	singapore,mpox,cda,public health
+2026-12-15	Singapore to more than halve its drink-driving limit from March 2027	feb3a04d	singapore,edwin tong,drink driving,road safety
+2026-12-15	Former EDB manager pleads guilty under the Official Secrets Act over 64 emailed documents	9f7f0903	singapore,edb,official secrets act,court
+2026-12-15	At the Miami G20, Trump says the US is signing a trade deal with India as Modi meets him and Xi	d0a2f741	modi,trump,xi jinping,india us trade deal,g20
+2026-12-15	Rajasthan Assembly passes a Uniform Civil Code Bill as Congress boycotts the debate	ea6d3143	rajasthan,uniform civil code,congress,assembly
+2026-12-15	A global Microsoft Azure outage forces IndiGo to cancel nearly 300 flights	a9768087	indigo,microsoft azure,flight cancellations,india
+2026-12-15	Rescuers race to reach miners trapped by a gas blast at a Bengal coal mine	8a5c26f7	west bengal,chinakuri,coal mine,explosion,rescue
+2026-12-15	Bihar Congress units back ending the party's alliance with the RJD	f11aa7b2	bihar,congress,rjd,alliance,delimitation
+2026-12-15	G20 leaders gather near Miami as Trump hosts Xi, with Putin set to join by video	a6b58250	g20,trump,xi jinping,putin,miami
+2026-12-15	Iran says eight ships struck mines in the Strait of Hormuz as it hits a Kuwaiti airbase again	57204f95	iran,strait of hormuz,kuwait,us,tankers
+2026-12-15	Australia's Albanese urges human oversight of defences as AI-driven cyberattacks escalate	fb58b512	albanese,australia,ai,cyberattacks,g20
+2026-12-15	Israel's new PM Eisenkot names veteran diplomat Ron Prosor as ambassador to the US	8b0d83b8	eisenkot,ron prosor,israel,ambassador,us
+2026-12-15	Microsoft hit by a second Azure cloud failure in days, disrupting Teams, SharePoint and Outlook	6d5da041	microsoft,azure,microsoft 365,outage
+2026-12-15	Perplexity raises funding at a $35 billion valuation with backing from Nvidia	0fa99a8b	perplexity,nvidia,ai,funding
+2026-12-15	Antares Nuclear has raised $935 million in under five months as AI power demand surges	c706ba25	antares nuclear,ai power,data centres,funding
+2026-12-15	Kara raises $8.2 million to cool AI chips with lab-grown diamonds	78627e68	kara,ai chips,diamond cooling,y combinator
+2026-12-15	World Mechanics launches with $30 million to probe the AI models that drive robots	ef71b414	world mechanics,andreessen horowitz,robotics,world models
+2026-12-15	India's retail inflation rises to 6.17% in November as food prices climb over 9%	245a1947	india,retail inflation,rbi,food prices
+2026-12-15	India's goods trade deficit hits a record $50 billion in November as China imports jump 42%	05a873c4	india,trade deficit,imports,china,gold
+2026-12-15	UltraTech Cement unveils a Rs 13,779-crore plan to add 30 million tonnes of capacity	e92779a1	ultratech,cement,aditya birla,capacity expansion
+2026-12-15	Sun Pharma completes its $12 billion Organon acquisition as shares hit a three-month high	0ebfe45f	sun pharma,organon,acquisition,shares
+2026-12-15	The rupee climbs to a two-week high as foreign inflows offset a firmer dollar	b5468780	rupee,forex,inflows,dollar
+2026-12-15	Sri Lanka beat India in the first ODI as Kusal Mendis's century trumps Virat Kohli's 136	cb315464	india,sri lanka,odi,kusal mendis,kohli
+2026-12-15	Australia and New Zealand head to Adelaide for the second Test after a drawn opener	ff4c603c	australia,new zealand,adelaide,test cricket
+2026-12-15	Red Bull's Isack Hadjar tops the Abu Dhabi post-season test as Ferrari hits engine trouble	924d33f8	f1,isack hadjar,red bull,abu dhabi test,ferrari
+2026-12-15	Verstappen skips the post-season test, saying he will not miss the 2026 Red Bull	078ef819	verstappen,red bull,f1,abu dhabi test
+2026-12-15	Astronomers report three candidate moons orbiting a single distant world	3ed271dd	exomoons,astronomy,orion nebula,astrophysical journal
+2026-12-15	An astronomer turns up a new dwarf-planet candidate with help from an AI assistant	75626d2e	dwarf planet,tess tno-2,claude,astronomy
+2026-12-15	China's Tianwen-2 takes a sample from a tiny quasi-moon of Earth	209f03d1	tianwen-2,china,kamooalewa,asteroid sample
+2026-12-15	Ancient DNA shows modern dog breeds began taking shape in the Middle Ages	9b9d1a36	ancient dna,dog breeds,genetics,nature

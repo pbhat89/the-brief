@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Tue, 15 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Tuesday, 15 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Tuesday, 15 December 2026 · 🔍 22 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Singapore logs a record 76 mpox cases for 2026 after 14 new infections in a week", summary:"Singapore's latest weekly disease bulletin recorded 14 new mpox cases between Nov 29 and Dec 5, lifting the 2026 tally to a record high of 76, though officials said cases remain sporadic with no evidence of wider community spread.", source:"Mothership", url:"https://mothership.sg/2026/12/spore-mpox-2026/", date:"Dec 9", spectrum:null, bias:null },
+    { headline:"Singapore to more than halve its drink-driving limit from March 2027", summary:"Law and Second Home Affairs Minister Edwin Tong said on Dec 8 that the prescribed breath-alcohol limit will drop from 35 to 15 micrograms per 100ml of breath from March 1, 2027, bringing Singapore into line with Japan, South Korea and Taiwan. He announced it at the launch of a new National Road Safety Campaign.", source:"Mothership", url:"https://mothership.sg/2026/12/singapore-lower-drink-driving-limits/", date:"Dec 8", spectrum:null, bias:null },
+    { headline:"Former EDB manager pleads guilty under the Official Secrets Act over 64 emailed documents", summary:"A 29-year-old former Economic Development Board manager pleaded guilty to an offence under the Official Secrets Act after emailing 64 government documents to his personal account to prepare for a new job. He is due to be sentenced on Jan 15, 2027.", source:"Mothership", url:"https://mothership.sg/2026/12/ex-edb-manager-kept-64-government-documents-prepare-new-job/", date:"Dec 7", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"At the Miami G20, Trump says the US is signing a trade deal with India as Modi meets him and Xi", summary:"US President Donald Trump told the G20 plenary that Washington was signing trade deals with both India and Vietnam, ahead of a bilateral with Prime Minister Narendra Modi in Miami, where Modi also met Chinese President Xi Jinping. India's commerce secretary said talks on an interim agreement were in their final stages, with an announcement expected soon.", source:"The Indian Express", url:"https://indianexpress.com/article/india/donald-trump-announces-india-us-trade-deal-narendra-modi-meeting-11005739/", date:"Dec 15", spectrum:null, bias:null },
+    { headline:"Rajasthan Assembly passes a Uniform Civil Code Bill as Congress boycotts the debate", summary:"Rajasthan passed a Uniform Civil Code Bill making registration of marriages, divorces and live-in relationships compulsory, prohibiting polygamy and setting uniform succession rules, with Scheduled Tribes exempted. The Congress walked out after the Speaker rejected its demand for a separate debate on law and order.", source:"The Indian Express", url:"https://indianexpress.com/article/india/rajasthan-assembly-clears-uniform-civil-code-bill-amid-congress-walkout-opposition-boycott-11005124/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"A global Microsoft Azure outage forces IndiGo to cancel nearly 300 flights", summary:"Nearly 300 IndiGo flights were cancelled on Dec 14 as the global Microsoft Azure outage disrupted systems, affecting an estimated 51,264 passengers, of whom about 31,000 were rebooked on alternative flights. IndiGo operates over 2,200 flights a day and holds more than 65 per cent of India's domestic market.", source:"The Indian Express", url:"https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Rescuers race to reach miners trapped by a gas blast at a Bengal coal mine", summary:"Twenty-seven teams worked around the clock at the Chinakuri underground colliery in West Bengal's Paschim Bardhaman after a suspected gas explosion during Sunday's second shift, establishing ventilation to the 18th level as they pushed toward trapped workers. The blast struck around 7pm on Dec 13.", source:"The Indian Express", url:"https://indianexpress.com/article/india/bengal-coal-mine-explosion-live-updates-death-toll-workes-trapped-in-paschim-bardhaman-news-suvendu-adhikari-11004644/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Bihar Congress units back ending the party's alliance with the RJD", summary:"All 38 district units of the Bihar Congress passed resolutions urging the party to break its decade-old alliance with the RJD, after the RJD's cross-voting on the Lok Sabha delimitation vote. The state unit is expected to formalise a recommendation to the high command on Dec 15.", source:"The Indian Express", url:"https://indianexpress.com/article/political-pulse/bihar-congress-moves-to-end-rjd-alliance-district-units-2029-polls-11005664/", date:"Dec 14", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"UK coverage is unavailable in today's edition", summary:"The brief's UK primary sources, BBC and Sky News, were unreachable from the routine's network environment today, and the reachable fallback outlets carried no fresh UK-domestic deep link within the window. No UK item was fabricated to fill the gap.", source:"The Brief", url:"", date:"Dec 15", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"G20 leaders gather near Miami as Trump hosts Xi, with Putin set to join by video", summary:"The two-day G20 summit opened Dec 14 at Trump's Doral resort in Florida, with Chinese President Xi Jinping attending in person and Vladimir Putin due to join by video after declining to travel. Ukraine was not invited and South Africa was excluded, and analysts said a joint leaders' declaration looked unlikely.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/liveblog/2026/12/14/live-trump-hosts-world-leaders-near-miami-for-g20-summit", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Iran says eight ships struck mines in the Strait of Hormuz as it hits a Kuwaiti airbase again", summary:"Iran said eight vessels struck mines in the Strait of Hormuz on Dec 14, with three oil tankers reported ablaze, as a US naval blockade of Iranian ports continued. Tehran also said it again struck Kuwait's Ali Al Salem airbase, which it accuses of helping guide US drones over the strait.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Australia's Albanese urges human oversight of defences as AI-driven cyberattacks escalate", summary:"On the sidelines of the G20, Australian Prime Minister Anthony Albanese called for mandatory human oversight of critical systems as AI-enabled cyberattacks grow more frequent and automated. He argued that fully automated defence and response risked dangerous escalation.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/14/australias-albanese-calls-for-human-oversight-as-ai-cyberattacks-escalate", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Israel's new PM Eisenkot names veteran diplomat Ron Prosor as ambassador to the US", summary:"Prime Minister Gadi Eisenkot named former UN envoy Ron Prosor as Israel's next ambassador to Washington, an early foreign-policy move as his minority government takes shape. Eisenkot's office has denied reports that he opposes continuing the war on Iran.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/12/israeli-pm-eisenkot-names-diplomat-ron-prosor-as-next-ambassador-to-us", date:"Dec 12", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Microsoft hit by a second Azure cloud failure in days, disrupting Teams, SharePoint and Outlook", summary:"Microsoft said a fault in its Azure Front Door routing layer in West Europe disrupted Microsoft 365 services including Teams, SharePoint, OneDrive and Outlook on Dec 14, and began rerouting traffic to recover. It came days after a weekend Azure outage, and Microsoft has not said whether the two are linked.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Perplexity raises funding at a $35 billion valuation with backing from Nvidia", summary:"AI search company Perplexity has closed a new funding round valuing it at about $35 billion, with what its chief executive called substantial backing from Nvidia. The company did not disclose the size of the round.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Antares Nuclear has raised $935 million in under five months as AI power demand surges", summary:"Nuclear-reactor startup Antares announced a $465 million Series D at a $4 billion post-money valuation, taking its total raised to $935 million in less than five months. Investors are racing to fund power sources for AI data centres.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Kara raises $8.2 million to cool AI chips with lab-grown diamonds", summary:"Y Combinator-backed Kara raised $8.2 million in seed funding to pull heat off AI processors using synthetic diamond, which conducts heat far better than materials in common use. Overheating is a growing constraint on dense AI hardware.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"World Mechanics launches with $30 million to probe the AI models that drive robots", summary:"World Mechanics emerged from stealth with a $30 million round led by Andreessen Horowitz to build tools for inspecting the 'world models' that guide robots. The launch reflects investor focus on making physical-AI systems more interpretable.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/", date:"Dec 9", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"India's retail inflation rises to 6.17% in November as food prices climb over 9%", summary:"Retail inflation stayed above the Reserve Bank of India's 6 per cent tolerance ceiling for a second straight month, rising to 6.17 per cent in November from 6.09 per cent in October, with food inflation crossing 9 per cent. The data came days after the RBI raised its policy rate by 50 basis points to 6 per cent.", source:"The Indian Express", url:"https://indianexpress.com/article/business/household-inflation-rises-to-6-17-percent-november-11005230/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"India's goods trade deficit hits a record $50 billion in November as China imports jump 42%", summary:"Official data showed India's merchandise trade deficit doubled from a year earlier to a record $50 billion in November, as imports surged 45 per cent to $91.71 billion against exports of $42.03 billion. Petroleum, gold and electronics imports all rose sharply, with gold up 141 per cent.", source:"The Indian Express", url:"https://indianexpress.com/article/business/goods-trade-deficit-in-november-record-high-china-imports-us-deal-west-asia-impact-11005618/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"UltraTech Cement unveils a Rs 13,779-crore plan to add 30 million tonnes of capacity", summary:"Aditya Birla group's UltraTech, India's largest cement maker, approved a Rs 13,779-crore investment to expand grey-cement capacity by 30 million tonnes a year, commissioned in phases between FY29 and FY31. The build-out would lift its domestic capacity toward 267.5 million tonnes.", source:"The Indian Express", url:"https://indianexpress.com/article/business/ultratech-cement-rs-13779-crore-investment-expand-capacity-11005663/", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Sun Pharma completes its $12 billion Organon acquisition as shares hit a three-month high", summary:"Sun Pharmaceutical shares rose about 4 per cent to a three-month high after the company completed its $12 billion acquisition of women's-health firm Organon, according to the Economic Times. Analysts expect the deal to support earnings.", source:"The Economic Times", url:"https://economictimes.indiatimes.com/markets/stocks/news/sun-pharma-shares-jump-4-to-3-month-high-as-firm-completes-12-billion-organon-acquisition-strong-earnings-boost-ahead/articleshow/136718075.cms", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"The rupee climbs to a two-week high as foreign inflows offset a firmer dollar", summary:"The Indian rupee strengthened to a two-week high as portfolio inflows into Indian assets offset the pull of a firmer US dollar, according to the Economic Times. A separate ET report noted bonds gained after the latest inflation print undershot some forecasts.", source:"The Economic Times", url:"https://economictimes.indiatimes.com/markets/forex/forex-news/india-rupee-hits-two-week-high-as-inflows-blunt-upbeat-dollar/articleshow/136724407.cms", date:"Dec 14", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏏 Sri Lanka beat India in the first ODI as Kusal Mendis's century trumps Virat Kohli's 136", summary:"Sri Lanka chased down India's 340 to win the opening one-day international by six wickets, with Kusal Mendis making 123 and taking the player-of-the-match award; Virat Kohli's 136 went in vain. India captain Shubman Gill admitted his side let a strong position slip.", source:"ESPNcricinfo", url:"https://www.espncricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-1st-odi-1529235/full-scorecard", date:"Dec 13", spectrum:null, bias:null },
+    { headline:"🏏 Australia and New Zealand head to Adelaide for the second Test after a drawn opener", summary:"The second Test of New Zealand's tour of Australia begins at Adelaide Oval on Dec 17, with the series level at 0-0 after the first Test in Perth ended in a draw. New Zealand will again look to press for a rare win on Australian soil.", source:"ESPNcricinfo", url:"https://www.espncricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-2nd-test-1528712/live-cricket-score", date:"Dec 15", spectrum:null, bias:null },
+    { headline:"🏎️ Red Bull's Isack Hadjar tops the Abu Dhabi post-season test as Ferrari hits engine trouble", summary:"Red Bull's Isack Hadjar set the fastest time, a 1:24.870, at Formula 1's post-season test at Yas Marina, over half a second clear of Lando Norris, as teams began work toward 2027. Ferrari's Lewis Hamilton and Charles Leclerc lost track time to power-unit problems.", source:"Sky Sports", url:"https://www.skysports.com/f1/news/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues", date:"Dec 8", spectrum:null, bias:null },
+    { headline:"🏎️ Verstappen skips the post-season test, saying he will 'not miss' the 2026 Red Bull", summary:"Max Verstappen sat out Formula 1's Abu Dhabi post-season test, saying he was 'not going to miss' the 2026 Red Bull car after a difficult season. Red Bull handed the car to Isack Hadjar in his place.", source:"Sky Sports", url:"https://www.skysports.com/f1/news/13621182/max-verstappen-explains-absence-from-post-season-abu-dhabi-test-and-why-he-is-not-going-to-miss-f1-2026-red-bull-car", date:"Dec 7", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"Astronomers report three candidate moons orbiting a single distant world", summary:"A team surveying the Orion Nebula reported three exomoon candidates around one free-floating world about eight times the mass of Jupiter, publishing in the Astrophysical Journal Letters. Researchers called them among the strongest exomoon candidates yet, though confirmation is still needed.", source:"Scientific American", url:"https://www.scientificamerican.com/article/exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world/", date:"Dec 9", spectrum:null, bias:null },
+    { headline:"An astronomer turns up a new dwarf-planet candidate with help from an AI assistant", summary:"An astronomer independently identified a possible new dwarf planet, dubbed TESS TNO-2 and estimated at 700 to 900 km across, using a single prompt to Anthropic's Claude to sift survey data. The object had already been spotted by another team, but the find shows AI's growing role in discovery.", source:"Scientific American", url:"https://www.scientificamerican.com/article/astronomer-discovers-new-dwarf-planet-with-anthropics-claude/", date:"Dec 8", spectrum:null, bias:null },
+    { headline:"China's Tianwen-2 takes a sample from a tiny 'quasi-moon' of Earth", summary:"China's Tianwen-2 spacecraft collected material from Kamo'oalewa, a fast-spinning near-Earth asteroid that loops around the Sun alongside Earth, in what is described as China's first asteroid-sample mission and the smallest space object ever sampled. The sample is due to return to Earth for analysis.", source:"Scientific American", url:"https://www.scientificamerican.com/article/a-chinese-spacecraft-just-took-a-bite-out-of-one-of-earths-quasi-moons/", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Ancient DNA shows modern dog breeds began taking shape in the Middle Ages", summary:"Analysing DNA from more than 50 European dogs spanning about 5,800 years, researchers found several modern lineages were already forming by the late Middle Ages, long before 19th-century breeders. Before about 1200, none of the sampled dogs closely matched today's breeds.", source:"Scientific American", url:"https://www.scientificamerican.com/article/sausage-dogs-and-other-breeds-have-a-far-more-ancient-lineage-than-we-thought/", date:"Dec 10", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "You are slightly taller in the morning than at night. Over a day, gravity gently compresses the soft, fluid-filled discs between the vertebrae of the spine, so most people lose roughly a centimetre of height by evening; lying down overnight lets the discs rehydrate and the height returns. The same effect, without gravity, is why astronauts can grow up to about 3 per cent taller during long stays in orbit.",
+  tag: "Category · Human Body"
+};
+
+const PUZZLE = {
+  type: "Quantitative",
+  title: "There and Back",
+  how: "The obvious answer is a trap. Think about the time spent at each speed, not the average of the speeds themselves.",
+  question: "A driver covers the 120 km from her home to a coastal town at a steady 40 km/h.\nThe road is clearer on the way back, so she drives the same route home at a steady 60 km/h.\nWhat is her average speed for the whole round trip?",
+  answer: "Not 50 km/h.\n\nAverage speed is total distance divided by total time — not the average of the two speeds.\n\nOut: 120 km at 40 km/h = 3 hours.\nBack: 120 km at 60 km/h = 2 hours.\nTotal: 240 km in 5 hours = 48 km/h.\n\nThe slower leg eats up more time, so it drags the average below the midpoint. (48 is the harmonic mean of 40 and 60.)"
+};
+
+const WORD_PUZZLE = {
+  type: "Letter Boxed",
+  title: "Slow Drip",
+  how: "Two words are enough. Spell a word hopping between the sides, then start the next word with the letter you ended on — and use all twelve letters.",
+  question: "A square with three letters on each side:\n\nTOP:  P · R · L\nRIGHT:  E · O · T\nBOTTOM:  C · A · N\nLEFT:  I · G · S\n\nRules: build a word by moving from letter to letter, but two letters in a row may never come from the SAME side. Each new word must begin with the letter the previous word ended on. Goal: use all 12 letters in just two words.",
+  answer: "PERCOLATING  →  GAS\n\nPERCOLATING uses P, E, R, C, O, L, A, T, I, N and G, hopping to a different side at every step, and ends on G.\nGAS starts on that G and adds the final letter, S.\n\nBetween them the two words cover all twelve letters, and no move ever stays on the same side."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
