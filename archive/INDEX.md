@@ -5284,3 +5284,24 @@ is empty until the first run.
 2026-12-15	An astronomer turns up a new dwarf-planet candidate with help from an AI assistant	75626d2e	dwarf planet,tess tno-2,claude,astronomy
 2026-12-15	China's Tianwen-2 takes a sample from a tiny quasi-moon of Earth	209f03d1	tianwen-2,china,kamooalewa,asteroid sample
 2026-12-15	Ancient DNA shows modern dog breeds began taking shape in the Middle Ages	9b9d1a36	ancient dna,dog breeds,genetics,nature
+2026-12-16	Singapore coverage is unavailable in today's edition	54b2f0bd	singapore,unavailable,sources blocked
+2026-12-16	Update: About 50 miners still trapped 36 hours after a West Bengal coal-mine blast	1167330c	west bengal,chinakuri,coal mine,rescue,kishan reddy
+2026-12-16	Burnham to put AI and British chips at the heart of a 10-year plan for Britain	45088849	andy burnham,uk,ai,chips,10-year plan
+2026-12-16	UK military strength to fall to its lowest level next year, defence chief warns	50ca52df	uk,military,defence spending,gdp
+2026-12-16	Bank of England poised for a second pre-Christmas rate rise to 4.25%	7f80f3e6	bank of england,interest rates,inflation,uk
+2026-12-16	Colombia severs ties with Cuba and Nicaragua, giving diplomats 24 hours to leave	1a9e1e33	colombia,cuba,nicaragua,de la espriella
+2026-12-16	More than 50 injured in a drone-dropped blast at a Colombian festival	102431ae	colombia,inza,cauca,drone attack
+2026-12-16	UN rights chief says nearly 300 killed in a Haiti anti-gang operation	ecc3fb52	haiti,carrefour,gangs,united nations
+2026-12-16	Update: Israel strikes Lebanon's Bekaa Valley, its first attack under PM Eisenkot	13294ffd	israel,lebanon,bekaa,hezbollah,eisenkot
+2026-12-16	Trump says Turkey's F-35 purchase is 'all set to go' at the G20	d954ab2f	trump,turkey,f-35,erdogan,g20
+2026-12-16	Freebuff raises $15 million, betting ads can pay for free AI tools	0c419b55	freebuff,y combinator,ai,funding
+2026-12-16	OpenAI launches Skydive for high-speed, voice-controlled computer use	3ed71675	openai,skydive,computer use,voice
+2026-12-16	Google launches a Gemini AI agent to take on Meta and OpenAI	63d8debe	google,gemini,ai agent,alphabet
+2026-12-16	Nvidia releases its first open-weight 'decision' model, Nemotron 3.5	908c987d	nvidia,nemotron,open weight,ai model
+2026-12-16	Wall Street's AI-driven selloff deepens, pushing the S&P 500 and Dow into correction	685ab151	s&p 500,dow jones,nasdaq,correction,fed
+2026-12-16	Nvidia slumps to a 52-week low of $119.76 as its 2026 rout continues	91c3bb16	nvidia,stocks,52-week low,ai
+2026-12-16	Gold drops toward $3,660 as a firmer dollar and rate-hike bets bite	0396b8a2	gold,dollar,commodities,interest rates
+2026-12-16	🏎️ McLaren fail to overturn Norris's Abu Dhabi penalty; Red Bull keep third	320b235c	f1,mclaren,lando norris,red bull,fia
+2026-12-16	🏎️ Verstappen confirms a 2027 Daytona 24 Hours entry in a Mercedes-AMG GT3	0c6da9d8	f1,max verstappen,daytona 24 hours,mercedes
+2026-12-16	NASA and Northrop Grumman to build a 'kick stage' to boost Artemis Moon missions	09be1c3c	nasa,northrop grumman,artemis,moon
+2026-12-16	NASA's MUSE solar explorer assembles its instruments, targeting a late-2027 launch	960734f1	nasa,muse,sun,corona
