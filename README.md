@@ -150,11 +150,19 @@ thehindu.com  indianexpress.com  hindustantimes.com
 timesofindia.indiatimes.com  ndtv.com  economictimes.indiatimes.com
 # UK (primary outlets)
 bbc.com  bbc.co.uk  news.sky.com
+# Singapore (primary outlets) and Inshorts (India primary)
+channelnewsasia.com  straitstimes.com  inshorts.com
 # Also on allowed lists but currently blocked
 reuters.com  apnews.com  theguardian.com  nytimes.com
 # Self-verification of the published brief
 pbhat89.github.io
 ```
+
+Some outlets (CNA, The Straits Times, BBC, AP, Cricbuzz, New Scientist as of
+December 2026) also refuse Claude's own fetcher and `allowed_domains` search
+("not accessible to our user agent"). That is the sites' choice and no setting
+changes it, so `routine-prompt.md` FIX 7 falls back to plain web search and
+cites the outlet's own deep links from the results.
 
 Until those are allowed, expect India/UK to run on the fallback tier and the
 `PAGES CHECK BLOCKED` marker in run logs (the GitHub Actions watchdog covers

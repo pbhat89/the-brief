@@ -135,11 +135,13 @@ For each tab, gather real, specific, current news. You may web-search broadly, b
 
 ### Allowed sources per tab
 
-- **Singapore:** CNA, The Straits Times, BBC, Reuters, SCMP, Mothership
-- **India — primary:** The Hindu, The Indian Express, Hindustan Times, The Times of India, NDTV, The Economic Times
-  **India — fallback (allowed ONLY when every primary outlet is unreachable per FIX 6):** SCMP, Al Jazeera, CNN, Bloomberg, CNBC. These are international outlets with dedicated India desks, chosen because they are reliably reachable from the routine's network environment. Fallback items must still be **India-domestic** stories (national politics, economy, courts, society, major state news) with the same specificity bar — not "India mentioned in a global story." Label the run: note in the JSON `notes` that the section ran on fallback sources.
-- **UK News — primary:** BBC, Sky News.
-  **UK News — fallback (allowed ONLY when both primary outlets are unreachable per FIX 6):** The Guardian, CNN, Al Jazeera, Bloomberg, CNBC. Try The Guardian first (a UK paper with full UK-domestic coverage); if it is also blocked, move down the list without burning retries on it. Fallback items must still be **UK-domestic** stories with the same specificity bar. Label the run: note in the JSON `notes` that the section ran on fallback sources.
+- **Singapore — primary (the reader's chosen sources):** CNA, The Straits Times. Build the section from these two first.
+  **Singapore — fallback (to top up to the floor of 4 when CNA + Straits Times cannot fill it, per FIX 6/FIX 7):** Mothership, SCMP, Reuters, BBC, Bloomberg, CNBC. Fallback items must still be **Singapore-domestic** stories (government and politics, economy, housing, transport, courts, society) with the same specificity bar. Note in the JSON `notes` which items came from fallback sources.
+- **India — primary (the reader's chosen sources):** NDTV, The Indian Express, Inshorts. Build the section from these three first. Inshorts is a summary app: use it to find India's top stories, then cite the original publisher's article that the Inshorts card points to (label it with that publisher's name). If no original link can be found, cite the specific Inshorts story page (`inshorts.com/en/news/...`), never its homepage or a category page, and label the source `Inshorts`.
+  **India — secondary (to top up to the floor of 4 when the primary three cannot fill it):** The Hindu, Hindustan Times, The Times of India, The Economic Times.
+  **India — fallback (to top up only when primary + secondary cannot reach 4, per FIX 6/FIX 7):** SCMP, Al Jazeera, CNN, Bloomberg, CNBC. These are international outlets with dedicated India desks, chosen because they are reliably reachable from the routine's network environment. Fallback items must still be **India-domestic** stories (national politics, economy, courts, society, major state news) with the same specificity bar — not "India mentioned in a global story." Label the run: note in the JSON `notes` that the section ran on fallback sources.
+- **UK News — primary (the reader's chosen sources):** BBC, Sky News. Build the section from these two first.
+  **UK News — fallback (to top up to the floor of 4 when BBC + Sky News cannot fill it, per FIX 6/FIX 7):** The Guardian, CNN, Al Jazeera, Bloomberg, CNBC. Try The Guardian first (a UK paper with full UK-domestic coverage); if it is also blocked, move down the list without burning retries on it. Fallback items must still be **UK-domestic** stories with the same specificity bar. Label the run: note in the JSON `notes` that the section ran on fallback sources.
   (UK-domestic focus for both tiers: Westminster politics, the economy, courts, public services, society. Do NOT duplicate stories already carried in Global / Geopolitics — UK News is about Britain's own affairs, not the UK's role in a global story.)
 - **Global / Geopolitics:** BBC, CNN, Reuters, AP, The Guardian, Al Jazeera, NYT
 - **Tech & AI:** The Verge, TechCrunch, Ars Technica, Wired, MIT Tech Review, Bloomberg, The Information, Reuters
@@ -149,6 +151,27 @@ For each tab, gather real, specific, current news. You may web-search broadly, b
   - Cricket → ESPNcricinfo, Cricbuzz, BBC Sport
   - F1 → Sky Sports F1, Autosport, BBC Sport, The Athletic, Formula1.com (use the official site to confirm the CURRENT race weekend / next race location and the live standings)
 - **Other Miscellaneous News:** BBC, Reuters, AP, The Guardian, Nature, Scientific American, New Scientist, MIT Tech Review, Ars Technica, NASA, ESA, NYT. (Groundbreaking, trending stories at the frontier of science, space, medicine, biology, energy, or technology that do NOT fit the Tech & AI / Business tabs. Must be genuinely notable and currently trending — not routine product news.)
+
+### Singapore, India and UK News are required every day — 5 items each (FIX 8)
+
+The reader relies on these three sections for a full daily intake from each market. For each of them:
+
+- **Target 5 items, floor 4.** Over-collect 7-9 candidates so verification and dedup still leave 5.
+- **Never drop or skip a section.** UK News in particular must appear in the HTML brief, the archive JSON and the email digest every single day, in its fixed place. An empty or missing UK section is a failed run, not a quiet news day: Britain always has 4-5 UK-domestic stories in a 48-72h window.
+- **Primary sources first, then top up.** Fill as many slots as possible from the section's primary sources (Singapore: CNA, The Straits Times; India: NDTV, The Indian Express, Inshorts; UK: BBC, Sky News). If they cannot fill 4 after FIX 7, top up from the secondary/fallback tier to reach at least 4 (ideally 5). Primary items always rank first in the section.
+- **Full summaries for every item, CNA included.** Do not shorten, clip or trim CNA (or any Singapore) items. Every item gets a full headline and the same 1-2 specific sentences as any other section, with names, numbers and dates. A one-line or half-sentence CNA summary is a defect: rewrite it.
+- **Placeholder is the very last resort.** Only if primary AND fallback tiers together cannot produce a single verifiable item may a section become a placeholder card (FIX 6 step 3), and the JSON `notes` must then list every outlet and search approach tried.
+
+### Reaching sources that refuse fetches or domain-filtered search (FIX 7)
+
+Some outlets refuse Claude's own web fetcher, and the run's network may also block direct fetches. Recent runs saw WebSearch with `allowed_domains` refused for CNA, The Straits Times, BBC and others with "not accessible to our user agent", WebFetch failing with HTTP 403 or ENOTFOUND, and sections coming up short as a result. This is not a lack of news. Handle it like this:
+
+1. **Try the normal path once.** WebSearch with `allowed_domains` for the outlet, and WebFetch of a promising article.
+2. **If either is refused (user-agent refusal, 403, ENOTFOUND, DNS error), stop retrying that path for that outlet.** Do not burn retries on a filter that has already been refused.
+3. **Switch to plain WebSearch with NO `allowed_domains` filter.** Put the outlet's name in the query (e.g. `CNA Singapore news today`, `Straits Times Singapore`, `Sky News UK politics`, `BBC News UK`, `NDTV India news`, `Indian Express India`, `Inshorts India news`), plus topic angles (politics, economy, courts, housing, transport, health, crime, weather). Run several queries per outlet.
+4. **Cite only deep article URLs on the outlet's own domain, exactly as the search result returned them** (e.g. `https://www.channelnewsasia.com/singapore/...`, `https://www.straitstimes.com/singapore/...`, `https://www.bbc.com/news/articles/...`, `https://news.sky.com/story/...`). Never construct, guess or edit a URL. Never use caches, archives, mirrors, AMP or proxy copies of a page.
+5. **Verifying when the page cannot be opened.** Take the facts from the search result's own text for that URL, and confirm them against one more source (any reputable outlet that is reachable, cited or not) per Stage 3. If the search result's text does not clearly match the headline you are writing, drop the item. Record in `notes` that the item was verified from search results because the page could not be fetched.
+6. Only call an outlet "unreachable" for FIX 6 once plain search also fails to surface in-window deep links from it.
 
 ### F1 must appear every day — not only on race weekends
 
@@ -188,9 +211,9 @@ The brief targets a **floor of 4 and a ceiling of 5** verified items in every ne
 
 These are the **research** (over-collection) targets:
 
-- Singapore: 6-8 candidates (final 4-5)
-- India: 6-8 candidates (final 4-5)
-- UK News: 6-8 candidates (final 4-5; BBC + Sky News, UK-domestic focus)
+- Singapore: 7-9 candidates (final 5, floor 4; CNA + The Straits Times first)
+- India: 7-9 candidates (final 5, floor 4; NDTV + The Indian Express + Inshorts first)
+- UK News: 7-9 candidates (final 5, floor 4; BBC + Sky News first, UK-domestic focus; required every day)
 - Global / Geopolitics: 6-8 candidates (final 4-5)
 - Tech & AI: 6-8 candidates (final 4-5)
 - Business & Markets: 6-8 candidates (final 4-5)
@@ -217,8 +240,8 @@ Only fall short if the allowed sources truly have fewer than 4 confirmable, non-
 
 When a section is **empty because its sources were unreachable**, run a bounded retry loop for that section:
 
-1. **Retry the section up to 3 full attempts** before escalating. Between attempts, vary the approach: a different allowed outlet from the section's list, a different query phrasing, a wire-service mirror of the same story (Reuters/AP/BBC where they are on that section's allowed list), and widen the window 48h→72h. Add a short backoff (a few seconds) between attempts so a transient block can clear. Do NOT try to route around an egress block via caches, mirrors, or proxies of a blocked domain — a policy denial is to be reported, not bypassed; the escalation path below is the sanctioned route.
-2. **If all 3 attempts fail AND the section has a fallback tier** (India and UK News do — see "Allowed sources per tab"), **switch to the fallback tier** and build the section from those outlets at the normal quality bar (4-5 domestic-focus items, full Stage 3 verification, deep article URLs). One retry pass over the fallback tier is enough — its outlets are chosen for reachability, so if they also fail it is a full network outage, not a per-domain block.
+1. **Retry the section up to 3 full attempts** before escalating. Use the FIX 7 plain-search path (no `allowed_domains`) as one of the attempts. Between attempts, vary the approach: a different allowed outlet from the section's list, a different query phrasing, a wire-service mirror of the same story (Reuters/AP/BBC where they are on that section's allowed list), and widen the window 48h→72h. Add a short backoff (a few seconds) between attempts so a transient block can clear. Do NOT try to route around an egress block via caches, mirrors, or proxies of a blocked domain — a policy denial is to be reported, not bypassed; the escalation path below is the sanctioned route.
+2. **If all 3 attempts (including the FIX 7 plain-search path) still leave the section below 4, AND the section has a fallback tier** (Singapore, India and UK News do — see "Allowed sources per tab"), **top up from the fallback tier** — keep every verified primary item and add fallback items until the section reaches 4-5. If the primary tier produced nothing, **switch to the fallback tier** and build the section from those outlets at the normal quality bar (4-5 domestic-focus items, full Stage 3 verification, deep article URLs). One retry pass over the fallback tier is enough — its outlets are chosen for reachability, so if they also fail it is a full network outage, not a per-domain block.
 3. **Only if the fallback tier also cannot produce a single verifiable item** (or the section has no fallback tier) may the section fall back to a placeholder card. The placeholder is a single item: headline `"{Region} coverage is unavailable in today's edition"`, a one-sentence summary naming which outlets were unreachable, `source` `"The Brief"`, empty `url`, `spectrum`/`bias` `null`. Never fabricate or link an unverified item to avoid a placeholder.
 4. **Record it.** In the archive JSON `notes` field, state exactly which sections retried, which outlets were unreachable, whether the fallback tier was used ("India ran on fallback sources: SCMP, Al Jazeera, …"), and "N retry attempts made" — so a reader (and the watchdog) can see the escalation path that was taken.
 
@@ -245,9 +268,9 @@ Every other byte of `template.html` (the `<style>` block, the `render()` functio
 The template ships with one placeholder item per news tab (eight placeholders in total: Singapore, India, UK News, Global, Tech & AI, Business & Markets, Sports, Other Miscellaneous News) and a comment indicating where to add more. Replace each placeholder item with a real item, and add more items so each tab has the right count.
 
 **Items per tab (floor 4, ceiling 5 — see Stage 1's expand-don't-prune rule):**
-- Singapore: 4-5 items
-- India: 4-5 items
-- UK News: 4-5 items (BBC, Sky News; UK-domestic focus)
+- Singapore: 5 items (floor 4; CNA, The Straits Times first; full summaries, never shortened)
+- India: 5 items (floor 4; NDTV, The Indian Express, Inshorts first)
+- UK News: 5 items (floor 4; BBC, Sky News first; UK-domestic focus; required every day)
 - Global / Geopolitics: 4-5 items
 - Tech & AI: 4-5 items
 - Business & Markets: 4-5 items
@@ -353,7 +376,7 @@ Reference examples (each re-solved and verified — use as style/quality models,
 
 - **Update items:** When including a story that's an `Update:` per the dedup rules, prefix the `headline` field with `"Update: "` and lead the `summary` with the new fact.
 - **Source-list compliance:** Every `source` field must name an outlet from the allowed list for that tab (see Stage 1's "Allowed sources per tab"). Drop the item if you can only verify it via off-list outlets.
-- **URL hygiene:** Every `url` must be the deep link to the specific article — not a homepage, not a section index, not an aggregator. If you cannot find the article URL, drop the item.
+- **URL hygiene:** Every `url` must be the deep link to the specific article — not a homepage, not a section index, not an aggregator (the one exception is an Inshorts story page, allowed only as described under India in Stage 1). If you cannot find the article URL, drop the item.
 
 ### Pre-Stage-3 self-check (mandatory)
 
@@ -362,7 +385,7 @@ Before proceeding to Stage 3, run these checks on the draft. Any one failure mea
 1. Does the file still contain ANY `{{...}}` placeholder string (e.g. `{{DATE_LONG}}`, `{{HEADLINE}}`, `{{SUMMARY}}`)? **FAIL** — every placeholder must be substituted with real data before Stage 3.
 2. Does the `<script>` block still contain the `render()` function and the `SECTIONS`, `FUN_FACT`, `PUZZLE` constants? If any is missing, **FAIL** — the template's render code was wrongly stripped.
 3. Does `SECTIONS` have exactly 11 entries in this order: `sg`, `india`, `uk`, `geo`, `tech`, `biz`, `sports`, `misc`, `fun`, `puzzle`, `wpuzzle`? If not, **FAIL**. (And is the `WORD_PUZZLE` constant present alongside `FUN_FACT` and `PUZZLE`?)
-4. Does every news tab hit the floor of 4 (SG, India, UK News, Global, Tech, Biz, Misc all 4-5; Sports 4-6)? If any tab is under 4, **regenerate that section** by backfilling from your Stage 1 over-collection, and if that is not enough, return to Stage 1's expand-don't-prune loop (more searches, widen 48h→72h) before proceeding. Only a documented "fewer stories today" (sources genuinely exhausted) excuses a section below 4.
+4. Is the UK News tab present with real items (not missing, not empty)? If not, **FAIL** and rebuild it per FIX 7/FIX 8. Do Singapore, India and UK News each carry 5 items (floor 4), with every Singapore/CNA item carrying a full 1-2 sentence summary? Does every news tab hit the floor of 4 (SG, India, UK News, Global, Tech, Biz, Misc all 4-5; Sports 4-6)? If any tab is under 4, **regenerate that section** by backfilling from your Stage 1 over-collection, and if that is not enough, return to Stage 1's expand-don't-prune loop (more searches, widen 48h→72h) before proceeding. Only a documented "fewer stories today" (sources genuinely exhausted) excuses a section below 4.
 5. For every item with `spectrum` non-null, do all three fields (`left`, `center`, `right`) have substantive content? If any is empty or `null` inside the object, **FAIL** — either fill it or set the whole `spectrum` to `null`.
 6. Does any `headline`, `summary`, `source`, or `url` field contain unescaped single quotes (`'`) inside a single-quoted JS string, or unescaped backticks inside a template literal? **FAIL** — fix the escaping, the JS won't parse otherwise.
 7. Are the dates in `<title>`, `.sub`, and `.metrics` all today's date in Asia/Singapore?  If any are stale or still `{{...}}`, **FAIL**.
@@ -425,7 +448,7 @@ Build it from `email-digest-sample.html` — that file is the canonical referenc
 - **All CSS inline.** Email clients strip `<style>` blocks, `<head>` CSS, and JavaScript. Every style must be an inline `style="..."` attribute. Use `<table>` layout (not flexbox/grid) — it is the only layout that renders consistently across Gmail, Outlook, and Apple Mail.
 - **Header:** `☕ The Brief`, then `{today's long date} · headlines`, then — directly below — a **prominent, full-width tappable BUTTON** linking to today's Pages URL (see FIX-5 link rules below). The button is a block-level `<a>` styled inline with a solid fill (`background:#1a6dd6;color:#ffffff`), large bold centered text (~17px), generous padding (`padding:16px 22px`), and rounded corners (`border-radius:10px`), reading `☕ Read the full edition →`. Put a small muted caption under it (`Analysis · UK · spectrum framing · fun fact · puzzles`). This replaces the old tiny one-word top "Link" — make it big and obvious so it is the first thing the reader can tap. The footer keeps a smaller muted "Link" repeat.
 - **Eight news sections, in this fixed order:** 🇸🇬 Singapore, 🇮🇳 India, 🇬🇧 UK News, 🌍 Global / Geopolitics, 💻 Tech & AI, 📈 Business & Markets, 🎾🏏🏎️ Sports, 🔬 Other Miscellaneous News. No Fun Fact section. No Puzzle section. No Word Puzzles section. No spectrum, no bias notes.
-- **Per section, 4-5 items, ONE LINE each**, in this exact shape:
+- **Per section, 4-5 items, ONE LINE each** (Singapore, India and UK News: 5 where available, never fewer than the HTML brief carries; UK News is never left out), in this exact shape:
   `• <b>{Headline in ~10-14 words}</b> — <a href="{real article URL}">{Source}</a>`
   The headline is the same wording as the HTML brief's headline (carry the sport emoji prefix 🎾/🏏/🏎️ on Sports items). No summary paragraph. No Left/Center/Right. The `{Source}` link is the publisher's real, absolute `https://` article URL — an external news site that opens directly (no GitHub involved).
 - **Footer:** a single muted line repeating the archive link: `Full edition … : <a>Link</a>`.
