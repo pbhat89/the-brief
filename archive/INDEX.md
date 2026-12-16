@@ -5305,3 +5305,35 @@ is empty until the first run.
 2026-12-16	🏎️ Verstappen confirms a 2027 Daytona 24 Hours entry in a Mercedes-AMG GT3	0c6da9d8	f1,max verstappen,daytona 24 hours,mercedes
 2026-12-16	NASA and Northrop Grumman to build a 'kick stage' to boost Artemis Moon missions	09be1c3c	nasa,northrop grumman,artemis,moon
 2026-12-16	NASA's MUSE solar explorer assembles its instruments, targeting a late-2027 launch	960734f1	nasa,muse,sun,corona
+2026-12-17	Singapore dollar falls to a one-year low as traders bet MAS will hold policy	70e01fc5	singapore dollar,mas,inflation,forex
+2026-12-17	Five men and a company charged in a Singapore graft case involving a SATS executive	f1b9b80b	cpib,sats,ang chin loong,corruption,singapore
+2026-12-17	Singapore records its highest annual mpox tally with 76 cases in 2026	c26c45d5	mpox,singapore,communicable diseases agency,health
+2026-12-17	PM Wong makes his first visit to Canada after the G20, meeting Mark Carney	b9fc41c0	lawrence wong,canada,mark carney,singapore,g20
+2026-12-17	India's Parliament expansion becomes law as President Murmu gives assent	f566d293	india,parliament,modi,murmu,constitutional amendment
+2026-12-17	US and India sign an interim trade deal at the G20 in Florida	0f9241f4	india,united states,trade deal,g20
+2026-12-17	India's Goyal says the $500 billion in US purchases is an intention, not a pledge	e19d24c4	india,piyush goyal,trade deal,united states
+2026-12-17	Fund managers rank India's reform gaps above AI as the market's main risk	c1592372	india,bank of america,equities,reforms
+2026-12-17	Burnham scales back his ambition for Britain to rejoin the EU	6cba633a	andy burnham,uk,european union,brexit
+2026-12-17	UK blames Russia for a cyberattack on its energy sector	fd98fb06	uk,russia,cyberattack,energy,burnham
+2026-12-17	Update: Burnham's 10-year plan for Britain centres on AI as Britons voice cost worries	b99a0afc	uk,burnham,ai,10-year plan,yougov
+2026-12-17	Trump sidelines Burnham in the G20 family photo, fuelling debate over Britain's clout	73ebe221	uk,burnham,trump,g20
+2026-12-17	Israeli strike kills four UN peacekeepers in southern Syria	c45f06f0	israel,syria,un peacekeepers,undof
+2026-12-17	G20 ends with a declaration that omits Ukraine as Trump touts a holiday ceasefire	596f5ed5	g20,ukraine,trump,doral declaration
+2026-12-17	Putin tells the G20 by video that the Ukraine war was not an invasion	b5dafaf1	putin,g20,ukraine,meloni,zelenskyy
+2026-12-17	Iran war: a tanker sinks off Djibouti as Tehran vows to break the US blockade	ae1bf9f9	iran,strait of hormuz,us blockade,tanker,saudi arabia
+2026-12-17	Google launches Gemini Titanium, its most advanced AI model for cybersecurity	477d494e	google,gemini titanium,cybersecurity,ai model
+2026-12-17	Anthropic leads an AI stock rebound as chip-demand fears ease	ad39d85c	anthropic,piper sandler,ai stocks,rebound
+2026-12-17	Meta launches its Muse AI agent in India after cutting off rival agents	107502ed	meta,muse,india,whatsapp,ai agent
+2026-12-17	Apple ships its first US-made Mac minis from a Houston plant	6f4ebeb6	apple,mac mini,houston,manufacturing
+2026-12-17	Wall Street rebounds as the S&P 500 jumps 1.2% and the Dow snaps a five-day slide	f8b7f9a2	s&p 500,dow jones,nasdaq,rebound
+2026-12-17	The 10-year Treasury yield climbs toward 4.9% as rate-hike bets firm	260eb792	treasury yields,bonds,federal reserve,retail sales
+2026-12-17	Oil rebounds from four-month lows as the IEA warns of a 2027 supply glut	9e0d2830	oil,brent,wti,iea,supply glut
+2026-12-17	Oracle's earnings beat revives optimism in the AI trade	72ef6a44	oracle,earnings,cloud,ai
+2026-12-17	🏏 India beat Sri Lanka by 96 runs to level the ODI series as Rohit Sharma hits 179	fb614dc0	india,sri lanka,odi,rohit sharma,bengaluru
+2026-12-17	🏎️ Williams to launch its 2027 car in London on its 50th anniversary	6d7f4f75	f1,williams,fw50,albon,sainz
+2026-12-17	🏎️ Lambiase to join McLaren as chief racing officer in July 2027	ce684ad4	f1,lambiase,mclaren,red bull
+2026-12-17	🎾 Martin Landaluce wins the Next Gen ATP Finals, beating Darwin Blanch	dadca2a4	tennis,next gen atp finals,landaluce,blanch
+2026-12-17	CRISPR gene therapy delivers durable results in sickle cell and beta-thalassemia trials	591ccb5c	crispr,exa-cel,sickle cell,beta-thalassemia,nature medicine
+2026-12-17	US approves Galleri, the first blood test that screens for many cancers at once	3fe8926f	galleri,grail,cancer screening,blood test
+2026-12-17	Physicists report superconductivity near 0°C, but only under crushing pressure	6f51fe00	superconductivity,hydride,high pressure,physics
+2026-12-17	A nerve peptide restores youthful function to old blood stem cells in mice	efc4c8bc	cgrp,blood stem cells,ageing,mice,hematology
