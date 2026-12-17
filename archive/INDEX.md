@@ -5337,3 +5337,34 @@ is empty until the first run.
 2026-12-17	US approves Galleri, the first blood test that screens for many cancers at once	3fe8926f	galleri,grail,cancer screening,blood test
 2026-12-17	Physicists report superconductivity near 0°C, but only under crushing pressure	6f51fe00	superconductivity,hydride,high pressure,physics
 2026-12-17	A nerve peptide restores youthful function to old blood stem cells in mice	efc4c8bc	cgrp,blood stem cells,ageing,mice,hematology
+2026-12-18	Singapore's MAS puts the financial sector on heightened alert after two data breaches	5b79af37	mas,azalea,uob kay hian,data breach,singapore
+2026-12-18	HDB to launch a second round of upgrading for flats aged 60 to 70 years	9f51b655	hdb,hip 2,flat upgrading,singapore
+2026-12-18	HDB to write off S$970,000 in under-collected season-parking fees	8b3bc10d	hdb,public accounts committee,parking fees,singapore
+2026-12-18	Vivian Balakrishnan rejects a US plan to put tariffs of up to 20% on Singapore	f8fc3b64	vivian balakrishnan,us tariffs,ustr,singapore
+2026-12-18	India and the EU sign a landmark free trade agreement in Brussels	3e8c322f	india,european union,free trade agreement,modi,brussels
+2026-12-18	Nipah virus outbreak in Telangana kills five as nearly 700 are quarantined	59b9d246	india,nipah virus,telangana,health
+2026-12-18	Foreign investors pour a record $16 billion into Indian stocks in December	df733417	india,foreign investors,equities,nsdl
+2026-12-18	India's run of trade deals is seen turning it into a major export power	48039cc7	india,trade deals,exports,rupee,canada
+2026-12-18	Update: Burnham unveils 'Hope for Britain,' proposing to abolish the House of Lords	6c3d7d85	uk,burnham,house of lords,senate,king charles
+2026-12-18	Burnham's plan pledges £20 billion for housing, a train-fare cap and a water overhaul	a2290a12	uk,burnham,housing,train fares,water
+2026-12-18	The Bank of England holds its key rate at 4% in a surprise 5-4 vote	37c1fb51	bank of england,interest rates,bailey,uk
+2026-12-18	Britain plans to replace the TV licence with a household media levy	b5861c14	bbc,tv licence,media levy,uk
+2026-12-18	Zelenskyy says he is willing to step down if it secures peace in Ukraine	8ec53a95	zelenskyy,ukraine,russia,ceasefire
+2026-12-18	Update: UN envoys demand that Israel withdraw from Syria after peacekeepers are killed	58016588	israel,syria,un,undof,withdrawal
+2026-12-18	Russia and Ukraine carry out the largest prisoner swap of the war in Belarus	0b311239	russia,ukraine,prisoner swap,belarus
+2026-12-18	Pentagon declines to deny a troop buildup at Guantanamo as Trump weighs Cuba action	c1b3c07a	us,cuba,guantanamo,pentagon,trump
+2026-12-18	Mistral releases two open-weight AI models to challenge China's lead	8d5eabe7	mistral,open weight,nano,flash 5,deepseek
+2026-12-18	US state attorneys general move against major AI firms, citing existing laws	0e1c3df9	attorneys general,ai,openai,anthropic,regulation
+2026-12-18	Elon Musk denies a report that SpaceX is building an AI chip with Broadcom	53c2d215	spacex,broadcom,ai chip,musk
+2026-12-18	Meta's Muse agent adds image and video generation	3256e62a	meta,muse,image generation,video
+2026-12-18	The Dow jumps more than 1,000 points as a Nvidia-led rally sweeps Wall Street	b38e8db8	dow jones,s&p 500,nasdaq,nvidia,rally
+2026-12-18	Oil climbs about 3% after fresh tanker attacks in the Strait of Hormuz	dd716947	oil,brent,wti,strait of hormuz,tanker
+2026-12-18	Micron beats on earnings and lifts its buyback by $36 billion	4fb12626	micron,earnings,ai memory,buyback
+2026-12-18	AstraZeneca agrees to buy Rhythm Pharmaceuticals for up to $11.2 billion	775f90ee	astrazeneca,rhythm pharmaceuticals,acquisition,obesity
+2026-12-18	Fred Vasseur resigns as Ferrari team principal	d4aa664e	f1,ferrari,vasseur,vigna
+2026-12-18	Hamilton says Ferrari's engine still trails the top teams going into 2027	58b906fd	f1,hamilton,ferrari,engine,2027
+2026-12-18	Sinner plans his injury comeback at a Saudi exhibition before the Australian Open	656dd251	tennis,sinner,six kings slam,australian open
+2026-12-18	A new predatory dinosaur is unearthed from a Chinese 'dinosaur graveyard'	645166e6	dinosaur,theropod,china,palaeontology
+2026-12-18	Rough seafloor terrain gives deep-ocean heat and carbon a shortcut to the surface	46d153ea	ocean,carbon,climate,deep ocean
+2026-12-18	A study finds the projected weakening of the Atlantic current may be overstated	44311c54	amoc,atlantic circulation,climate models,ocean
+2026-12-18	Alzheimer's study links brain-network organization to resilience against the disease	716aa244	alzheimer's,brain networks,cognitive reserve,neuroscience
