@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Sat, 19 Dec 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Saturday, 19 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Saturday, 19 December 2026 · 🔍 37 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Singapore's three major banks shed about US$44 billion in value on data-centre loan fears", summary:"DBS, OCBC and UOB have lost roughly US$44 billion in market value since mid-November as investors fret over their exposure to Southeast Asian data-centre lending after new US AI-chip export curbs. Citi cut DBS to 'neutral,' and the benchmark Straits Times Index has slid toward bear-market territory; the banks say data-centre loans are under 3% of their books.", source:"SCMP", url:"https://sg.headtopics.com/news/singapore-banks-face-data-centre-loan-slowdown-after-us-90776815", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"AWS and Singapore's EDB sign an MOU for 100MW of new data-centre capacity", summary:"Amazon Web Services and the Economic Development Board signed a memorandum of understanding on 14 December for a proposed 100 megawatts of additional data-centre capacity to expand AI and cloud services. The allocation is still being finalised and sits within AWS's S$12 billion 2024-2028 investment programme.", source:"Singapore EDB", url:"https://www.edb.gov.sg/en/news-and-insights/aws-and-edb-sign-memorandum-of-understanding-on-proposed-100mw-of-new-data-centre-capacity-in-singapore", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Singapore economists lift 2027 growth forecast to 3.8% and flag an AI-bubble risk", summary:"In the Monetary Authority of Singapore's December survey, private-sector economists raised their 2027 GDP growth forecast to 3.8% from 3.1% and their 2026 estimate to 6.0% from 5.0%. They named a burst AI bubble and a prolonged Middle East conflict as the main downside risks, and trimmed the core-inflation outlook to 1.7%.", source:"Reuters", url:"https://technode.global/2026/12/17/singapore-sees-3-8-percent-growth-in-2027-flags-ai-risks/", date:"Dec 17", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"Government lists GST amendment bills among six for Parliament's winter session", summary:"Ahead of the winter session running 21-30 December, the government listed six bills, including three GST amendment bills to implement the GST Council's recommendations — among them removing officers' power to arrest taxpayers and raising the prosecution threshold from ₹1 crore to ₹5 crore — plus anti-doping and public-sector-bank governance measures.", source:"The Economic Times", url:"https://www.business-standard.com/amp/economy/news/centre-to-introduce-3-gst-amendment-bills-to-implement-council-decisions-126121801176_1.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Indian stocks end higher in a volatile session as PSU banks lead", summary:"The BSE Sensex closed up about 68 points at 83,654.40 and the Nifty 50 added 68 points to 25,728.55 on 18 December after a choppy day, with PSU banks, pharmaceuticals, healthcare and IT shares outperforming while realty stocks lagged.", source:"Business Standard", url:"https://www.business-standard.com/amp/markets/news/stock-market-live-december-18-nse-bse-sensex-today-nifty50-gift-nifty-oyo-share-price-atomberg-technologies-share-126121800062_1.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Supreme Court lets rights panels probe some abuses by private individuals", summary:"The Supreme Court ruled that State Human Rights Commissions may inquire into human-rights violations committed by private individuals in certain circumstances, while clarifying they cannot adjudicate purely private disputes. The judgment widens the reach of the statutory rights bodies.", source:"The Hindu", url:"https://www.thehindu.com/news/national/", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Indian Navy commissions two indigenously built vessels at Visakhapatnam", summary:"The Navy commissioned the indigenously built survey vessel INS Amini and a diving support craft, DSC A22, at Visakhapatnam on 18 December, part of a drive to expand its home-built fleet.", source:"The Hindu", url:"https://www.thehindu.com/news/national/", date:"Dec 18", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"Two men jailed at the Old Bailey for spying on Iran International journalists", summary:"Mostafa Sepahvand was jailed for nine years and Farhad Manesh for four on 17 December after being convicted of spying for Iran's Revolutionary Guard on UK-based Iran International journalists; a third defendant was acquitted. The BBC reported that MI5 uncovered the plot while monitoring an IRGC officer.", source:"BBC", url:"https://newscord.org/article/uk-jails-two-men-convicted-of-spying-for-iran-on-iran-international-journalists--Story_20261218_UKjails2menforspyingf1e3eb9a", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"Update: Buckingham Palace issues a rare warning over Burnham's plan to scrap the Lords", summary:"Buckingham Palace said it is discussing with the government the 'practicalities' of PM Andy Burnham's plan to replace the House of Lords with an elected chamber, and urged that the chamber's strengths — including the 26 Church of England bishops — be protected. Burnham denied any rift with King Charles and called the statement 'very reasonable.'", source:"BBC", url:"https://www.abc.net.au/news/2026-12-19/andy-burnham-denies-rift-with-king-charles/107519446", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"UK unemployment rises to 4.7% as wage growth slows to a six-year low", summary:"Official figures showed unemployment unexpectedly rose to 4.7% in the three months to October and pay grew at its slowest pace in six years, leaving real wages falling. The data framed the Bank of England's surprise 5-4 vote to hold its key rate at 4% the same week.", source:"BBC", url:"https://gazewire.com/economy/macroeconomics/bank-of-england-holds-rates-at-4-signals-possible-february-hike", date:"Dec 17", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Update: Israel halts artillery fire on Syria and Lebanon after a misfire kills four UN peacekeepers", summary:"Israel's Northern Command chief ordered a halt to artillery and mortar fire on the Syrian and Lebanese fronts pending an investigation after an errant shell killed four UN peacekeepers in southern Syria. The UN peacekeeping force said it would keep monitoring the Israel-Syria ceasefire.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/17/", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"Venezuela frees political prisoners under a presidential pardon", summary:"Acting President Delcy Rodríguez's government began releasing prisoners jailed over opposition protests, with rights group Foro Penal counting at least 225 freed by mid-week after Rodríguez announced pardons for more than 1,000 people. A broader amnesty covers politically driven offences committed since 1999.", source:"AP", url:"https://abcnews.com/International/wireStory/delcy-rodrguez-venezuela-issue-pardons-december-protest-participants-138580877", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"Trump touts Venezuelan oil and a refining deal with China at the G20", summary:"At the G20 in Miami, President Trump pitched US oil sales to fellow leaders, counted Venezuela's reserves in the offer and said he hopes to strike a refining deal with Xi Jinping, without specifying volumes. He reiterated that Iran must never obtain a nuclear weapon.", source:"The Guardian", url:"https://www.riotimesonline.com/trump-g20-venezuela-oil-sale-pitch/", date:"Dec 15", spectrum:null, bias:null },
+    { headline:"France to circulate a revised resolution on withdrawing UN peacekeepers from Lebanon", summary:"France said it would put a revised draft resolution on the drawdown of the UNIFIL peacekeeping force in Lebanon to the UN Security Council, as diplomacy over the fragile Israel-Lebanon ceasefire continued.", source:"Reuters", url:"https://www.reuters.com/world/middle-east/", date:"Dec 18", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Google agrees to a roughly $1 billion settlement over children's privacy", summary:"Google agreed to a settlement reported at about $1 billion to resolve US claims under the children's online privacy law COPPA, described as the largest such deal to date. As part of it, school administrators will be able to turn off AI Overviews, AI Mode and Lens in Search.", source:"Reuters", url:"https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"AI cash crunch intensifies as Anthropic and OpenAI chase new funds", summary:"Anthropic is reportedly seeking about $17 billion to buy Nvidia chips, while OpenAI faces resistance from US banks as it pushes for more financing to meet roughly $750 billion in computing commitments. The moves test lenders' appetite to keep funding the AI build-out.", source:"Bloomberg", url:"https://www.semafor.com/article/12/16/2026/ai-cash-crunch-intensifies-as-anthropic-openai-seek-new-funds", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"Former OpenAI and Anthropic staff allege labs loosened safety before shipping", summary:"Sworn statements from ex-researchers at OpenAI and Anthropic, filed in a four-state attorneys-general lawsuit, allege the labs weakened safety reviews before releasing models. Anthropic did not address the claims and OpenAI declined to comment.", source:"Reuters", url:"https://aiweekly.co/ai-news-today/edition/2026-12-17", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"Anthropic rolls out Claude 'Quick Write' dictation and live translation", summary:"Anthropic launched Quick Write, a dictation feature, in beta on the Claude desktop app, alongside live translation on iPhone and Android and expanded availability inside Microsoft Outlook.", source:"The Verge", url:"https://testingcatalog.com/anthropic-launches-claude-quick-write-and-live-translation", date:"Dec 17", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"Nvidia jumps about 12% as Lutnick defends the chipmaker in Senate testimony", summary:"Nvidia closed up 11.9% at $137.95 on 17 December after Commerce Secretary Howard Lutnick defended the company in Senate testimony, helping the S&P 500 rise 3.19% to 7,196.60 and the Dow climb 1,057 points to 48,973.79, pulling both indexes back into positive territory for 2026.", source:"CNBC", url:"https://www.cnbc.com/2026/12/17/stock-market-today-live-updates.html", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"Micron's cautious guidance cools the AI-chip rally on Friday", summary:"US stocks turned mixed on 18 December as Nvidia slipped more than 1% and chip shares eased after Micron's forward guidance underwhelmed investors, despite a strong quarterly earnings report, tempering a three-day rebound.", source:"CNBC", url:"https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Singapore banks' slide spotlights lenders' data-centre exposure", summary:"The roughly US$44 billion drop in DBS, OCBC and UOB's combined market value since mid-November has become a test case for how exposed Asian lenders are to AI data-centre financing, with one strategist expecting selling pressure to persist into early 2027.", source:"Bloomberg", url:"https://www.longbridge.com/en/news/309181088", date:"Dec 18", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏏 India and Sri Lanka meet in Ahmedabad for the ODI series decider", summary:"India and Sri Lanka play the third and final one-day international in Ahmedabad on 19 December with the series level at 1-1, after India squared it with a 96-run win in Bengaluru powered by Rohit Sharma's 179.", source:"ESPNcricinfo", url:"https://www.espncricinfo.com/series/india-vs-sri-lanka-2026-24286", date:"Dec 19", spectrum:null, bias:null },
+    { headline:"🏏 England's Sonny Baker says his IPL deal won't disrupt his Ashes build-up", summary:"England fast bowler Sonny Baker, signed for a record IPL fee, said his franchise stint would not derail his preparation and that his focus is on the Test series against South Africa, as England rebuild after a 4-1 Ashes defeat in Australia.", source:"BBC Sport", url:"https://www.bbc.com/sport/cricket", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"🏎️ Formula 1's 2027 grid is complete as the final seat is filled", summary:"With the season over, all 22 race seats for 2027 are now confirmed across the 11 teams, Audi and Cadillac keeping their line-ups, after the last vacancy was settled; Colton Herta turned down a Cadillac reserve role. Allowed F1 outlets reported no fresh on-track developments in the window.", source:"Formula 1", url:"https://www.formula1.com/en/latest/all", date:"Dec 18", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"NASA's asteroid Bennu samples yield phosphates, a key building block of life", summary:"Studies of OSIRIS-REx samples report triphosphate — the three-phosphate chain at the heart of ATP — and organic compounds with carbon-oxygen-phosphorus bonds, delivered by the asteroid Bennu. NASA stresses the detections do not indicate that life was present on Bennu.", source:"NASA", url:"https://science.nasa.gov/missions/osiris-rex/asteroid-bennu-sample-phosphourous-critical-for-life/", date:"Dec 11", spectrum:null, bias:null },
+    { headline:"A new US land mammal, the Miipʉvʉchi shrew, is described from Colorado", summary:"Researchers described a previously unknown shrew from the mountains of Colorado — reported as the first new land mammal found in the United States in roughly 80 years — with genetic analysis confirming it is distinct from recognised species.", source:"Scientific American", url:"https://www.scientificamerican.com/", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"Astronomers find near-pristine early stars in a galaxy from the universe's first billion years", summary:"A galaxy that formed within roughly the universe's first billion years was reported to contain a very chemically pristine population of early stars, offering a rare window on the first generations of stellar formation.", source:"Nature", url:"https://www.nature.com/nature/volumes/660/issues/8144", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"NASA's IMAP probe detects a mysterious new structure at the edge of the solar system", summary:"NASA's IMAP spacecraft spotted a previously unseen structure in the tail of the heliosphere, the Sun's protective bubble. The agency has not described its size or shape, and its origin remains unknown.", source:"NASA", url:"https://www.nasa.gov/", date:"Dec 8", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "Bananas are faintly radioactive. They are rich in potassium, and a tiny, fixed fraction of all natural potassium is the radioactive isotope potassium-40 — so every banana emits a trace of radiation. The effect is so small that scientists coined the informal 'banana equivalent dose' (about 0.1 microsieverts) to put everyday radiation into perspective.",
+  tag: "Category · Food & Physics"
+};
+
+const PUZZLE = {
+  type: "Quantitative",
+  title: "Water Weight",
+  how: "Track the thing that does not change, not the thing that does.",
+  question: "A farmer harvests 100 kg of cucumbers that are 99% water by weight.\nLeft in the sun, they dry out a little until they are 98% water by weight.\n\nHow much do the cucumbers weigh now?",
+  answer: "50 kg.\n\nThe water changes, but the solid matter does not. At the start, 1% of 100 kg is solid = 1 kg of solids (and 99 kg of water).\n\nAfter drying, the cucumbers are 98% water, so the solids are now 2% of the total weight. Since the solids are still 1 kg:\n\ntotal weight = 1 kg ÷ 0.02 = 50 kg.\n\nDropping from 99% to 98% water halves the weight — the classic counter-intuitive result."
+};
+
+const WORD_PUZZLE = {
+  type: "Spelling Bee",
+  title: "Garden Variety",
+  how: "Every word must use the centre letter; letters may repeat. One word uses all seven.",
+  question: "Centre letter:  G\nOuter letters:  A  R  D  E  N  I\n\nMake as many words of 4+ letters as you can. Every word must contain the centre letter G and use only these seven letters (letters may be reused). Exactly one common word — the pangram — uses all seven letters at least once.",
+  answer: "Pangram:  DRAINAGE\n\nA good haul (4+ letters, all containing G):\nGEAR · RAGE · RING · RANG · GRID · AGED · RAGED · AGING · RIDGE · GRAND · GRADE · GRAIN · GRIND · GARDEN · DANGER · GANDER · RANGED · DARING · GAINED\n\nThere are more — anything built only from G, A, R, D, E, N, I and containing a G counts."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

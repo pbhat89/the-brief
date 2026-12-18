@@ -5368,3 +5368,31 @@ is empty until the first run.
 2026-12-18	Rough seafloor terrain gives deep-ocean heat and carbon a shortcut to the surface	46d153ea	ocean,carbon,climate,deep ocean
 2026-12-18	A study finds the projected weakening of the Atlantic current may be overstated	44311c54	amoc,atlantic circulation,climate models,ocean
 2026-12-18	Alzheimer's study links brain-network organization to resilience against the disease	716aa244	alzheimer's,brain networks,cognitive reserve,neuroscience
+2026-12-19	Singapore's three major banks shed about US$44 billion in value on data-centre loan fears	d8baa86b	dbs,ocbc,uob,data-centre,selloff
+2026-12-19	AWS and Singapore's EDB sign an MOU for 100MW of new data-centre capacity	ef0ddc42	aws,edb,data-centre,mou,ai
+2026-12-19	Singapore economists lift 2027 growth forecast to 3.8% and flag an AI-bubble risk	8bdb6556	mas,survey,gdp,forecast,ai-bubble
+2026-12-19	Government lists GST amendment bills among six for Parliament's winter session	5c77181a	parliament,winter-session,gst,bills
+2026-12-19	Indian stocks end higher in a volatile session as PSU banks lead	dd618183	sensex,nifty,markets,psu-banks
+2026-12-19	Supreme Court lets rights panels probe some abuses by private individuals	44efbda4	supreme-court,human-rights-commission,ruling
+2026-12-19	Indian Navy commissions two indigenously built vessels at Visakhapatnam	2f0ffb64	indian-navy,ins-amini,visakhapatnam,commissioning
+2026-12-19	Two men jailed at the Old Bailey for spying on Iran International journalists	52bf042c	old-bailey,iran,irgc,spies,jailed
+2026-12-19	Update: Buckingham Palace issues a rare warning over Burnham's plan to scrap the Lords	acc4f2ba	buckingham-palace,burnham,house-of-lords,king-charles
+2026-12-19	UK unemployment rises to 4.7% as wage growth slows to a six-year low	7be12009	unemployment,wages,labour-market,bank-of-england
+2026-12-19	Update: Israel halts artillery fire on Syria and Lebanon after a misfire kills four UN peacekeepers	68bde194	israel,syria,lebanon,un-peacekeepers,ceasefire
+2026-12-19	Venezuela frees political prisoners under a presidential pardon	06849cbb	venezuela,rodriguez,pardon,political-prisoners
+2026-12-19	Trump touts Venezuelan oil and a refining deal with China at the G20	53397513	trump,g20,venezuela,oil,china
+2026-12-19	France to circulate a revised resolution on withdrawing UN peacekeepers from Lebanon	01d3be5c	france,unifil,lebanon,un-security-council
+2026-12-19	Google agrees to a roughly $1 billion settlement over children's privacy	5ae963ec	google,coppa,ftc,settlement,privacy
+2026-12-19	AI cash crunch intensifies as Anthropic and OpenAI chase new funds	b3d00ea8	anthropic,openai,nvidia,funding,ai-buildout
+2026-12-19	Former OpenAI and Anthropic staff allege labs loosened safety before shipping	5226f1bb	openai,anthropic,ai-safety,lawsuit,attorneys-general
+2026-12-19	Anthropic rolls out Claude 'Quick Write' dictation and live translation	dfc23815	anthropic,claude,quick-write,dictation
+2026-12-19	Nvidia jumps about 12% as Lutnick defends the chipmaker in Senate testimony	362b455f	nvidia,lutnick,wall-street,rally
+2026-12-19	Micron's cautious guidance cools the AI-chip rally on Friday	b4b8186d	micron,nvidia,guidance,markets
+2026-12-19	Singapore banks' slide spotlights lenders' data-centre exposure	82ea47a4	singapore-banks,data-centre,lending,exposure
+2026-12-19	India and Sri Lanka meet in Ahmedabad for the ODI series decider	0389fd3f	india,sri-lanka,odi,decider,ahmedabad
+2026-12-19	England's Sonny Baker says his IPL deal won't disrupt his Ashes build-up	b1e9b2e4	sonny-baker,england,ipl,ashes,cricket
+2026-12-19	Formula 1's 2027 grid is complete as the final seat is filled	73a7bba9	formula-1,2027-grid,cadillac,herta
+2026-12-19	NASA's asteroid Bennu samples yield phosphates, a key building block of life	64406789	bennu,osiris-rex,phosphate,atp,life
+2026-12-19	A new US land mammal, the Miipuvuchi shrew, is described from Colorado	659b2ed4	shrew,new-mammal,colorado,species
+2026-12-19	Astronomers find near-pristine early stars in a galaxy from the universe's first billion years	d026c57a	galaxy,early-universe,pristine-stars,astronomy
+2026-12-19	NASA's IMAP probe detects a mysterious new structure at the edge of the solar system	d70d82db	imap,nasa,heliosphere,solar-system
