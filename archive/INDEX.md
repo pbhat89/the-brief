@@ -5396,3 +5396,34 @@ is empty until the first run.
 2026-12-19	A new US land mammal, the Miipuvuchi shrew, is described from Colorado	659b2ed4	shrew,new-mammal,colorado,species
 2026-12-19	Astronomers find near-pristine early stars in a galaxy from the universe's first billion years	d026c57a	galaxy,early-universe,pristine-stars,astronomy
 2026-12-19	NASA's IMAP probe detects a mysterious new structure at the edge of the solar system	d70d82db	imap,nasa,heliosphere,solar-system
+2026-12-20	US blacklists Singapore-linked Megaspeed unit as the Nvidia chip-diversion scandal widens	58dc4da8	megaspeed,nvidia,entity-list,singapore,chip-diversion
+2026-12-20	About 38,000 Drinkies.sg customers' personal data exposed in a cyberattack	6e2f7508	drinkies,asia-pacific-breweries,data-breach,pdpc,singapore
+2026-12-20	PM Wong pitches Singapore as a steady hand before it chairs ASEAN in 2027	3e98b0b3	lawrence-wong,asean,g20,tariffs,singapore
+2026-12-20	Singapore and Malaysia push a joint economic zone as US tariffs and chip curbs bite	0d5cf11b	singapore,malaysia,johor,special-economic-zone,tariffs
+2026-12-20	Update: India's Chinakuri coal-mine blast toll climbs to 42 as hopes for the missing fade	a5797824	chinakuri,coal-mine,west-bengal,explosion,death-toll
+2026-12-20	Temasek-backed UST Global weighs a $1 billion IPO in India	ebb38c64	ust-global,temasek,india,ipo
+2026-12-20	India's IPO boom hits a record as Carlsberg's local unit opens its float	ccf4e188	india,ipo,carlsberg,markets
+2026-12-20	India's retail inflation holds above 6% for a second straight month	c1ef9f6e	india,inflation,rbi,cpi
+2026-12-20	UK inflation holds at 3.6%, defying forecasts of a fresh pickup	f908a274	uk,inflation,cpi,bank-of-england
+2026-12-20	Sterling slides to a 20-month low as traders trim bets on a UK rate hike	73c0e614	uk,sterling,pound,bank-of-england,ftse
+2026-12-20	Tommy Robinson handed a suspended 12-month sentence for harassing two journalists	299b8b1a	tommy-robinson,uk,court,harassment,sentence
+2026-12-20	Philippine Senate convicts and removes Vice-President Sara Duterte	de2b4773	sara-duterte,philippines,senate,impeachment,conviction
+2026-12-20	US Congress overrides Trump's veto to force release of more Epstein files	67229da9	us-congress,trump,epstein,veto-override,justice-department
+2026-12-20	Japan approves a record five-year defence plan worth 66 trillion yen	935451fa	japan,defence-spending,security-strategy,missiles
+2026-12-20	Update: UN Security Council renews the Golan peacekeeping force after an Israeli strike kills four	39122e6a	undof,golan,israel,syria,un-security-council
+2026-12-20	Nvidia tells AI cloud providers to vet their customers' customers	2b27da1b	nvidia,export-controls,neoclouds,compliance
+2026-12-20	OpenAI adds live video and screen sharing to ChatGPT's voice mode	588d559b	openai,chatgpt,gpt-live,voice,video
+2026-12-20	Thinking Machines Lab opens a limited preview of its real-time AI model	f16447a0	thinking-machines,mira-murati,ai-model,preview
+2026-12-20	Cognition buys security firm Zellic in its second cyber deal in two months	8abb86ff	cognition,zellic,devin,acquisition,security
+2026-12-20	Wall Street caps its best three-day run since 2025 as cybersecurity stocks surge	67457b12	s&p-500,nasdaq,dow,wall-street,cybersecurity
+2026-12-20	Gold heads for a second straight weekly loss as a hawkish Fed lifts the dollar	ed9cf0c7	gold,dollar,federal-reserve,commodities
+2026-12-20	Traders price an 85% chance of a January Fed hike as the 10-year yield nears 5%	d36465dd	treasury-yields,federal-reserve,rate-hike,bonds
+2026-12-20	Darden Restaurants jumps about 6% on strong quarterly results	da6ac2d8	darden-restaurants,earnings,olive-garden,markets
+2026-12-20	India beat Sri Lanka by nine wickets to seal the ODI series 2-1	49aff879	india,sri-lanka,odi,gill,kohli
+2026-12-20	Australia and New Zealand locked in a tight second Test at Adelaide	7bf2daae	australia,new-zealand,test,adelaide,latham
+2026-12-20	Ferrari hunts a new team boss, with Vigna playing down Horner	2f1103aa	ferrari,vasseur,vigna,horner,f1
+2026-12-20	Cadillac's F1 overhaul continues as GM opens its US V8 engine plant	74cd9f80	cadillac,f1,general-motors,v8,perez
+2026-12-20	Anthropic releases hundreds of AI biology conjectures and offers $100 million to test them	44e777d7	anthropic,ai,biology,conjectures,research
+2026-12-20	A gene-editing study is retracted after undisclosed therapy was given to a girl who later died	555f3ca3	gene-editing,retraction,ethics,china,crispr
+2026-12-20	Penis-worm genomes reveal they evolved far slower than other moulting animals	d58e2a86	priapulid,genome,evolution,ecdysozoa,biology
+2026-12-20	Europe approves a push toward its own way to launch astronauts	092eae3f	esa,human-spaceflight,europe,astronauts,artemis

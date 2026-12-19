@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-20",
-      "topic_key": "wombat",
-      "text": "Wombats are the only animals that produce cube-shaped droppings"
-    },
-    {
       "date": "2026-10-22",
       "topic_key": "cleopatra",
       "text": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid."
@@ -58,7 +53,7 @@
     {
       "date": "2026-11-01",
       "topic_key": "koala",
-      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours — close relatives like wombats and kangaroos lack them — most likely to help the animals grip and handle eucalyptus leaves."
+      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours \u2014 close relatives like wombats and kangaroos lack them \u2014 most likely to help the animals grip and handle eucalyptus leaves."
     },
     {
       "date": "2026-11-02",
@@ -279,14 +274,14 @@
       "date": "2026-12-19",
       "topic_key": "banana",
       "text": "Bananas are faintly radioactive because they are rich in potassium and a tiny fraction of natural potassium is radioactive potassium-40 (the 'banana equivalent dose')."
+    },
+    {
+      "date": "2026-12-20",
+      "topic_key": "sauna",
+      "text": "Finland has more saunas than cars (about 3 million saunas vs 2.7 million cars); UNESCO listed sauna culture in 2020."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-19",
-      "type": "logic",
-      "title_key": "crossing-in-the-dark"
-    },
     {
       "date": "2026-11-20",
       "type": "quantitative",
@@ -431,14 +426,14 @@
       "date": "2026-12-19",
       "type": "quantitative",
       "title_key": "water-weight"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "lateral",
+      "title_key": "nothing-to-stand-on"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-19",
-      "type": "spellingbee",
-      "title_key": "worth-noting"
-    },
     {
       "date": "2026-11-20",
       "type": "letterboxed",
@@ -583,6 +578,11 @@
       "date": "2026-12-19",
       "type": "spellingbee",
       "title_key": "garden-variety"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "letterboxed",
+      "title_key": "round-the-bend"
     }
   ]
 }
