@@ -5427,3 +5427,31 @@ is empty until the first run.
 2026-12-20	A gene-editing study is retracted after undisclosed therapy was given to a girl who later died	555f3ca3	gene-editing,retraction,ethics,china,crispr
 2026-12-20	Penis-worm genomes reveal they evolved far slower than other moulting animals	d58e2a86	priapulid,genome,evolution,ecdysozoa,biology
 2026-12-20	Europe approves a push toward its own way to launch astronauts	092eae3f	esa,human-spaceflight,europe,astronauts,artemis
+2026-12-21	Singapore's non-oil export growth slows sharply to 28.3% in November	22e230ec	singapore,enterprise singapore,non-oil exports,november,slows
+2026-12-21	Temasek's Mapletree files confidentially for a Singapore IPO	f73aa5ac	mapletree,temasek,ipo,singapore,listing
+2026-12-21	Tribal protesters storm the Chhattisgarh assembly over a 32% quota demand	f02a2a7d	chhattisgarh,tribal protesters,scheduled tribes,assembly,storm
+2026-12-21	India and the US seal a $500 billion, five-year trade deal at the G20	cc6f6a3c	india,united states,trade deal,g20,tariffs
+2026-12-21	Modi's parliament-expansion bill clears the lower house by 363 to 166	110e0f99	india,modi,delimitation,parliament,lok sabha
+2026-12-21	Burnham scales back his ambition for Britain to rejoin the EU	6cba633a	uk,burnham,european union,rejoin,eu
+2026-12-21	UK business activity expands at its weakest pace in six months	02301a41	uk,pmi,business activity,economy,slowdown
+2026-12-21	Sterling faces a tough 2027 as traders bet on lower UK rates	3c93572f	uk,pound,sterling,bank of england,interest rates
+2026-12-21	Trainline shares sink toward a record low after Burnham's rail-fare cap	6c5ae968	uk,trainline,rail fares,burnham,railways
+2026-12-21	Israel sees its biggest protest yet against Eisenkot's government	d5aebd18	israel,eisenkot,protest,netanyahu,tel aviv
+2026-12-21	Cuba braces for possible US strikes but says it is ready for talks	d16cab96	cuba,united states,trump,military pressure,dialogue
+2026-12-21	Venezuela's Maduro asks a US court to dismiss charges, citing immunity	3aca7f67	venezuela,maduro,us court,sovereign immunity,trial
+2026-12-21	Russia strikes Ukraine as the next peace round slips to after the holidays	b06058ba	russia,ukraine,zaporizhzhia,zelenskyy,abu dhabi talks
+2026-12-21	Google launches Gemini Helium, a cheaper AI model for coding	22118efc	google,gemini helium,ai model,coding,launch
+2026-12-21	Anthropic closes above a $2 trillion market cap for the first time	1f6115b9	anthropic,market cap,2 trillion,nasdaq-100,stock
+2026-12-21	Anthropic says its next model will block Claude from helping train rival AIs	b61a32c9	anthropic,claude,pretraining,restriction,opus
+2026-12-21	OpenAI courts retail investors in a job posting ahead of an expected IPO	98720662	openai,retail investors,ipo,job posting,2027
+2026-12-21	Micron bets $100 billion on an AI-memory megafab in New York	6117ad03	micron,memory chips,new york,ai,fab
+2026-12-21	Hedge funds gain sway as Wall Street absorbs a wave of AI debt	58321001	hedge funds,corporate bonds,ai debt,wall street,data centres
+2026-12-21	Trump Media shareholders approve a merger with a nuclear-fusion firm	3f04691c	trump media,tae technologies,nuclear fusion,merger,shareholders
+2026-12-21	Bitcoin's record tie to stocks tests Wall Street's crypto experiment	55ad3841	bitcoin,stocks,correlation,s&p 500,crypto
+2026-12-21	🏏 Australia start the final day in Adelaide needing 342 to beat New Zealand	02b14c15	australia,new zealand,adelaide,second test,cricket
+2026-12-21	🏏 India name a youthful T20I squad for the Sri Lanka series	2039f45e	india,sri lanka,t20i squad,shreyas iyer,samson
+2026-12-21	🏎️ Ferrari will launch its 2027 car, the SF-27, on 17 February	8df7cd00	ferrari,sf-27,2027 car,vigna,milan
+2026-12-21	NASA's Roman Space Telescope reveals its first images	c71d5d16	nasa,roman space telescope,first images,carina nebula,astronomy
+2026-12-21	Gaia's final data release uncovers 23 hidden black holes in the Milky Way	e45f60be	gaia,esa,dormant black holes,milky way,data release
+2026-12-21	Lab-grown 'mini-brains' model a genetic form of Parkinson's disease	4c1ee156	parkinsons,midbrain organoids,snca gene,dopamine,study
+2026-12-21	Ancient seafloor chemistry points to turbulent oceans in a past hothouse	9a4517c1	paleogene,ocean overturning,marine silica,hothouse,climate

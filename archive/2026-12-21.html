@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Mon, 21 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Monday, 21 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Monday, 21 December 2026 · 🔍 30 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Singapore's non-oil export growth slows sharply to 28.3% in November", summary:"Enterprise Singapore data showed non-oil domestic exports rose 28.3% year on year in November, far below the 51.1% economists had expected and down from October's record 79.8%. It was the slowest pace of growth since July.", source:"CNBC", url:"https://www.cnbc.com/2026/12/17/singapore-nodx-exports-trade.html", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"Temasek's Mapletree files confidentially for a Singapore IPO", summary:"Mapletree Investments, the property arm of state investor Temasek, has filed confidentially to list some of its assets and could go public as early as the first quarter of 2027, people familiar with the matter said.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-11/temasek-s-mapletree-is-said-to-have-filed-for-singapore-ipo", date:"Dec 11", spectrum:null, bias:null },
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"Tribal protesters storm the Chhattisgarh assembly over a 32% quota demand", summary:"Protesters from a tribal community in Chhattisgarh stormed and vandalised the state assembly during a session, pressing for a law reserving 32% of jobs and places for Scheduled Tribes. Chief Minister Vishnu Deo Sai set up an inquiry committee to examine the demands.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/16/tribal-protesters-demanding-land-and-jobs-storm-india-state-parliament", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"India and the US seal a $500 billion, five-year trade deal at the G20", summary:"India agreed to buy about $500 billion of US energy, aircraft, chips and other goods over five years and to cut tariffs on a wide range of American industrial and farm products. Analysts said the interim pact largely favours the United States.", source:"Al Jazeera", url:"https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Modi's parliament-expansion bill clears the lower house by 363 to 166", summary:"India's Lok Sabha approved the Constitution amendment to enlarge the lower house and reserve seats for women, with 363 lawmakers in favour and 166 against. The opposition Congress called the delimitation push an attempt at a power grab.", source:"CNBC", url:"https://www.cnbc.com/2026/12/03/india-modi-democracy-parliament-expansion.html", date:"Dec 3", spectrum:null, bias:null },
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"Burnham scales back his ambition for Britain to rejoin the EU", summary:"Prime Minister Andy Burnham said he is no longer confident Britain will rejoin the European Union in his lifetime, softening a signature goal as his government concentrates on nearer-term economic reforms.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-16/burnham-scales-back-ambition-for-britain-to-rejoin-the-eu", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"UK business activity expands at its weakest pace in six months", summary:"A closely watched PMI survey showed Britain's private-sector growth lost momentum in December, slowing to its weakest in six months as firms pointed to high energy and borrowing costs.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-16/uk-businesses-expand-at-weakest-pace-in-six-months-pmi-shows", date:"Dec 16", spectrum:null, bias:null },
+    { headline:"Sterling faces a tough 2027 as traders bet on lower UK rates", summary:"The pound is heading into 2027 under pressure as traders increasingly wager the Bank of England will have to cut interest rates next year, even after policymakers flagged a possible February hike.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-18/pound-faces-tough-2027-as-traders-bet-on-lower-uk-interest-rates", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Trainline shares sink toward a record low after Burnham's rail-fare cap", summary:"Shares in ticketing platform Trainline fell toward a record low after Prime Minister Andy Burnham vowed to cap rail fares as part of a 10-year railway plan, stoking fears over the company's UK revenue.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-17/trainline-sinks-toward-record-low-as-burnham-vows-rail-fare-cap", date:"Dec 17", spectrum:null, bias:null },
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Israel sees its biggest protest yet against Eisenkot's government", summary:"Tens of thousands rallied in Tel Aviv in the largest demonstration yet against Prime Minister Gadi Eisenkot's government; police said 43 officers were hurt and 45 people arrested after protesters blocked a major highway. Former premier Benjamin Netanyahu has urged nationwide protests.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/20/thousands-join-israels-biggest-protest-yet-against-new-government", date:"Dec 20", spectrum:null, bias:null },
+    { headline:"Cuba braces for possible US strikes but says it is ready for talks", summary:"Cuba has revised its emergency plans for possible US air strikes, reinforcing territorial defences and reservist training, even as its UN ambassador said Havana is 'ready for dialogue' amid mounting pressure from the Trump administration.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/20/cuba-ready-for-dialogue-ambassador-to-un-says", date:"Dec 20", spectrum:null, bias:null },
+    { headline:"Venezuela's Maduro asks a US court to dismiss charges, citing immunity", summary:"Former Venezuelan president Nicolas Maduro and his wife asked a federal judge in New York to throw out drug-trafficking and torture charges, arguing sovereign immunity. The pair are due to stand trial on 14 June 2027 unless the claim succeeds.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/18/venezuelas-maduro-seeks-dismissal-of-us-charges-citing-sovereign-immunity", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Russia strikes Ukraine as the next peace round slips to after the holidays", summary:"Russian attacks on Ukraine's Zaporizhzhia region killed at least one person and injured three, while President Volodymyr Zelenskyy said the next round of US-mediated talks in Abu Dhabi would likely take place only after the New Year.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/19/russia-kills-one-injures-three-in-attacks-on-ukraines-zaporizhzhia", date:"Dec 19", spectrum:null, bias:null },
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Google launches Gemini Helium, a cheaper AI model for coding", summary:"Google released Gemini Helium, a model it says can cut the cost of some coding tasks by up to 30% and is priced about 25% below comparable models from OpenAI and Anthropic. It is pitched as a lower-cost option for running AI agents.", source:"CNBC", url:"https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Anthropic closes above a $2 trillion market cap for the first time", summary:"Shares of Anthropic jumped about 12% on Friday, pushing its market value above $2 trillion for the first time since its November listing. The AI company is set to join the Nasdaq-100 index.", source:"CNBC", url:"https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Anthropic says its next model will block Claude from helping train rival AIs", summary:"Anthropic said its next Opus model will refuse to assist with work used to pretrain new AI systems, including data, tokenizers, architectures and scaling. Some industry executives criticised the restriction.", source:"CNBC", url:"https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html", date:"Dec 20", spectrum:null, bias:null },
+    { headline:"OpenAI courts retail investors in a job posting ahead of an expected IPO", summary:"OpenAI has advertised for a retail investor-relations specialist, a sign it is laying the groundwork for a stock-market debut that is widely expected in 2027.", source:"CNBC", url:"https://www.cnbc.com/2026/12/17/openai-retail-investor-relations-job-ipo.html", date:"Dec 17", spectrum:null, bias:null },
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"Micron bets $100 billion on an AI-memory megafab in New York", summary:"Micron's planned $100 billion memory-chip complex is reshaping central New York's Rust Belt, with the first of four fabs tied to the AI-driven surge in demand for high-bandwidth memory.", source:"CNBC", url:"https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html", date:"Dec 18", spectrum:null, bias:null },
+    { headline:"Hedge funds gain sway as Wall Street absorbs a wave of AI debt", summary:"Hedge funds are taking a bigger role in buying high-grade corporate bonds as banks lean on fast-money buyers to soak up an unprecedented surge of debt issued to fund AI data centres.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-19/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-credit-weekly", date:"Dec 19", spectrum:null, bias:null },
+    { headline:"Trump Media shareholders approve a merger with a nuclear-fusion firm", summary:"Shareholders of Trump Media & Technology Group backed a combination with cash-strapped fusion company TAE Technologies, a deal valued at more than $6 billion when it was announced, even as the group's bitcoin holdings have slipped in value.", source:"CNBC", url:"https://www.cnbc.com/2026/12/14/trump-media-tae-technologies-nuclear-fusion-merger.html", date:"Dec 14", spectrum:null, bias:null },
+    { headline:"Bitcoin's record tie to stocks tests Wall Street's crypto experiment", summary:"Bitcoin has repeatedly fallen on days when equities drop, pushing its correlation with the S&P 500 near a record high and raising fresh doubts about its value as a portfolio diversifier.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-14/wall-street-s-grand-bitcoin-experiment-is-showing-its-cracks", date:"Dec 14", spectrum:null, bias:null },
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏏 Australia start the final day in Adelaide needing 342 to beat New Zealand", summary:"Australia reached stumps on day four at 9 for no wicket, chasing 351 to win the second Test after New Zealand declared their second innings at 329 for 8. Travis Head's first-innings century and Josh Inglis's 99 had kept the hosts in the contest.", source:"ESPNcricinfo", url:"https://www.espn.com/cricket/series/24270/scorecard/1528712/australia-vs-new-zealand-2nd-test-24270", date:"Dec 20", spectrum:null, bias:null },
+    { headline:"🏏 India name a youthful T20I squad for the Sri Lanka series", summary:"India left Sanju Samson out of their Twenty20 squad for the home series against Sri Lanka, naming Shreyas Iyer as captain and Tilak Varma as his deputy. The line-up leans on young batters including Abhishek Sharma and Vaibhav Sooryavanshi.", source:"ESPNcricinfo", url:"https://www.espn.com/cricket/story/_/id/50684135/india-leave-sanju-samson-t20is-sri-lanka-retain-mohammed-siraj-odis", date:"Dec 5", spectrum:null, bias:null },
+    { headline:"🏎️ Ferrari will launch its 2027 car, the SF-27, on 17 February", summary:"Interim team boss Benedetto Vigna confirmed Ferrari's 2027 challenger will be called the SF-27 and will be unveiled at Maranello on 17 February, a night before Formula 1's teams gather for the F1 Live event in Milan.", source:"Formula 1", url:"https://www.formula1.com/en/latest/article/ferrari-ceo-benedetto-vigna-reveals-launch-date-and-name-of-2027-challenger.1NgILRLBj14c3CQuhAiMQk", date:"Dec 19", spectrum:null, bias:null },
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"NASA's Roman Space Telescope reveals its first images", summary:"NASA released the first images from the Nancy Grace Roman Space Telescope, among them a 10-billion-pixel view and a mosaic of the Carina Nebula assembled in about nine hours, a job older telescopes would have needed more than a month to finish.", source:"NASA", url:"https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/", date:"Dec 7", spectrum:null, bias:null },
+    { headline:"Gaia's final data release uncovers 23 hidden black holes in the Milky Way", summary:"Early analysis of the European Space Agency's fourth Gaia data release turned up 23 new 'dormant' black holes, detected from the wobble they impart to companion stars, where only three such objects had been known before.", source:"Nature", url:"https://www.nature.com/articles/d41586-026-03929-9", date:"Dec 3", spectrum:null, bias:null },
+    { headline:"Lab-grown 'mini-brains' model a genetic form of Parkinson's disease", summary:"Researchers grew midbrain organoids carrying a triplication of the SNCA gene, a known cause of inherited Parkinson's, and found dopamine-related disruptions in their network activity, offering a new way to study the disease.", source:"Nature", url:"https://www.nature.com/articles/s41531-026-01664-6", date:"Dec 20", spectrum:null, bias:null },
+    { headline:"Ancient seafloor chemistry points to turbulent oceans in a past hothouse", summary:"A study of marine silica deposits found that ocean overturning was vigorous and highly variable during the early Paleogene hothouse about 50 million years ago, a period often treated as an analogue for a warmer future climate.", source:"Nature", url:"https://www.nature.com/articles/s41467-026-79930-7", date:"Dec 18", spectrum:null, bias:null },
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "Wombats are the only animals known to produce cube-shaped droppings, leaving behind as many as 80 to 100 neat little blocks a night. A 2019 study found the shape comes from the varying stiffness of the wombat's very long intestine, which moulds the drying faeces into flat-sided cubes. The marsupials stack the cubes on rocks and logs to mark territory, and the flat sides stop them rolling away.",
+  tag: "Category · Biology"
+};
+
+const PUZZLE = {
+  type: "Visual",
+  title: "Through the Looking Glass",
+  how: "A mirror flips left and right. Think about what noon does to the two hands, then work backwards.",
+  question: "You glance at a round wall clock in a mirror. The clock has no numerals, only an hour hand and a minute hand, and the reflection appears to read 2:25. What is the real time on the clock?",
+  answer: "9:35.\n\nA mirror reflects a clock face left-to-right, so a real time T and its mirror image always add up to 12:00 (think of both hands swinging to the other side of the 12-6 line). If the reflection shows 2:25, the real time is 12:00 − 2:25 = 9:35. Check: at 9:35 the hour hand sits just past 9 and the minute hand points at 7 (35 minutes); flip that across the vertical and you get an hour hand near 2 and a minute hand at 5 — exactly 2:25."
+};
+
+const WORD_PUZZLE = {
+  type: "Connections",
+  title: "Red Herrings",
+  how: "Sort the 16 words into four groups of four. Two words look like they belong to more than one group — only one split uses every word once.",
+  question: "CHERRY · NIGHT · ACE · DAY\nSCARLET · WATER · SET · MOON\nLOVE · RUBY · SPOT · RAIN\nFAULT · SUN · CRIMSON · PIT",
+  answer: "___ + LIGHT: SPOT, MOON, SUN, DAY (spotlight, moonlight, sunlight, daylight)\n___ + FALL: WATER, RAIN, PIT, NIGHT (waterfall, rainfall, pitfall, nightfall)\nShades of red: CRIMSON, SCARLET, CHERRY, RUBY\nTennis terms: ACE, FAULT, LOVE, SET\n\nThe trap: NIGHT could make NIGHTLIGHT, but the LIGHT group is already filled by SPOT, MOON, SUN and DAY, so NIGHT has to go with FALL (nightfall)."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
