@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-22",
-      "topic_key": "cleopatra",
-      "text": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid."
-    },
-    {
       "date": "2026-10-23",
       "topic_key": "anglo-zanzibar war",
       "text": "The shortest war in history lasted about 40 minutes (Anglo-Zanzibar War, 1896)."
@@ -53,7 +48,7 @@
     {
       "date": "2026-11-01",
       "topic_key": "koala",
-      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours — close relatives like wombats and kangaroos lack them — most likely to help the animals grip and handle eucalyptus leaves."
+      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours \u2014 close relatives like wombats and kangaroos lack them \u2014 most likely to help the animals grip and handle eucalyptus leaves."
     },
     {
       "date": "2026-11-02",
@@ -284,14 +279,14 @@
       "date": "2026-12-21",
       "topic_key": "wombat",
       "text": "Wombats are the only animals known to produce cube-shaped poop; a 2019 study tied it to the varying stiffness of their intestine."
+    },
+    {
+      "date": "2026-12-22",
+      "topic_key": "chess",
+      "text": "There are more possible games of chess than atoms in the observable universe (Shannon number ~10^120)."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-21",
-      "type": "lateral",
-      "title_key": "room-with-no-chair"
-    },
     {
       "date": "2026-11-22",
       "type": "visual",
@@ -436,14 +431,14 @@
       "date": "2026-12-21",
       "type": "visual",
       "title_key": "through-the-looking-glass"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "logic",
+      "title_key": "coffee-for-three"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-21",
-      "type": "grouping",
-      "title_key": "common-ground"
-    },
     {
       "date": "2026-11-22",
       "type": "ladder",
@@ -588,6 +583,11 @@
       "date": "2026-12-21",
       "type": "grouping",
       "title_key": "red-herrings"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "ladder",
+      "title_key": "head-to-tail"
     }
   ]
 }

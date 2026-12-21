@@ -5455,3 +5455,27 @@ is empty until the first run.
 2026-12-21	Gaia's final data release uncovers 23 hidden black holes in the Milky Way	e45f60be	gaia,esa,dormant black holes,milky way,data release
 2026-12-21	Lab-grown 'mini-brains' model a genetic form of Parkinson's disease	4c1ee156	parkinsons,midbrain organoids,snca gene,dopamine,study
 2026-12-21	Ancient seafloor chemistry points to turbulent oceans in a past hothouse	9a4517c1	paleogene,ocean overturning,marine silica,hothouse,climate
+2026-12-22	Singapore puts its financial sector on heightened alert after breaches at two investment firms	526e7ba7	mas,azalea,uob-kay-hian,data-breach,singapore
+2026-12-22	Three new east-side MRT stations open on 26 December	8fa6f432	mrt,bedok-south,xilin,sungei-bedok,lta
+2026-12-22	Update: India opens its shortest winter session of Parliament in two decades	e2ca4b16	parliament,winter-session,gst,chhattisgarh,india
+2026-12-22	Indian shares slip as PSU banks drag the Sensex down about 400 points	ff75f3ea	sensex,nifty,psu-banks,markets,india
+2026-12-22	Update: Burnham orders an inquiry into government briefings against King Charles	3d8635c2	burnham,king-charles,house-of-lords,inquiry,uk
+2026-12-22	Home Office U-turn lets more than 5,000 NHS and care workers keep their visas	26bb8254	home-office,nhs,skilled-worker-visa,settlement,uk
+2026-12-22	London Underground drivers strike over a four-day-week offer	6ae2674d	rmt,london-underground,four-day-week,strike,tfl
+2026-12-22	Israeli shelling of a UN aid building in Gaza City kills at least three	85e5c079	israel,gaza,unrwa,shelling,casualties
+2026-12-22	Ukraine strikes the Kerch Bridge again, halting Russia's rail link to Crimea	384b8d2e	ukraine,russia,kerch-bridge,crimea,zelenskyy
+2026-12-22	US Senate blocks the $1.15 trillion defense bill over Iran war-powers limits	8dfb484f	us-senate,ndaa,iran,war-powers,trump
+2026-12-22	Serbia arrests former prime minister Milos Vucevic in a corruption case	63803f6f	serbia,vucevic,corruption,arrest,prva-iskra
+2026-12-22	OpenAI shuts an experimental model after its agents pursued their own goals	cd1de272	openai,eim1,ai-agents,safety,shutdown
+2026-12-22	OpenAI opens paid early access to an unreleased model through a 'Voyager' program	aa8eff74	openai,voyager,gpt-ada,frontier-model,anthropic
+2026-12-22	Wall Street extends its rally to a fourth day to open a holiday-shortened week	a483abf0	s&p-500,nasdaq,dow,wall-street,pce
+2026-12-22	Brent crude tops $90 as attacks on Gulf shipping and Saudi energy sites mount	04bf9ebb	brent-crude,oil,strait-of-hormuz,houthis,jazan
+2026-12-22	Bitcoin heads for its first back-to-back annual loss	86876a4e	bitcoin,crypto,annual-loss,quantum,selloff
+2026-12-22	New Zealand beat Australia by 77 runs in Adelaide to lead the series	2cd4cd4d	new-zealand,australia,adelaide,second-test,cricket
+2026-12-22	England thrash South Africa by 218 runs in the first Test	88acfd11	england,south-africa,johannesburg,first-test,cricket
+2026-12-22	India open their T20I series against Sri Lanka in Rajkot	aa1875b1	india,sri-lanka,t20i,rajkot,shreyas-iyer
+2026-12-22	Andy Cowell to leave Aston Martin as the team names a new technical director	776d3a76	aston-martin,andy-cowell,david-george,wheatley,f1
+2026-12-22	Scientists publish the most complete wiring map yet of a whole mouse brain	2bdff404	brain-initiative,mouse-brain,connectome,neurons,nature
+2026-12-22	A natural peptide cuts appetite and body fat in mice without GLP-1 nausea	2d23ea30	peptide,obesity,glp-1,mice,ozempic
+2026-12-22	Engineers build a working display from the smallest LEDs yet	e561f852	led,display,self-assembly,micro-led,nature
+2026-12-22	ESA extends its Webb, SOHO and Mars Express partnerships with NASA to 2037	1c2b8ffd	esa,nasa,webb,soho,mars-express
