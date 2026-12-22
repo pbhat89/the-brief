@@ -5479,3 +5479,35 @@ is empty until the first run.
 2026-12-22	A natural peptide cuts appetite and body fat in mice without GLP-1 nausea	2d23ea30	peptide,obesity,glp-1,mice,ozempic
 2026-12-22	Engineers build a working display from the smallest LEDs yet	e561f852	led,display,self-assembly,micro-led,nature
 2026-12-22	ESA extends its Webb, SOHO and Mars Express partnerships with NASA to 2037	1c2b8ffd	esa,nasa,webb,soho,mars-express
+2026-12-23	Update: Singapore appoints an inspector to probe Megaspeed over chip-diversion claims	501d9402	Megaspeed,Singapore,Ministry of Finance,K. Shanmugam
+2026-12-23	Singapore's labour market keeps expanding in Q3 but retrenchments edge higher	145260a9	Ministry of Manpower,Singapore,labour market
+2026-12-23	Burhan Gafoor named Singapore's next ambassador to the United States	3552844e	Burhan Gafoor,Singapore,United States,ambassador
+2026-12-23	Year-end traffic builds at Singapore's land checkpoints as holiday travel peaks	4b931215	ICA,Singapore,Woodlands,Tuas
+2026-12-23	India's foodgrain output hits a record 378 million tonnes, Chouhan tells Parliament	6f4932c8	Shivraj Singh Chouhan,India,Lok Sabha,foodgrain
+2026-12-23	Sensex falls for a second day as oil near $90 weighs on Indian shares	68ba29e4	Sensex,Nifty,India,markets
+2026-12-23	Update: Government introduces GST amendment bills in the Lok Sabha	ed6ad281	GST,Lok Sabha,India,amendment bills
+2026-12-23	Update: Rijiju offers a full-day tribal-issues debate as protests stall Parliament	fcc2d17b	Kiren Rijiju,Lok Sabha,India,tribal rights
+2026-12-23	UK urged to act after jailed Hong Kong tycoon Jimmy Lai is taken to hospital	dcf04d66	Jimmy Lai,UK,Hong Kong,Alicia Kearns
+2026-12-23	Burnham urges men and boys to speak out against abuse after a rape case	ef2d4de0	Andy Burnham,UK,Joanne Young,domestic abuse
+2026-12-23	Independent commission hands Burnham a blueprint to create 1m jobs and £150bn in exports	ac0da24c	Andy Burnham,UK,reindustrialisation,Baroness Armstrong
+2026-12-23	Update: London Underground strikes called off as RMT and TfL talks ease	098f7f0a	London Underground,RMT,TfL,Tube strike
+2026-12-23	Iran vows revenge after blaming the US for a deadly strike in southern Iraq	c70ee880	Iran,United States,Iraq,Basra
+2026-12-23	Iran's Revolutionary Guards say four oil tankers caught fire in the Strait of Hormuz	6eff42fa	Iran,IRGC,Strait of Hormuz,oil tankers
+2026-12-23	Update: Rail traffic partly resumes on Crimea's Kerch Bridge after Ukraine's strike	d22b05d8	Kerch Bridge,Crimea,Ukraine,Russia
+2026-12-23	Landslide in southern Peru kills at least 23 in the Puno region	d68081a1	Peru,Puno,landslide
+2026-12-23	Congress passes sweeping chip-export controls, sending the bill to Trump	acd21586	US Congress,chip export controls,China,Nvidia
+2026-12-23	Google launches a Gemini AI agent that runs real-world errands	e545fa08	Google,Gemini,AI agent
+2026-12-23	Apple ships iOS 27.3 with an expanded, app-aware Siri	6779a765	Apple,iOS 27.3,Siri
+2026-12-23	Meta opens ‘Muse Network’ to let AI assistants coordinate tasks	ffb39028	Meta,Muse Network,AI assistant
+2026-12-23	Wall Street's four-day rally ends as chip stocks drag indexes lower	9c6a609a	S&P 500,Nasdaq,Wall Street,chip stocks
+2026-12-23	Brent crude hovers near $90 as Strait of Hormuz attacks stoke supply fears	634fc011	Brent crude,oil,Strait of Hormuz
+2026-12-23	US 10-year Treasury yield tops 5% as traders bet on 2027 Fed hikes	a8a6fbdb	Treasury yield,Federal Reserve,dollar,PCE
+2026-12-23	Gold slips toward $3,600 as rising yields dent demand	63dc3f3e	gold,Treasury yields,commodities
+2026-12-23	🏏 Update: India beat Sri Lanka by five wickets in the first T20I	731a666d	India,Sri Lanka,T20I,Axar Patel
+2026-12-23	🏏 England head to Centurion for the second Test, 1-0 up on South Africa	66d600ef	England,South Africa,Test,Centurion
+2026-12-23	🏎️ Formula 1 confirms 2027 pre-season testing for 24-27 February in Bahrain	98a2691d	Formula 1,pre-season testing,Bahrain,2027 season
+2026-12-23	🎾 United Cup 2027 field set as the mixed-teams event opens the tennis season	5c6611ac	United Cup,tennis,Coco Gauff,Iga Swiatek
+2026-12-23	James Webb data points to a galaxy brimming with the universe's first-generation stars	68593935	James Webb,ESA,Hebe,first stars
+2026-12-23	Nature study maps where climate change most threatens forests' ability to recover	4bb66faa	Nature,forests,climate resilience
+2026-12-23	Army ants found giving on-the-spot wound care to injured nestmates	b4542696	army ants,Eciton burchellii,wound care,biology
+2026-12-23	Giant volcanic eruptions may have triggered Earth's centuries-long cold snaps	aeaf019c	volcanic eruptions,climate,cold periods,Earth

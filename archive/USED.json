@@ -1,11 +1,6 @@
 {
   "funfact_topics": [
     {
-      "date": "2026-10-23",
-      "topic_key": "anglo-zanzibar war",
-      "text": "The shortest war in history lasted about 40 minutes (Anglo-Zanzibar War, 1896)."
-    },
-    {
       "date": "2026-10-24",
       "topic_key": "neutron star",
       "text": "A teaspoon of neutron-star material would weigh about a billion tonnes."
@@ -48,7 +43,7 @@
     {
       "date": "2026-11-01",
       "topic_key": "koala",
-      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours \u2014 close relatives like wombats and kangaroos lack them \u2014 most likely to help the animals grip and handle eucalyptus leaves."
+      "text": "Koalas have fingerprints so similar to a human's that even under a microscope they can be hard to tell apart. The looping, whorled ridges evolved independently from ours — close relatives like wombats and kangaroos lack them — most likely to help the animals grip and handle eucalyptus leaves."
     },
     {
       "date": "2026-11-02",
@@ -284,14 +279,14 @@
       "date": "2026-12-22",
       "topic_key": "chess",
       "text": "There are more possible games of chess than atoms in the observable universe (Shannon number ~10^120)."
+    },
+    {
+      "date": "2026-12-23",
+      "topic_key": "cleopatra",
+      "text": "Cleopatra lived closer in time to the Moon landing (1969) than to the building of the Great Pyramid of Giza (~2560 BC)."
     }
   ],
   "puzzle_log": [
-    {
-      "date": "2026-11-22",
-      "type": "visual",
-      "title_key": "unfolded"
-    },
     {
       "date": "2026-11-23",
       "type": "logic",
@@ -436,14 +431,14 @@
       "date": "2026-12-22",
       "type": "logic",
       "title_key": "coffee-for-three"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "quantitative",
+      "title_key": "twice-the-candle"
     }
   ],
   "word_puzzle_log": [
-    {
-      "date": "2026-11-22",
-      "type": "ladder",
-      "title_key": "on-the-mend"
-    },
     {
       "date": "2026-11-23",
       "type": "anagram",
@@ -588,6 +583,11 @@
       "date": "2026-12-22",
       "type": "ladder",
       "title_key": "head-to-tail"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "anagram",
+      "title_key": "letter-perfect"
     }
   ]
 }

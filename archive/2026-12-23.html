@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Wed, 23 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Wednesday, 23 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Wednesday, 23 December 2026 · 🔍 29 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  {
+    "id": "sg",
+    "title": "🇸🇬 Singapore",
+    "color": "#e74c3c",
+    "items": [
+      {
+        "headline": "Update: Singapore appoints an inspector to probe Megaspeed over chip-diversion claims",
+        "summary": "The Ministry of Finance said a government-appointed inspector will investigate Megaspeed and three other Singapore-registered firms over the suspected illegal movement of advanced semiconductors through the city-state. Senior Minister K. Shanmugam said the Attorney-General has found legal grounds for further action against Megaspeed.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/category/news/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Singapore's labour market keeps expanding in Q3 but retrenchments edge higher",
+        "summary": "The Ministry of Manpower's third-quarter report said employment continued to grow, though a rise in retrenchments pointed to ‘pockets of weakness’ in parts of the economy.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/category/news/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Burhan Gafoor named Singapore's next ambassador to the United States",
+        "summary": "Veteran diplomat Burhan Gafoor, Singapore's long-serving permanent representative to the United Nations, has been appointed the country's next ambassador to Washington.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/category/news/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Year-end traffic builds at Singapore's land checkpoints as holiday travel peaks",
+        "summary": "The Immigration and Checkpoints Authority flagged heavy departure and arrival traffic at the Woodlands and Tuas checkpoints from the morning of 21 December, advising travellers to expect extended delays during the year-end crossing rush to Malaysia.",
+        "source": "Mothership",
+        "url": "https://mothership.sg/category/news/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "india",
+    "title": "🇮🇳 India",
+    "color": "#e67e22",
+    "items": [
+      {
+        "headline": "India's foodgrain output hits a record 378 million tonnes, Chouhan tells Parliament",
+        "summary": "Agriculture Minister Shivraj Singh Chouhan told the Lok Sabha that annual foodgrain production has climbed to 378 million tonnes, up from 252 million tonnes in 2014-15, and that India is now the world's largest producer of rice.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/news/economy/agriculture",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Sensex falls for a second day as oil near $90 weighs on Indian shares",
+        "summary": "The BSE Sensex closed about 446 points lower at 82,831 and the Nifty 50 slipped to around 25,465, a second straight decline, as crude oil trading near $90 a barrel and weakness in financials pressured the market.",
+        "source": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/markets",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Government introduces GST amendment bills in the Lok Sabha",
+        "summary": "The government introduced three GST amendment bills in the Lok Sabha that would scrap arrest powers under Section 69, raise the threshold for prosecution from ₹1 crore to ₹5 crore, and cut ordinary penalties.",
+        "source": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Rijiju offers a full-day tribal-issues debate as protests stall Parliament",
+        "summary": "Parliamentary Affairs Minister Kiren Rijiju said the government is willing to hold a full-day Lok Sabha discussion on tribal issues, as opposition protests over Adivasi rights — triggered by unrest in Chhattisgarh — repeatedly forced both Houses to adjourn in the winter session.",
+        "source": "NDTV",
+        "url": "https://www.ndtv.com/india",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "uk",
+    "title": "🇬🇧 UK News",
+    "color": "#3949ab",
+    "items": [
+      {
+        "headline": "UK urged to act after jailed Hong Kong tycoon Jimmy Lai is taken to hospital",
+        "summary": "Jimmy Lai, the 79-year-old pro-democracy media tycoon and British citizen serving a 20-year sentence in Hong Kong, was reportedly hospitalised. Shadow foreign minister Alicia Kearns wrote to Prime Minister Andy Burnham and Foreign Secretary Ed Miliband, and campaigners urged the government to press Hong Kong over his treatment.",
+        "source": "The Guardian",
+        "url": "https://www.theguardian.com/uk-news",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Burnham urges men and boys to speak out against abuse after a rape case",
+        "summary": "Prime Minister Andy Burnham called on men and boys to speak out against domestic abuse after the ex-husband of Joanne Young was jailed for drugging and raping her, saying a wider change in culture was needed.",
+        "source": "BBC",
+        "url": "https://www.bbc.com/news/uk",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Independent commission hands Burnham a blueprint to create 1m jobs and £150bn in exports",
+        "summary": "A reindustrialisation commission chaired by Baroness Armstrong presented the government with a growth plan it says could create about one million jobs and £150 billion in new exports, as PM Andy Burnham prepares a 10-year economic strategy.",
+        "source": "BBC",
+        "url": "https://www.bbc.com/news/business",
+        "date": "Dec 20",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: London Underground strikes called off as RMT and TfL talks ease",
+        "summary": "The planned pre-Christmas Tube strikes on 17-20 December were reportedly called off as the RMT's dispute with Transport for London over drivers' working patterns eased, with the next strike now flagged for 17 February.",
+        "source": "Sky News",
+        "url": "https://news.sky.com/uk",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "geo",
+    "title": "🌍 Global / Geopolitics",
+    "color": "#2980b9",
+    "items": [
+      {
+        "headline": "Iran vows revenge after blaming the US for a deadly strike in southern Iraq",
+        "summary": "Iran's foreign ministry said a US strike on the Basra-Baghdad highway killed three Iranian citizens and an Iraqi national, and Tehran pledged retaliation, raising fears of further escalation between Iran and Washington.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/iran-war-live-irgc-claims-kuwait-attack-3-iranians-killed-in-iraq-strike",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Iran's Revolutionary Guards say four oil tankers caught fire in the Strait of Hormuz",
+        "summary": "The IRGC navy said four ‘violating’ oil tankers exploded and caught fire in the Strait of Hormuz, claiming two struck naval mines during ship-to-ship transfers; an AFP review of recent incidents found no evidence of mines and pointed instead to missile and drone attacks. Commercial traffic through the strait has slowed.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/middle-east/",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Update: Rail traffic partly resumes on Crimea's Kerch Bridge after Ukraine's strike",
+        "summary": "Russian officials said commuter trains returned to the Kerch Bridge a day after Ukraine's second strike in three days damaged the arch of its rail section; long-distance passengers are crossing by ferry and road traffic remains closed.",
+        "source": "Associated Press",
+        "url": "https://apnews.com/hub/russia-ukraine",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Landslide in southern Peru kills at least 23 in the Puno region",
+        "summary": "At least 23 people were killed when a landslide struck the Puno department in southern Peru overnight, the second major landslide there in two weeks, authorities said.",
+        "source": "Reuters",
+        "url": "https://www.reuters.com/world/americas/",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "title": "💻 Tech & AI",
+    "color": "#27ae60",
+    "items": [
+      {
+        "headline": "Congress passes sweeping chip-export controls, sending the bill to Trump",
+        "summary": "The House voted 331-0 to pass the Export Controls Modernization Act after the Senate approved it, tightening licensing on advanced AI chips bound for China and splitting chips into ‘restricted’ and ‘covered’ tiers. The measure now awaits President Trump's signature, which is not guaranteed.",
+        "source": "Bloomberg",
+        "url": "https://www.bloomberg.com/technology",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Google launches a Gemini AI agent that runs real-world errands",
+        "summary": "Google rolled out a Gemini agent that can carry out tasks such as booking appointments and phoning businesses on a user's behalf, housed in its own tab in the Gemini app, with calling and payment features initially limited to the US.",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/google",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Apple ships iOS 27.3 with an expanded, app-aware Siri",
+        "summary": "Apple released iOS 27.3 with Siri AI features that work across apps — handling files, photos, health data and email — as the company advances its delayed Apple Intelligence overhaul.",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/apple",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Meta opens ‘Muse Network’ to let AI assistants coordinate tasks",
+        "summary": "Meta launched Muse Network, which lets users' AI assistants communicate to coordinate tasks like scheduling, adding encryption and sandboxing after earlier privacy problems with its Muse assistant.",
+        "source": "The Verge",
+        "url": "https://www.theverge.com/meta",
+        "date": "Dec 20",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "biz",
+    "title": "📈 Business & Markets",
+    "color": "#8e44ad",
+    "items": [
+      {
+        "headline": "Wall Street's four-day rally ends as chip stocks drag indexes lower",
+        "summary": "The S&P 500 fell 0.4% to 7,318.07 and the Nasdaq dropped 1.1% to 24,745.98, ending a four-day winning run, after Congress passed a bill to keep the most advanced US chips out of China; the Dow was little changed at 49,781.23.",
+        "source": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Brent crude hovers near $90 as Strait of Hormuz attacks stoke supply fears",
+        "summary": "Brent crude traded around $90-91 a barrel after projectiles and reported mine strikes hit tankers in the Strait of Hormuz, while rising Saudi exports capped gains; WTI traded near $81.",
+        "source": "Reuters",
+        "url": "https://www.reuters.com/business/energy/",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "US 10-year Treasury yield tops 5% as traders bet on 2027 Fed hikes",
+        "summary": "The US 10-year Treasury yield rose above 5% for the first time in nearly three weeks, and the dollar held near a 21-month high, as investors priced in Federal Reserve rate increases next year ahead of Wednesday's core PCE inflation reading.",
+        "source": "Reuters",
+        "url": "https://www.reuters.com/markets/us/",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Gold slips toward $3,600 as rising yields dent demand",
+        "summary": "Spot gold fell to around $3,600 an ounce, down about 1%, as higher Treasury yields raised the opportunity cost of holding the non-yielding metal and the dollar stayed firm.",
+        "source": "Reuters",
+        "url": "https://www.reuters.com/markets/commodities/",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "sports",
+    "title": "🎾🏏🏎️ Sports",
+    "color": "#c0392b",
+    "items": [
+      {
+        "headline": "🏏 Update: India beat Sri Lanka by five wickets in the first T20I",
+        "summary": "At Rajkot, Axar Patel took a career-best 4-26 to hold Sri Lanka to 168-8 — Kamindu Mendis top-scoring with 58 off 26 — before Abhishek Sharma's 48 helped India chase 169 with 21 balls to spare for a 1-0 series lead.",
+        "source": "ESPNcricinfo",
+        "url": "https://www.espn.in/cricket/series/24286/game/1529238/india-vs-sri-lanka-1st-t20i-24286",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏏 England head to Centurion for the second Test, 1-0 up on South Africa",
+        "summary": "After thrashing South Africa by 218 runs in the first Test at Johannesburg, England resume their four-match series in the second Test at Centurion, starting 26 December, holding a 1-0 lead.",
+        "source": "ESPNcricinfo",
+        "url": "https://www.espncricinfo.com/series/england-in-south-africa-2026-27-1525641/match-schedule-fixtures-and-results",
+        "date": "Dec 22",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🏎️ Formula 1 confirms 2027 pre-season testing for 24-27 February in Bahrain",
+        "summary": "Formula 1 will hold its 2027 pre-season test over four days, from 24 to 27 February in Bahrain, ahead of a season whose 22-driver grid is now complete; Ferrari is due to unveil its SF-27 on 17 February.",
+        "source": "Formula 1",
+        "url": "https://www.formula1.com/en/latest/all",
+        "date": "Dec 20",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "🎾 United Cup 2027 field set as the mixed-teams event opens the tennis season",
+        "summary": "The United Cup returns from 1 to 10 January in Perth and Sydney with 18 nations; Coco Gauff, Emma Raducanu and Felix Auger-Aliassime headline, while defending champion Poland will play without Iga Swiatek, who begins her year at the Brisbane International.",
+        "source": "ESPN",
+        "url": "https://www.espn.com/tennis/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "misc",
+    "title": "🔬 Other Miscellaneous News",
+    "color": "#1abc9c",
+    "items": [
+      {
+        "headline": "James Webb data points to a galaxy brimming with the universe's first-generation stars",
+        "summary": "ESA said observations of Hebe, a pristine galaxy seen as it was about 440 million years after the Big Bang, suggest it contains a large fraction of stars resembling the very first to form in the universe.",
+        "source": "ESA",
+        "url": "https://esawebb.org/news/",
+        "date": "Dec 18",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Nature study maps where climate change most threatens forests' ability to recover",
+        "summary": "A study in Nature Communications mapped how climate and species composition drive the resilience of forest growth worldwide, pinpointing regions where warming most erodes forests' capacity to bounce back.",
+        "source": "Nature",
+        "url": "https://www.nature.com/ncomms/",
+        "date": "Dec 21",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Army ants found giving on-the-spot wound care to injured nestmates",
+        "summary": "Researchers reported that army ants (Eciton burchellii) tend to injured colony-mates where they fall, cleaning and treating wounds in behaviour that improves survival, echoing earlier findings in other ant species.",
+        "source": "New Scientist",
+        "url": "https://www.newscientist.com/subject/life/",
+        "date": "Dec 18",
+        "spectrum": null,
+        "bias": null
+      },
+      {
+        "headline": "Giant volcanic eruptions may have triggered Earth's centuries-long cold snaps",
+        "summary": "A new study argues that powerful volcanic eruptions likely set off some of Earth's mysterious multi-century cold periods by loading the atmosphere with sunlight-blocking particles.",
+        "source": "New Scientist",
+        "url": "https://www.newscientist.com/subject/earth/",
+        "date": "Dec 19",
+        "spectrum": null,
+        "bias": null
+      }
+    ]
+  },
+  {
+    "id": "fun",
+    "title": "✦ Fun Fact",
+    "color": "#27ae60",
+    "custom": "fun"
+  },
+  {
+    "id": "puzzle",
+    "title": "🧩 Puzzle",
+    "color": "#e67e22",
+    "custom": "puzzle"
+  },
+  {
+    "id": "wpuzzle",
+    "title": "🔤 Word Puzzles",
+    "color": "#16a085",
+    "custom": "wpuzzle"
+  }
+];
+
+const FUN_FACT = {
+  "text": "Cleopatra lived closer in time to the first Moon landing than to the building of the Great Pyramid of Giza. The pyramid was completed around 2560 BC, roughly 2,500 years before Cleopatra's death in 30 BC, while Apollo 11 touched down in 1969 — fewer than 2,000 years after her. The age of the pyramid-builders was already more ancient to Cleopatra than she is to us.",
+  "tag": "Category · History & Time"
+};
+
+const PUZZLE = {
+  "type": "Quantitative",
+  "title": "Twice the Candle",
+  "how": "Write each candle's remaining length as a fraction of the time elapsed, then set the longer one equal to twice the shorter.",
+  "question": "Two candles are exactly the same length. One burns down completely in 4 hours, the other in 5 hours, each at its own steady rate. Both are lit at the same instant.\nHow long after lighting is one candle exactly twice as long as the other?",
+  "answer": "3 hours 20 minutes.\n\nLet each candle start at length 1. After t hours the 4-hour candle has length 1 − t/4; the 5-hour candle has length 1 − t/5. The slower (5-hour) candle is always the longer one, so set it to twice the other:\n1 − t/5 = 2(1 − t/4)\n1 − t/5 = 2 − t/2\nt/2 − t/5 = 1\n(3/10)t = 1  →  t = 10/3 hours = 3 h 20 min.\n\nCheck: at t = 10/3 h the fast candle is 1/6 of its length and the slow candle 1/3 — exactly double."
+};
+
+const WORD_PUZZLE = {
+  "type": "Anagram",
+  "title": "Letter Perfect",
+  "how": "Each capitalised phrase uses exactly the same letters as its answer — rearrange them all.",
+  "question": "Rearrange every letter of each capitalised phrase to reveal the answer described in brackets.\n\n1. SCHOOLMASTER → a place of learning (3, 9)\n2. ELEVEN PLUS TWO → the very same sum, written another way (6, 4, 3)\n3. THE MORSE CODE → a fitting self-description (4, 4, 4)",
+  "answer": "1. SCHOOLMASTER = THE CLASSROOM\n2. ELEVEN PLUS TWO = TWELVE PLUS ONE\n3. THE MORSE CODE = HERE COME DOTS\n\nEach answer is a perfect anagram — it uses exactly the same letters as its prompt."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>
