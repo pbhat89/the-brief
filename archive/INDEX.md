@@ -5511,3 +5511,36 @@ is empty until the first run.
 2026-12-23	Nature study maps where climate change most threatens forests' ability to recover	4bb66faa	Nature,forests,climate resilience
 2026-12-23	Army ants found giving on-the-spot wound care to injured nestmates	b4542696	army ants,Eciton burchellii,wound care,biology
 2026-12-23	Giant volcanic eruptions may have triggered Earth's centuries-long cold snaps	aeaf019c	volcanic eruptions,climate,cold periods,Earth
+2026-12-24	Singapore raises its national cyber threat alert to a heightened state	4d33ad56	CSA,Singapore,cyber threat alert,Josephine Teo
+2026-12-24	Singapore’s core inflation picks up to 1.9% in November	117f2f96	MAS,Singapore,core inflation,November
+2026-12-24	A former election candidate loses a defamation suit over a Facebook post	a1c2f75f	Prabu Ramachandran,Singapore,defamation,Facebook
+2026-12-24	A passenger is jailed after assaulting a man over a reclined plane seat	3f70ff3e	Scoot,Singapore,assault,reclined seat
+2026-12-24	Chinakuri mine blast toll rises as the government reports 36 bodies recovered	1dd2d16a	Chinakuri,West Bengal,coal mine,G. Kishan Reddy
+2026-12-24	Update: Lok Sabha takes up GST bills that curb tax officers’ arrest powers	364ad375	GST,Lok Sabha,India,amendment bills
+2026-12-24	The Sensex snaps a two-day slide as oil retreats	71fe4462	Sensex,Nifty,India,markets
+2026-12-24	The rupee slides toward 93 to the US dollar	4a2e5044	rupee,India,dollar,forex
+2026-12-24	MPs urge an extra £250 in energy help as a price-cap rise looms	9084744f	UK,energy bills,price cap,MPs
+2026-12-24	A council votes to demand no more asylum seekers in rented homes	fed6a8d7	West Northamptonshire,asylum,council,Reform
+2026-12-24	Festive rail travel is hit as a TransPennine strike meets engineering works	c6e1fb3a	TransPennine Express,RMT,rail,strike
+2026-12-24	Official figures show UK living standards stalled in the third quarter	455e71ae	UK,living standards,economy,Burnham
+2026-12-24	Update: Trump rules out immediate strikes on Iran as tanker attacks persist	a1363ce9	Trump,Iran,Strait of Hormuz,Rubio
+2026-12-24	Russia pounds Kyiv hours before a planned Christmas ceasefire	6d2df2d9	Russia,Ukraine,Kyiv,ceasefire
+2026-12-24	Israel’s prime minister meets Trump in Florida and agrees to open talks on Syria	babfe9df	Eisenkot,Trump,Syria,Israel
+2026-12-24	Nine suspected illegal miners are found shot dead near Johannesburg	de7987a7	South Africa,Johannesburg,illegal miners,killing
+2026-12-24	Kenya declares an end to its Ebola outbreak	141ebb0d	Kenya,Ebola,outbreak,health
+2026-12-24	Nvidia says it will keep ownership of AI chips in deals it doubts	a7a5d865	Nvidia,Jensen Huang,AI chips,China
+2026-12-24	S&P strips Nvidia of its top-tier rating as chip stocks tumble	8017d3e0	Nvidia,S&P,semiconductors,AMD
+2026-12-24	Amazon opens Alexa shopping to outside AI agents — but not rivals	5d7f9f08	Amazon,Alexa,AI agents,Meta
+2026-12-24	OpenAI, Meta and Anthropic race to make AI assistants talk	3701258c	OpenAI,Meta,Anthropic,voice AI
+2026-12-24	The Dow closes above 50,000 for the first time on a US-China truce extension	7c903b77	Dow,S&P 500,US-China trade truce,Bessent
+2026-12-24	Gold climbs back toward $3,640 an ounce	25aad596	gold,commodities,markets,Treasury yields
+2026-12-24	Oil retreats after a sharp spike on Gulf tensions	14e88b0a	oil,Brent,WTI,Strait of Hormuz
+2026-12-24	Government bonds head for their first losing year since 2022	4a2428ec	Treasuries,bonds,Federal Reserve,yields
+2026-12-24	🏏 India meet Sri Lanka in Cuttack with a 1-0 T20I lead	f2363acb	India,Sri Lanka,T20I,Cuttack
+2026-12-24	🏏 Fraser-McGurk blasts the fastest century in Big Bash history	1371fc56	Jake Fraser-McGurk,Big Bash League,century,cricket
+2026-12-24	🏎️ Alpine sets a 17 February Milan launch for its Gucci-branded 2027 car	dfbff8e7	Alpine,A527,Gucci,Formula 1
+2026-12-24	🎾 Sinner is out of the Australian Open as Djokovic drops below the top-10 seeds	891a0ef4	Jannik Sinner,Novak Djokovic,Australian Open,tennis
+2026-12-24	A natural brain ‘clean-up’ mechanism clears existing plaques in mice	9f6dd201	Alzheimer’s,amyloid plaques,brain,mice
+2026-12-24	Scientists find a new genetic cause of diabetes in babies	e6ca4206	diabetes,genetics,babies,DNA
+2026-12-24	Restoring a missing nutrient lets bee colonies rear far more young	deb1d6e4	honeybees,pollen,nutrition,colonies
+2026-12-24	A worm deletes most of its own DNA as it develops	b65732ef	worm,DNA elimination,genome,development
