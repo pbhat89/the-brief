@@ -5544,3 +5544,26 @@ is empty until the first run.
 2026-12-24	Scientists find a new genetic cause of diabetes in babies	e6ca4206	diabetes,genetics,babies,DNA
 2026-12-24	Restoring a missing nutrient lets bee colonies rear far more young	deb1d6e4	honeybees,pollen,nutrition,colonies
 2026-12-24	A worm deletes most of its own DNA as it develops	b65732ef	worm,DNA elimination,genome,development
+2026-12-25	Police shoot dead a rogue bus driver after an expressway rampage injures 21	21b6ab3f	Singapore,bus driver,police shooting,K. Shanmugam
+2026-12-25	Court of Appeal upholds jail for a New Ubin co-founder who killed a cyclist	bbd8ddc1	Singapore,Pang Seng Meng,Court of Appeal,cyclist
+2026-12-25	Four women are arrested in an Upper Serangoon vice crackdown	5e4c0364	Singapore,Upper Serangoon,vice,arrests
+2026-12-25	A woman is jailed for using her twin sister's passport to enter Malaysia	d94cef63	Singapore,twin passport,Malaysia,jail
+2026-12-25	The Johor Bahru-Singapore RTS Link sets one-way fares at S$9 and RM9	1109dc00	Singapore,RTS Link,Johor Bahru,fares
+2026-12-25	Update: Russia and Ukraine accuse each other of breaking the Christmas truce	b6f9ed7a	Russia,Ukraine,Christmas ceasefire,Zelenskyy
+2026-12-25	Iran steps up attacks on Gulf shipping as the US blockade of the Hormuz strait holds	84eb5463	Iran,United States,Strait of Hormuz,tankers
+2026-12-25	Venezuela frees detainees in its largest-ever pardon amid US pressure	47769183	Venezuela,Delcy Rodriguez,pardon,political prisoners
+2026-12-25	An outside evaluator says Anthropic cannot fully monitor its own AI agents	c0bbb7d4	Anthropic,METR,AI agents,oversight
+2026-12-25	China weighs sweeping rare-earth export curbs in response to the US chip bill	08de9669	China,rare earths,US chip bill,export controls
+2026-12-25	AI-driven deals push securitized-debt volume to a near two-decade high	9fdd8b6d	AI,securitized debt,asset-backed securities,Wall Street
+2026-12-25	Anthropic ships Claude Opus 5.6 and Sonnet 5.6 at unchanged prices	c405df27	Anthropic,Claude Opus 5.6,Sonnet 5.6,pricing
+2026-12-25	US core inflation hits a three-year high as November PCE runs hot	12c6c667	PCE,inflation,Federal Reserve,Treasuries
+2026-12-25	KB Home slides as a weak 2027 outlook signals US housing strain	aae7163d	KB Home,US housing,mortgage rates,earnings
+2026-12-25	Michael Burry buys Broadcom, betting Nvidia's dominance will fade	d1451cea	Michael Burry,Broadcom,Nvidia,markets
+2026-12-25	A Christmas Eve Santa rally lifts the Dow past 50,500 to a fresh record	529920a3	Dow Jones,S&P 500,Nasdaq,Santa rally
+2026-12-25	🏏 India seal the T20I series 2-0 with a 30-run win over Sri Lanka	e51c6abb	India,Sri Lanka,T20I,Ishan Kishan
+2026-12-25	🎾 Alcaraz to defend his title as the 2027 Australian Open entry list lands	3222f3b9	Australian Open,Carlos Alcaraz,Alexander Zverev,tennis
+2026-12-25	🎾 Madison Keys withdraws from the 2027 Australian Open	39da9c99	Madison Keys,Australian Open,WTA,withdrawal
+2026-12-25	Physicists report superconductivity near room temperature in a squeezed hydride	87180479	superconductivity,Nature,lanthanum-scandium hydride,Max Planck
+2026-12-25	Astronomers confirm the closest pair of feeding giant black holes in the early universe	a304e2df	NASA,Chandra,supermassive black holes,early universe
+2026-12-25	An oral GLP-1 drug fails to slow Alzheimer's in two large trials	49e86438	semaglutide,Alzheimer's,Novo Nordisk,GLP-1
+2026-12-25	NASA's IMAP probe spots a never-before-seen filament at the solar system's edge	960f91d9	NASA,IMAP,heliosphere,solar system
