@@ -5567,3 +5567,26 @@ is empty until the first run.
 2026-12-25	Astronomers confirm the closest pair of feeding giant black holes in the early universe	a304e2df	NASA,Chandra,supermassive black holes,early universe
 2026-12-25	An oral GLP-1 drug fails to slow Alzheimer's in two large trials	49e86438	semaglutide,Alzheimer's,Novo Nordisk,GLP-1
 2026-12-25	NASA's IMAP probe spots a never-before-seen filament at the solar system's edge	960f91d9	NASA,IMAP,heliosphere,solar system
+2026-12-26	Update: Singapore files criminal charges against cloud firm Megaspeed in chip-diversion case	104a8936	Singapore,Megaspeed,chip diversion,charges
+2026-12-26	‘I Not Stupid’ producer Daniel Yun charged with dangerous driving that hurt a pedestrian	862c3cd8	Singapore,Daniel Yun,dangerous driving,charge
+2026-12-26	Man jailed for threatening a Jalan Besar shopkeeper with a hammer over a weekly ‘protection’ fee	53e43e5f	Singapore,Jalan Besar,protection fee,jail
+2026-12-26	Motorcyclist, 44, dies after colliding with a tipper truck on Tampines Avenue 10	58078980	Singapore,Tampines,motorcyclist,fatal crash
+2026-12-26	Update: Russia-Ukraine Christmas truce holds despite thousands of claimed violations	325613b0	Russia,Ukraine,Christmas ceasefire,Kremlin
+2026-12-26	Saudi air defences down drones and a missile as Houthis claim strikes on Riyadh and Yanbu	db7438ed	Saudi Arabia,Houthis,Riyadh,Yanbu
+2026-12-26	A taxi bomb kills three in Damascus, a rare blast since Assad’s fall	e28f1020	Syria,Damascus,car bomb,Mazzeh
+2026-12-26	Israel’s military concludes it most likely killed its own captive soldier in a 2023 Gaza strike	638f8caa	Israel,Gaza,captive soldier,Hamas
+2026-12-26	Pope Leo uses his Christmas message to call for a ‘wake-up’ on AI	043de749	Pope Leo,Christmas message,artificial intelligence,Vatican
+2026-12-26	OpenAI opens its models to vetted cybersecurity defenders with GPT-6.2 Cyber	c0d3ee2d	OpenAI,GPT-6.2 Cyber,cybersecurity,Daybreak Red
+2026-12-26	Earendil launches Pi Roam, an open-source ‘agentic operating system’	e473443a	Earendil,Pi Roam,AI agents,open source
+2026-12-26	MIT Technology Review flags AI’s hidden methane problem	694f91fc	MIT Technology Review,AI data centres,methane,climate
+2026-12-26	Wall Street enters the final week of 2026 near records as the Santa-rally window opens	bf2001c8	Wall Street,Dow Jones,Santa Claus rally,markets
+2026-12-26	Bitcoin is set to end 2026 down nearly 50% despite a Christmas Eve bounce above $48,000	f12c224c	bitcoin,cryptocurrency,Coinbase,markets
+2026-12-26	Firmer US data lifts bets on 2027 Fed rate hikes, pressuring gold	269e8141	Federal Reserve,jobless claims,gold,rate hikes
+2026-12-26	A Dutch court orders Meta to halt smart-glasses sales over privacy	30714141	Meta,smart glasses,Netherlands,privacy
+2026-12-26	🏏 Australia and New Zealand begin the MCG Boxing Day Test with the Black Caps 1-0 up	47128021	Australia,New Zealand,Boxing Day Test,MCG
+2026-12-26	🏏 England start the second Test at Centurion 1-0 up on South Africa	df9ca1f8	England,South Africa,Centurion,Test series
+2026-12-26	🏏 The Big Bash League serves up a Boxing Day double-header	52fba65c	Big Bash League,Sydney Sixers,Perth Scorchers,T20
+2026-12-26	AI claims a proof of the Beal conjecture, a tough cousin of Fermat’s Last Theorem	4d02f7dc	Beal conjecture,OpenAI,mathematics,Fermat
+2026-12-26	Chimpanzees hold back from stealing food — but only from their friends	7c3721a4	chimpanzees,friendship,primates,behaviour study
+2026-12-26	A cooling loop on the International Space Station fails, and restart attempts stall	db00c1f7	International Space Station,NASA,cooling system,spacewalk
+2026-12-26	Scientists build ‘SpudCell,’ the closest step yet toward synthetic life	d55afeef	SpudCell,synthetic life,DNA,cell biology
