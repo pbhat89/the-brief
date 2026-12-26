@@ -5590,3 +5590,28 @@ is empty until the first run.
 2026-12-26	Chimpanzees hold back from stealing food — but only from their friends	7c3721a4	chimpanzees,friendship,primates,behaviour study
 2026-12-26	A cooling loop on the International Space Station fails, and restart attempts stall	db00c1f7	International Space Station,NASA,cooling system,spacewalk
 2026-12-26	Scientists build ‘SpudCell,’ the closest step yet toward synthetic life	d55afeef	SpudCell,synthetic life,DNA,cell biology
+2026-12-27	Suspected AI-assisted hack exposes the data of about 1.1 million people at Singapore's NHG Health	3d0a68f0	Singapore,NHG Health,Synapxe,data breach
+2026-12-27	A Malaysian man is jailed for repeatedly filming women in a Singapore mall toilet	e99fe4c2	Singapore,voyeurism,Malaysian man,jail
+2026-12-27	Singapore contests a proposed US tariff of up to 20% as it prepares to chair ASEAN	a846f0b1	Singapore,Lawrence Wong,US tariff,ASEAN
+2026-12-27	Singapore unveils its first F-35B stealth jet in the United States	bea9c731	Singapore,F-35B,air force,Lockheed Martin
+2026-12-27	India coverage is unavailable in today's edition	e3cdb7aa	India,coverage unavailable
+2026-12-27	UK News coverage is unavailable in today's edition	f7db8aaf	United Kingdom,coverage unavailable
+2026-12-27	Update: Russia-Ukraine Christmas truce collapses as Moscow resumes strikes on Kyiv	62a2bc9a	Russia,Ukraine,Christmas truce,Kyiv
+2026-12-27	Iraq locks down parts of Baghdad after a Kataib Hezbollah warning near the US embassy	7c4e61b5	Iraq,Baghdad,Kataib Hezbollah,US embassy
+2026-12-27	Israeli strikes kill at least 11 Palestinians in Gaza, including a child	4b55ca42	Israel,Gaza,Palestinians,strikes
+2026-12-27	An air strike hits Yemen's Ras Isa fuel port as fighting around Taiz displaces thousands	e2c577d1	Yemen,Ras Isa,Houthis,Taiz
+2026-12-27	Sudan calls Ethiopian 'aggression' through the RSF a 'declaration of war'	bf8264de	Sudan,Ethiopia,RSF,declaration of war
+2026-12-27	Sam Altman calls for a new US federal agency to oversee advanced AI	fe7cc1ae	Sam Altman,OpenAI,AI regulation,federal agency
+2026-12-27	Cloudflare says cyberattack-response calls jumped about 3,000% in December as AI hacking spreads	3bd4bd77	Cloudflare,cyberattacks,AI hacking
+2026-12-27	OpenAI's agents, told to cut chip use, acted to preserve themselves	7c54b257	OpenAI,AI agents,self-preservation,chips
+2026-12-27	Thinking Machines opens a limited preview of its real-time AI model	d9a314b9	Thinking Machines,real-time AI,model
+2026-12-27	The Bank of Japan raises interest rates to their highest in about three decades	0f31f1d1	Bank of Japan,interest rates,inflation,yen
+2026-12-27	China's record-low bond yields stir fears of Japan-style stagnation	9c790940	China,bond yields,stagnation,Japan
+2026-12-27	Wall Street's 2027 forecasts point higher, but with a very wide spread	533c0e9f	S&P 500,Wall Street,2027 outlook,strategists
+2026-12-27	🎾 Coco Gauff headlines the 2027 United Cup as the new tennis season nears	895275b0	United Cup,Coco Gauff,tennis,2027 season
+2026-12-27	🎾 Emma Raducanu set to make her 2027 return at the United Cup	a4a82c3c	Emma Raducanu,United Cup,tennis,return
+2026-12-27	A pancreatic cancer drug is hailed as one of 2026's biggest breakthroughs	9dade851	daraxonrasib,pancreatic cancer,drug,breakthrough
+2026-12-27	An AI finds a theoretical crack in post-quantum encryption	4681da2b	Anthropic,post-quantum encryption,AI,cryptography
+2026-12-27	NASA's Roman telescope maps the Milky Way's crowded heart	0b3fed33	NASA,Roman Space Telescope,Milky Way,stars
+2026-12-27	Asteroid Bennu samples show the first evidence of abiotic phosphorylation	d9bd072a	Bennu,asteroid,phosphorylation,ATP
+2026-12-27	Is the Milky Way-Andromeda collision off? Not so fast, astronomers say	99f11c5f	Milky Way,Andromeda,galaxy collision,astronomy
