@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Mon, 28 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Monday, 28 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Monday, 28 December 2026 · 🔍 48 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Singapore puts its financial sector on heightened alert over AI-fuelled cyberattacks", summary:"Regulators urged banks and brokerages to raise their defences after a run of year-end incidents, including the temporary suspension of Maybank's Maybank2u web-banking site and a data-exposure breach at brokerage UOB Kay Hian. Authorities say no customer assets have so far been confirmed lost.", source:"SCMP", url:"https://www.scmp.com/news/asia/southeast-asia/article/3379102/singapores-financial-sector-put-heightened-alert-fight-ai-fuelled-cyberattacks", date:"Dec 24", spectrum:null, bias:null },
+    { headline:"Scoot passenger jailed for punching a fellow flyer over a reclined seat and grabbing an officer", summary:"A man was sentenced to jail after an onboard dispute over a reclined seat turned violent, prompting the captain to turn the aircraft back to Singapore. After landing he also grabbed a police officer by the neck.", source:"Mothership", url:"https://mothership.sg/2026/12/scoot-assault-reclined-seat/", date:"Dec 23", spectrum:null, bias:null },
+    { headline:"Singaporean jailed for snatching a Chinese tourist's handbag holding S$8,000 in cash", summary:"A 46-year-old man grabbed a Gucci handbag containing about S$8,000 from a visitor, but was chased down and caught. He was sentenced to jail for the theft.", source:"Mothership", url:"https://mothership.sg/2026/12/singaporean-steals-tourist-gucci-jailed/", date:"Dec 19", spectrum:null, bias:null },
+    { headline:"Former full-time national serviceman jailed 3.5 years for leaving to fight for Ukraine", summary:"A 24-year-old was sentenced by a military court to three years and six months' jail after deserting to join the fighting against Russia in Ukraine. MINDEF and MHA issued a joint statement on the case.", source:"Mothership", url:"https://mothership.sg/2026/12/singaporean-participated-russia-ukraine-war-jailed/", date:"Dec 17", spectrum:null, bias:null }
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"India coverage is unavailable in today's edition", summary:"The primary allowed outlets (The Hindu, The Indian Express, Hindustan Times, The Times of India, NDTV, The Economic Times) and the fallback tier (SCMP, Al Jazeera, CNN, Bloomberg, CNBC) returned no deep-linkable India-domestic story within the window from this session's search index, despite repeated retries over the Christmas-holiday period. Real domestic news is ongoing (the Winter Session cleared three GST amendment bills on Dec 24, and the Sensex fell 786 points on Dec 24) but could not be sourced to an allowed deep link here.", source:"The Brief", url:"", date:"Dec 28", spectrum:null, bias:null }
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"UK News coverage is unavailable in today's edition", summary:"BBC and Sky News, and the UK fallback tier (The Guardian, CNN, Al Jazeera, Bloomberg, CNBC), returned no deep-linkable UK-domestic story within the window from this session's search index, despite repeated retries. Live UK stories exist (late-December polling showing Labour narrowly ahead of Reform UK, and Bank of England signalling a possible February rate rise) but could not be tied to an allowed deep link here.", source:"The Brief", url:"", date:"Dec 28", spectrum:null, bias:null }
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"Suicide bombing at a funeral in northwest Pakistan kills at least 27", summary:"A bomber detonated among mourners at a funeral in Qambar Khel village, Khyber district, killing at least 27 people and wounding about 20. No group claimed responsibility, and the Pakistani Taliban distanced itself from the attack.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan", date:"Dec 24", spectrum:null, bias:null },
+    { headline:"Trump says he will sign a bill curbing China's access to AI chips; Beijing threatens retaliation", summary:"The legislation, passed unanimously by Congress, would direct the Commerce Department to deny export licences for restricted chips such as Nvidia's Blackwell to countries of concern. Beijing has urged Washington not to sign it and warned of countermeasures, including possible rare-earth export curbs.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know", date:"Dec 25", spectrum:null, bias:null },
+    { headline:"SpaceX acknowledges it slowed Starlink in Ukraine over 'unauthorized drone use'", summary:"SpaceX said for the first time that it capped Ukraine's Starlink speeds in October, arguing Kyiv had no permission to use the service for drone warfare. Ukrainian officials dispute that they were ever warned the use breached SpaceX's terms.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/24/spacex-says-it-slowed-starlink-in-ukraine-over-unauthorized-drone-use", date:"Dec 24", spectrum:null, bias:null },
+    { headline:"Afghan foreign minister calls Pakistan's demands 'unacceptable' as border talks falter", summary:"Kabul said it had not walked away from negotiations to end hostilities with Islamabad, but called Pakistan's demands unworkable and said Afghanistan is ready to defend itself. Pakistan's military has blamed Afghanistan-based planners for a December 4 attack on the Reko Diq mine.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/27/afghan-foreign-minister-says-pakistans-demands-unacceptable", date:"Dec 27", spectrum:null, bias:null }
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Anthropic in talks to borrow about $17 billion to buy Nvidia chips", summary:"Bloomberg reports that Goldman Sachs, Apollo and Blackstone are in discussions to arrange roughly $17 billion in debt financing for Anthropic to purchase Nvidia chips, in what would be the first deal under Nvidia's $500 billion financing platform. Nvidia would reportedly backstop about a quarter of the deal, which is expected to be finalised in the new year.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-16/goldman-apollo-weigh-17-billion-chip-debt-deal-for-anthropic", date:"Dec 16", spectrum:null, bias:null }
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"Business & Markets coverage is unavailable in today's edition", summary:"The allowed outlets (The Economist, Financial Times, Bloomberg, Reuters, WSJ, CNBC, The Economic Times) returned no fresh, non-repeat deep link within the window from this session's search index. The week's live market themes (the dollar heading for its best year in several years, gold set for its worst annual drop since 2013, oil up sharply after the Hormuz shock, and the Dec 24 Wall Street rally) were already carried in the 25-27 December editions.", source:"The Brief", url:"", date:"Dec 28", spectrum:null, bias:null }
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏏 Update: Australia bowled out for 228 as New Zealand reach 109-3 at the MCG", summary:"On day two of the Boxing Day Test in Melbourne, Australia were dismissed for 228 before New Zealand closed on 109-3, trailing by 119. The Black Caps lead the trans-Tasman series 1-0 after their Adelaide win.", source:"ESPNcricinfo", url:"https://www.espncricinfo.com/series/new-zealand-in-australia-2026-27-1528680", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"🏏 Update: South Africa edge ahead of England at Centurion after Atkinson's 75", summary:"Gus Atkinson's 75 helped England to a 20-run first-innings lead in the second Test, but South Africa fought back to reach 83-2 at stumps on day two, leading by 63. England lead the series 1-0.", source:"ESPNcricinfo", url:"https://www.espncricinfo.com/series/england-in-south-africa-2026-27-1525641", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"🏎️ F1's 2027 grid all but set as the driver market nears its close", summary:"The FIA's official 2027 entry list leaves most line-ups unchanged, with Max Verstappen committed to Red Bull and Fernando Alonso extending at Aston Martin. Haas is set to pair Oliver Bearman with Formula 2 racer Rafael Camara in place of the departing Esteban Ocon.", source:"Formula1.com", url:"https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX", date:"Dec 24", spectrum:null, bias:null },
+    { headline:"🎾 Brisbane International unveils a strong field to open the 2027 season", summary:"The season-opening event at the Queensland Tennis Centre (Jan 3-10) has drawn a loaded women's line-up headlined by Aryna Sabalenka, Elena Rybakina, Mirra Andreeva and Jessica Pegula. It is one of the main hard-court warm-ups before the Australian Open.", source:"WTA", url:"https://www.wtatennis.com/tournament/800/brisbane/2027/overview", date:"Dec 9", spectrum:null, bias:null }
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"Other Miscellaneous News is unavailable in today's edition", summary:"The allowed frontier-science outlets (Reuters, AP, BBC, The Guardian, Nature, Scientific American, New Scientist, MIT Technology Review, Ars Technica, NASA, ESA, NYT) returned no fresh, deep-linkable story within the window from this session's search index. Genuinely new results exist (astronomers report the most distant quasar yet, at redshift 8.13, confirmed by JWST) but surfaced only via non-allowed outlets here.", source:"The Brief", url:"", date:"Dec 28", spectrum:null, bias:null }
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "A mantis shrimp throws one of the fastest strikes in the animal kingdom. Its club-like front limb accelerates about as fast as a .22-calibre bullet, striking so quickly that it boils the surrounding water into collapsing vapour bubbles &mdash; a process called cavitation. The imploding bubbles release a brief flash of light and heat and a shockwave strong enough to stun or kill prey even when the punch itself misses.",
+  tag: "Category · Biology & Physics"
+};
+
+const PUZZLE = {
+  type: "Lateral Thinking",
+  title: "Found on the Floor",
+  how: "Don't assume Romeo and Juliet are people &mdash; picture the scene exactly as described and ask what else the names could belong to.",
+  question: "A man comes home to find Romeo and Juliet lying dead on the living-room floor, surrounded by shattered glass and a puddle of water. There is no sign of a break-in, and he is not upset for long.\n\nWho are Romeo and Juliet, and what happened?",
+  answer: "Romeo and Juliet are pet fish (goldfish).\n\nTheir glass bowl was knocked off a surface &mdash; most likely by the household cat, a draught, or a fall &mdash; and smashed on the floor. The 'shattered glass' is the broken bowl and the 'puddle of water' is what spilled from it; the fish died out of water. No people are involved, which is why there is no break-in and no lasting grief."
+};
+
+const WORD_PUZZLE = {
+  type: "Anagram",
+  title: "Mixed Messages",
+  how: "Each clue is an anagram: rearrange ALL of its letters to spell the answer the hint describes. The letter counts match exactly.",
+  question: "Rearrange the letters of each phrase into the word or phrase described:\n\n1.  DIRTY ROOM  &rarr;  a place to sleep (9 letters)\n2.  THE CLASSROOM  &rarr;  the person who teaches in it (12 letters)\n3.  ELEVEN PLUS TWO  &rarr;  a different sum that gives the same total (13 letters, a phrase)",
+  answer: "1.  DIRTY ROOM  =  DORMITORY\n2.  THE CLASSROOM  =  SCHOOLMASTER\n3.  ELEVEN PLUS TWO  =  TWELVE PLUS ONE\n\nEach pair uses exactly the same letters &mdash; and 'eleven plus two' and 'twelve plus one' both equal 13, a self-describing anagram."
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

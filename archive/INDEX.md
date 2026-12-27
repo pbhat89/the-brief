@@ -5615,3 +5615,20 @@ is empty until the first run.
 2026-12-27	NASA's Roman telescope maps the Milky Way's crowded heart	0b3fed33	NASA,Roman Space Telescope,Milky Way,stars
 2026-12-27	Asteroid Bennu samples show the first evidence of abiotic phosphorylation	d9bd072a	Bennu,asteroid,phosphorylation,ATP
 2026-12-27	Is the Milky Way-Andromeda collision off? Not so fast, astronomers say	99f11c5f	Milky Way,Andromeda,galaxy collision,astronomy
+2026-12-28	Singapore puts its financial sector on heightened alert over AI-fuelled cyberattacks	b1d32f31	singapore,mas,maybank,uob kay hian,cyberattack
+2026-12-28	Scoot passenger jailed for punching a fellow flyer over a reclined seat and grabbing an officer	61bb75cc	scoot,singapore,assault,jailed
+2026-12-28	Singaporean jailed for snatching a Chinese tourist's handbag holding S$8,000 in cash	f6b1d387	singapore,tourist,handbag theft,jailed
+2026-12-28	Former full-time national serviceman jailed 3.5 years for leaving to fight for Ukraine	b4e44fd8	singapore,national serviceman,ukraine,military court,jailed
+2026-12-28	India coverage is unavailable in today's edition	e3cdb7aa	india,placeholder
+2026-12-28	UK News coverage is unavailable in today's edition	f7db8aaf	uk,placeholder
+2026-12-28	Suicide bombing at a funeral in northwest Pakistan kills at least 27	15293829	pakistan,khyber,suicide bombing,funeral
+2026-12-28	Trump says he will sign a bill curbing China's access to AI chips; Beijing threatens retaliation	e75d97f5	trump,china,ai chips,export controls
+2026-12-28	SpaceX acknowledges it slowed Starlink in Ukraine over 'unauthorized drone use'	15ac309d	spacex,starlink,ukraine,drones
+2026-12-28	Afghan foreign minister calls Pakistan's demands 'unacceptable' as border talks falter	1e8ec5de	afghanistan,pakistan,border talks,reko diq
+2026-12-28	Anthropic in talks to borrow about $17 billion to buy Nvidia chips	56f3940b	anthropic,nvidia,chip financing,goldman sachs
+2026-12-28	Business & Markets coverage is unavailable in today's edition	a2a8db54	business,placeholder
+2026-12-28	Update: Australia bowled out for 228 as New Zealand reach 109-3 at the MCG	f59a8cfa	australia,new zealand,mcg,boxing day test
+2026-12-28	Update: South Africa edge ahead of England at Centurion after Atkinson's 75	2c08d8ed	england,south africa,centurion,test
+2026-12-28	F1's 2027 grid all but set as the driver market nears its close	deabf979	formula 1,2027 grid,verstappen,haas,camara
+2026-12-28	Brisbane International unveils a strong field to open the 2027 season	a287d6cd	brisbane international,tennis,sabalenka,rybakina
+2026-12-28	Other Miscellaneous News is unavailable in today's edition	e4031640	science,placeholder
