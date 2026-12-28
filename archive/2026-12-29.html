@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!--
+  The Brief — canonical template (visual reference + structural spec).
+
+  The daily routine must produce HTML with:
+    * The exact <head>, <style>, and <body> shell below — do not modify CSS or layout.
+    * The same JS render structure (SECTIONS, FUN_FACT, PUZZLE) — keep the <script>.
+    * Real news content substituted into the SECTIONS items[], FUN_FACT, and PUZZLE objects.
+    * Today's date substituted into <title>, .sub (masthead), and .metrics (footer).
+
+  This file IS the design. The routine fills it; it does not redesign it.
+
+  The brief is served via GitHub Pages — JavaScript runs in the browser. Do not
+  strip the <script>, do not remove the Google Fonts link, do not "make it email-safe".
+  The email body is a plain-text teaser with the Pages URL (handled separately in Stage 4a).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Brief · Tue, 29 December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0f;color:#e8e6e0;font-family:'Georgia',serif;min-height:100vh}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 60px}
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:12px 0}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .sub{font-family:'Source Sans 3',sans-serif;font-size:12px;letter-spacing:.2em;color:#c9a84c;text-transform:uppercase;margin-top:6px;font-weight:600}
+  .livebadge{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#0a0a0f;background:#27ae60;padding:3px 9px;border-radius:2px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:28px 0;flex-wrap:wrap}
+  .tab{padding:8px 16px;border:1px solid #2a2a35;border-radius:2px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .2s;background:transparent;color:#888;white-space:nowrap}
+  .tab:hover{border-color:#c9a84c;color:#c9a84c}
+  .sec{display:none}.sec.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px}
+  .item{padding:20px 0;border-bottom:1px solid #1a1a22}.item:last-child{border-bottom:none}
+  .headline{font-family:'Source Sans 3',sans-serif;font-size:16px;font-weight:700;color:#f0ede5;line-height:1.4;margin-bottom:6px}
+  .summary{font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.6;color:#bdb9b0}
+  .source{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#777;margin-top:10px;letter-spacing:.03em}
+  .source a{color:#c9a84c;font-weight:600;text-decoration:none;border-bottom:1px dotted #c9a84c66;transition:all .2s}
+  .source a:hover{color:#e8c66a;border-bottom-color:#e8c66a}
+  .source .arrow{font-size:10px;opacity:.7;margin-left:3px}
+  .spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .spec-cell{padding:10px 12px;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12px;line-height:1.5}
+  .spec-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px;display:block}
+  .spec-left{background:#0e1620;border-left:2px solid #4a90d9}.spec-left .spec-label{color:#6ba8e8}
+  .spec-center{background:#16160e;border-left:2px solid #b0b0b0}.spec-center .spec-label{color:#cfcfcf}
+  .spec-right{background:#1a0e0e;border-left:2px solid #d96a4a}.spec-right .spec-label{color:#e8896b}
+  .spec-cell .txt{color:#cbc8c0}
+  .bias-note{margin-top:12px;padding:10px 14px;background:#14101c;border-left:2px solid #9b59b6;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:12.5px;line-height:1.6;color:#c0b3d0}
+  .bias-note b{color:#b07cd0;font-weight:700;letter-spacing:.12em;font-size:9px;text-transform:uppercase;display:block;margin-bottom:4px}
+  .btn{padding:10px 24px;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s}
+  .btn:hover{background:#c9a84c;color:#0a0a0f}
+  .fun-box{background:linear-gradient(135deg,#0e1a14,#14140e);border:1px solid #2a4a3a;border-left:3px solid #27ae60;padding:24px 28px;border-radius:2px}
+  .fun-text{font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.75;color:#c8d4ca}
+  .fun-tag{font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#27ae60;font-weight:700;margin-top:14px}
+  .puzzle-box{background:linear-gradient(135deg,#1a140e,#140e1a);border:1px solid #4a3a2a;border-left:3px solid #e67e22;padding:24px 28px;border-radius:2px}
+  .ptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#e67e22;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .puzzle-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#f0ddc8;margin-bottom:10px}
+  .puzzle-how{font-family:'Source Sans 3',sans-serif;font-size:12.5px;font-style:italic;color:#b09878;margin-bottom:16px;line-height:1.55;padding:10px 14px;background:#140e08;border-radius:2px;border-left:2px solid #8a6a3a}
+  .puzzle-q{font-family:'Source Sans 3',sans-serif;font-size:15.5px;line-height:1.75;color:#e8dcc8;margin-bottom:20px;white-space:pre-line}
+  .answer{margin-top:18px;padding:16px 20px;background:#0e0e08;border:1px solid #3a3a2a;border-radius:2px;font-family:'Source Sans 3',sans-serif;font-size:14px;line-height:1.7;color:#d4cfa8;display:none;white-space:pre-line}
+  .answer.show{display:block;animation:fade .3s ease}
+  .answer .alabel{color:#e67e22;font-weight:700;font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .wpuzzle-box{background:linear-gradient(135deg,#0e1a1a,#0d1620);border:1px solid #234a44;border-left:3px solid #16a085;padding:24px 28px;border-radius:2px}
+  .wptype{display:inline-block;font-family:'Source Sans 3',sans-serif;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#0a0a0f;background:#16a085;font-weight:700;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+  .wpuzzle-box .puzzle-title{color:#cdeae3}
+  .wpuzzle-box .puzzle-how{color:#8fb8ac;background:#08140f;border-left-color:#1a6a5a}
+  .wpuzzle-box .puzzle-q{color:#dfeae6;font-family:'Source Sans 3',sans-serif}
+  .wpuzzle-box .answer{color:#bfe0d6}
+  .wpuzzle-box .answer .alabel{color:#16a085}
+  .metrics{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#888;text-align:center;letter-spacing:.05em;margin-top:14px}
+  .foot{font-family:'Source Sans 3',sans-serif;font-size:11px;color:#444;text-align:center;letter-spacing:.1em;margin-top:8px}
+  @media(max-width:540px){.spectrum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div>
+      <div class="title">THE BRIEF</div>
+      <div class="sub">Daily Intelligence · Tuesday, 29 December 2026</div>
+      <span class="livebadge">● Real news · sources linked</span>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+  <div class="rule" style="margin-top:48px"></div>
+  <div class="metrics">⏱ Compiled Tuesday, 29 December 2026 · 🔍 26 web searches · tap any source to read in full</div>
+  <div class="foot">POWERED BY CLAUDE · EVERY ITEM VERIFIED &amp; LINKED (LAST 48H)</div>
+</div>
+
+<script>
+/* =============================================================================
+   DATA — the routine fills these three structures with real content each day.
+   Do NOT touch anything below this comment block other than the data inside
+   SECTIONS, FUN_FACT, and PUZZLE.
+
+   SECTIONS shape — eleven entries in this exact order:
+     id    : one of "sg" | "india" | "uk" | "geo" | "tech" | "biz" | "sports" | "misc" | "fun" | "puzzle" | "wpuzzle"
+     title : tab label as shown in the chip row (use the emoji prefixes shown below)
+     color : hex color used for the active-tab fill and the section's gradient rule
+     items : array of news items (only for the 8 news tabs; fun/puzzle/wpuzzle use custom flag)
+       headline : string — declarative headline, no clickbait
+       summary  : string — 1-2 specific sentences with names, numbers, outcomes
+       source   : string — outlet name (must be on the allowed list for this tab)
+       url      : string — the article URL (deep link to the actual story)
+       date     : string — short date like "Jun 4" or "May 24"
+       spectrum : { left, center, right } OR null — only on political items
+                  Each value is a one-sentence summary of how outlets on that side
+                  of the spectrum framed the story.
+       bias     : string OR null — one short observation about where outlets diverge.
+                  Only present where framing genuinely differs across outlets.
+
+   FUN_FACT shape:
+     text : string — the fact itself, 2-3 sentences. Verifiable.
+     tag  : string — short category label (e.g. "Category · Food & Chemistry")
+
+   PUZZLE shape:
+     type     : one of "Visual" | "Logic" | "Quantitative" | "Lateral Thinking"
+     title    : short evocative name for the puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle itself; supports \n for line breaks
+     answer   : the answer; supports \n for line breaks; appears inside a toggle
+
+   WORD_PUZZLE shape (separate, daily word game — NYT-style, static reveal):
+     type     : one of "Connections" | "Word Ladder" | "Anagram" | "Spelling Bee" | "Letter Boxed" | "Mini Crossword"
+     title    : short evocative name for the word puzzle
+     how      : one-line "how to approach" hint
+     question : the puzzle body; supports \n for line breaks (grids render as pre-formatted text)
+     answer   : the answer; supports \n for line breaks; appears inside its own toggle (id "wpans")
+============================================================================= */
+
+const SECTIONS = [
+  { id:"sg", title:"🇸🇬 Singapore", color:"#e74c3c", items:[
+    { headline:"Update: Maybank Singapore breach drained about S$227,000 from 138 accounts", summary:"Maybank said a cyberattack led to roughly S$227,000 (about US$175,000) in unauthorised transfers from 138 accounts, with around 1,160 customers affected; the bank cut the daily online transfer limit to S$50,000 and pledged to reimburse those hit. The Monetary Authority of Singapore said it is following up closely as officials tie a recent run of breaches to AI-enabled tools.", source:"SCMP", url:"https://www.scmp.com/news/asia/southeast-asia/article/3379480/maybank-singapore-breach-drains-us175000-138-accounts", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"Bus driver shot dead after ramming dozens of vehicles is repatriated to India", summary:"The body of a private bus driver who was shot dead by police on Dec 23 after he rammed about 45 vehicles along Singapore's expressways, injuring 21 people, was claimed by his family and set to be repatriated to India on Dec 28. Police said officers opened fire after he ignored repeated warnings to stop; investigations continue.", source:"Mothership", url:"https://mothership.sg/2026/12/bus-driver-shot-dead-in-spore-body-claimed-by-next-of-kin/", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"Singapore Airlines and Scoot to ban power banks above 100Wh from January 1", summary:"From Jan 1, 2027, Singapore Airlines and its budget arm Scoot will bar power banks with a capacity above 100 watt-hours from their flights, following updated IATA guidance aimed at reducing the risk of in-flight lithium-battery fires. Smaller power banks will still be allowed in the cabin under existing rules.", source:"Mothership", url:"https://mothership.sg/2026/12/power-banks-above-100wh-banned-sia-scoot-flights-2027/", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"Man allegedly flashes fake PayNow screenshots at a Hougang stall, returning in a wig", summary:"A man allegedly paid for food at a Hougang western-food stall using a doctored PayNow transfer screenshot, then came back a second time wearing a wig and did it again, the stall owner said. Police reports have been filed and investigations are ongoing.", source:"Mothership", url:"https://mothership.sg/2026/12/man-scam-western-food-wig/", date:"Dec 27", spectrum:null, bias:null }
+  ]},
+  { id:"india", title:"🇮🇳 India", color:"#e67e22", items:[
+    { headline:"India coverage is unavailable in today's edition", summary:"India's primary allowed outlets (The Hindu, The Indian Express, Hindustan Times, The Times of India, NDTV and The Economic Times) block this environment's crawler, and the reachable fallback tier (SCMP, Al Jazeera, CNN, Bloomberg, CNBC) surfaced no fresh, deep-linkable India-domestic story within the window over the holiday, despite repeated retries.", source:"The Brief", url:"", date:"Dec 29", spectrum:null, bias:null }
+  ]},
+  { id:"uk", title:"🇬🇧 UK News", color:"#3949ab", items:[
+    { headline:"UK News coverage is unavailable in today's edition", summary:"Both primary UK outlets (BBC and Sky News) block this environment's crawler, and the reachable fallback tier (The Guardian, CNN, Al Jazeera, Bloomberg, CNBC) carried no fresh, deep-linkable UK-domestic story within the window over the holiday, despite repeated retries.", source:"The Brief", url:"", date:"Dec 29", spectrum:null, bias:null }
+  ]},
+  { id:"geo", title:"🌍 Global / Geopolitics", color:"#2980b9", items:[
+    { headline:"US launches a 'precision strike' on Cuba; Havana cuts diplomatic ties", summary:"President Donald Trump said the US carried out a 'precision strike' on Cuba on Dec 28, with F-35A jets hitting a military facility and drone-and-missile sites around Havana's port; he called the island a 'direct threat' to the US homeland while conceding there was no evidence of an imminent attack. Cuba denied holding offensive weapons and said it was severing diplomatic relations with Washington, as UN chief Antonio Guterres called the strike a violation of international law.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba", date:"Dec 28", spectrum:null, bias:"Al Jazeera and legal experts foreground questions over the strike's legality and the admitted lack of evidence of an imminent threat, while US business coverage (CNBC) led instead with the fallout — a risk-off market session and an FAA ban on US flights through Cuban airspace." },
+    { headline:"Update: Trump refuses to sign the China AI-chip bill but will let it become law", summary:"Reversing an earlier pledge to sign it, Trump said on Dec 27 he would not sign Congress's bill restricting advanced-AI-chip sales to China — calling it 'misguided' and a risk of a 'large-scale trade war' — but would let it become law without his signature, likely on Jan 1. The measure, which bars sales of Nvidia's top Blackwell chips to China, passed the Senate unanimously and the House 331-0; Beijing has threatened countermeasures.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"Update: Russia steps up strikes on Ukraine as Putin calls a missile over Finland an accident", summary:"Russian strikes killed at least eight people across Ukraine on Dec 28, four of them in the Kharkiv region, and Moscow said its air defences downed 198 Ukrainian drones overnight. President Volodymyr Zelenskyy warned of a looming large-scale barrage of up to 70 missiles, while President Vladimir Putin told Finland's leader that a Russian cruise missile that crossed into Finland — shot down by Finnish jets and identified as a Kh-101 — was an accident.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"DR Congo's Ebola outbreak passes 14,000 cases and more than 7,000 deaths", summary:"The Democratic Republic of the Congo's health ministry said confirmed Ebola cases had reached 14,001 since the outbreak was declared in May, with 7,066 deaths, as the rare Bundibugyo strain — for which there is no approved vaccine — spreads through Ituri and North Kivu provinces. A case-fatality rate above 50% and repeated attacks on health facilities amid regional fighting have hampered the response.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/27/ebola-cases-soar-to-14000-in-dr-congo", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"A rally against Israel's new government turns violent in Tel Aviv", summary:"Clashes erupted in Tel Aviv after Benjamin Netanyahu led thousands in a rally against Israel's new government; police said 37 officers were injured and more than 100 people arrested. Minister Gadi Eisenkot vowed a 'firm hand' against the violence.", source:"Al Jazeera", url:"https://www.aljazeera.com/news/2026/12/26/netanyahu-rallies-thousands-against-israels-new-government-in-tel-aviv", date:"Dec 26", spectrum:null, bias:null }
+  ]},
+  { id:"tech", title:"💻 Tech & AI", color:"#27ae60", items:[
+    { headline:"Google adds guardrails to stop its Gemini models from weakening cryptography", summary:"Google said it is adding safeguards to prevent its latest Gemini AI models from being used to 'break widely used cryptographic schemes', after the capability was flagged as a risk; the company said the limits should affect only a narrow set of requests.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/", date:"Dec 27", spectrum:null, bias:null },
+    { headline:"TechCrunch calls 2026 the year of AI 'pace-quitting'", summary:"In a year-end piece, TechCrunch argued that 2026 was the year 'pace-quitting' — employees quietly dialling back their effort rather than resigning — spread as companies pushed AI-driven productivity targets.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/", date:"Dec 25", spectrum:null, bias:null },
+    { headline:"Mistral releases two open-weight models to challenge China's open-source AI lead", summary:"France's Mistral launched two open-weight models, Mistral Nano and Mistral Flash 5, positioning them against the open models from Chinese labs that have gained ground this year.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/", date:"Dec 17", spectrum:null, bias:null },
+    { headline:"TechCrunch spotlights 20 standout security and governance startups from Disrupt", summary:"TechCrunch highlighted 20 of the strongest cybersecurity, government, legal and regulatory startups from its Disrupt Startup Battlefield, among them Cerberus, an AI penetration-testing tool, and DetectifAI, which builds models to flag synthetic speech in calls and recordings.", source:"TechCrunch", url:"https://techcrunch.com/2026/12/28/the-20-top-cybersecurity-government-legal-and-regulatory-startups-from-disrupt-startup-battlefield/", date:"Dec 28", spectrum:null, bias:null }
+  ]},
+  { id:"biz", title:"📈 Business & Markets", color:"#8e44ad", items:[
+    { headline:"Wall Street slips to start the final week as the Cuba strike and chip curbs weigh", summary:"US stocks fell in a holiday-shortened Monday session after the US strike on Cuba and worries over new China chip curbs: the S&P 500 eased 0.16% to 7,418.97, the Nasdaq Composite lost 0.38% to 25,090.63 and the Dow slipped 0.11% to 50,481.92, according to CNBC.", source:"CNBC", url:"https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"Oil prices slip, shrugging off the US strike on Cuba", summary:"Crude edged lower on Dec 28 after an initial spike, with Brent down about 0.7% to $90.15 a barrel and WTI off 1.3% to $79.89, as analysts noted Cuba is not a major oil producer and the attack was unlikely to disrupt supply.", source:"CNBC", url:"https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"Soybeans, corn and wheat tumble on fears of Chinese retaliation over US chip curbs", summary:"Grain futures fell sharply on Dec 28 — wheat touched its lowest intraday level since February — on concern that Beijing could hit US farm imports in response to Washington's new AI-chip restrictions, a move Bloomberg also tied to risk-off trade after the Cuba strike.", source:"Bloomberg", url:"https://www.bloomberg.com/news/articles/2026-12-28/soybeans-grains-tumble-as-us-chip-curbs-risk-china-retaliation", date:"Dec 28", spectrum:null, bias:null },
+    { headline:"China completes probes into alleged US trade barriers but withholds the findings", summary:"China said on Dec 27 it had finished investigations into what it calls US trade and investment barriers but held back the results, a step read as keeping leverage in reserve as tensions over chip export controls escalate.", source:"CNBC", url:"https://www.cnbc.com/2026/12/27/china-completes-us-trade-barrier-probes-holds-back-findings.html", date:"Dec 27", spectrum:null, bias:null }
+  ]},
+  { id:"sports", title:"🎾🏏🏎️ Sports", color:"#c0392b", items:[
+    { headline:"🏎️ Max Verstappen to race the 2027 Daytona 24 Hours in a Mercedes", summary:"Formula 1 champion Max Verstappen will contest the Daytona 24 Hours on Jan 28-31, 2027 in the GTD Pro class, driving a Mercedes-AMG GT3 for his own GT3 team alongside Dani Juncadella and Jules Gounon. The endurance outing comes during the F1 off-season.", source:"Formula1.com", url:"https://www.formula1.com/en/latest/article/verstappen-to-race-at-daytona-24-hours-in-2027-aboard-mercedes-gt3.1wEpAl0aqQJ6J6d1y31a7e", date:"Dec", spectrum:null, bias:null },
+    { headline:"🏎️ Formula 1 sets its 2027 pre-season test for Bahrain in late February", summary:"Formula 1's 2027 pre-season testing will run at the Bahrain International Circuit from Feb 24-27, giving teams just four days of running before the new campaign begins, Autosport reported.", source:"Autosport", url:"https://www.autosport.com/f1/news/f1-2027-pre-season-testing-all-dates-details-and-key-information/10883782/", date:"Dec", spectrum:null, bias:null },
+    { headline:"🎾 Jack Draper withdraws from the 2027 Australian Open", summary:"Britain's Jack Draper will skip the 2027 Australian Open because of injury, ESPN reported, extending to five the number of Grand Slam tournaments he has missed in a row.", source:"ESPN", url:"https://www.espn.com/tennis/story/_/id/50874497/jack-draper-australian-open-injury-grand-slam", date:"Dec 24", spectrum:null, bias:null },
+    { headline:"🎾 Madison Keys to sit out the 2027 Australian Open", summary:"Madison Keys will miss the 2027 Australian Open as she takes a break from the tour, saying she hopes to be back on court soon.", source:"WTA", url:"https://www.wtatennis.com/news/4621266/madison-keys-to-miss-australian-open-says-shell-be-back-on-court-soon", date:"Dec", spectrum:null, bias:null }
+  ]},
+  { id:"misc", title:"🔬 Other Miscellaneous News", color:"#1abc9c", items:[
+    { headline:"A solar-powered eye implant restores some sight to people with vision loss", summary:"Scientific American reports that PRIMA, a tiny light-sensitive chip implanted under the retina and paired with camera glasses, restored a degree of central vision in people with advanced dry age-related macular degeneration; in a 2025 trial of 38 patients, about 81% saw meaningful gains in visual acuity, though the restored vision is black-and-white and reading is slow. The device is approved in Europe and could reach the US.", source:"Scientific American", url:"https://www.scientificamerican.com/article/a-tiny-solar-panel-in-the-eye-can-restore-sight-after-vision-loss/", date:"Dec", spectrum:null, bias:null },
+    { headline:"Two new tuberculosis vaccines raise hope after a decades-long search", summary:"Scientific American reports that two late-stage vaccine candidates are offering fresh hope against tuberculosis, among the world's deadliest infectious diseases; the leading shot, M72/AS01E, is in a phase-3 trial of roughly 20,000 people across five countries in Africa and Asia, with results expected by 2028.", source:"Scientific American", url:"https://www.scientificamerican.com/article/scientists-have-chased-a-better-tuberculosis-vaccine-for-decades-two-new-shots-offer-promise/", date:"Dec", spectrum:null, bias:null },
+    { headline:"An old TB vaccine is being tested against diabetes, cancer and Alzheimer's", summary:"Scientific American reports that researchers are investigating whether BCG — the century-old tuberculosis vaccine — can be repurposed to help stave off conditions from type 1 diabetes to cancer and Alzheimer's, drawing on its broad, off-target effects on the immune system.", source:"Scientific American", url:"https://www.scientificamerican.com/article/an-old-tb-vaccine-might-help-stave-off-diabetes-cancer-alzheimers-and-more/", date:"Dec", spectrum:null, bias:null },
+    { headline:"AI is reshaping how drugs are designed for the body's biggest receptor family", summary:"A Nature review describes how drug discovery for G protein-coupled receptors — the largest family of membrane proteins and the target of roughly a third of approved medicines — is shifting from traditional screening toward AI-guided molecular design.", source:"Nature", url:"https://www.nature.com/articles/s44386-026-00101-1", date:"Dec 23", spectrum:null, bias:null }
+  ]},
+  { id:"fun", title:"✦ Fun Fact", color:"#27ae60", custom:"fun" },
+  { id:"puzzle", title:"🧩 Puzzle", color:"#e67e22", custom:"puzzle" },
+  { id:"wpuzzle", title:"🔤 Word Puzzles", color:"#16a085", custom:"wpuzzle" },
+];
+
+const FUN_FACT = {
+  text: "The quietest place on Earth is an anechoic chamber — a room lined with sound-absorbing foam wedges that soak up almost every echo. The record holder, at Orfield Laboratories in Minneapolis, has been measured at about &minus;24.9 decibels, far below the 0-decibel threshold of human hearing. It is so silent that visitors can hear their own heartbeat, blood flowing and joints creaking, and the disorientation makes it hard for most people to stay inside for long.",
+  tag: "Category · Physics &amp; Acoustics"
+};
+
+const PUZZLE = {
+  type: "Visual",
+  title: "Straight Through",
+  how: "Picture the three drill-lines passing through the cube's core as three straight rows of little cubes — and remember they all meet at the very centre.",
+  question: "A large cube is built from 27 identical small cubes, stacked 3 &times; 3 &times; 3.\n\nYou drill one straight, pencil-thin hole through the exact centre of each face, straight out through the opposite face. Because opposite faces line up, that is three holes in all — one running left-to-right, one front-to-back, and one top-to-bottom, each passing through the middle of the cube.\n\nWhen you take the big cube apart again, how many of the 27 small cubes have NO hole drilled through them at all?",
+  answer: "20 small cubes are untouched.\n\nEach hole runs straight down the middle row along one direction, so it passes through exactly 3 small cubes. Three holes would be 3 &times; 3 = 9 cubes — but all three lines cross at the single centre cube, which gets counted three times.\n\nDrilled cubes = 9 &minus; 2 (the double-counts of the centre) = 7:\n• the 1 centre cube,\n• plus 2 more along each of the 3 directions (2 &times; 3 = 6).\n\nSo 7 cubes are pierced and 27 &minus; 7 = 20 are completely untouched."
+};
+
+const WORD_PUZZLE = {
+  type: "Spelling Bee",
+  title: "Branching Out",
+  how: "Build words of four or more letters using only the seven letters shown; every word must include the centre letter A, and letters may be reused. One word uses all seven — that's the pangram.",
+  question: "Centre letter:  A\nOuter letters:  D  E  L  N  R  T\n\nRules: 4+ letters, every word must contain A, letters may repeat, no proper nouns.\n\nGoals:\n• Find the 7-letter pangram that uses all of A, D, E, L, N, R, T.\n• Then find as many other valid words as you can — 15+ is excellent.",
+  answer: "Pangram:  ANTLERED  (uses A, D, E, L, N, R, T)\n\nA sample of other valid words (all contain A and use only the seven letters):\nDART · DATE · DEAL · DEAN · LAND · LANE · LATE · LEAD · LEAN · LEARN · RATE · READ · REAL · ALERT · ALTER · ANTLER · DENTAL · RENTAL · LANTERN · RELATED · TALENTED\n\n(Many more are possible — e.g. TEAL, TALE, LARD, TREAD, RATTLE.)"
+};
+
+/* =============================================================================
+   RENDER — DO NOT MODIFY anything below this line. The routine touches only the
+   data above.
+============================================================================= */
+
+function renderFun(){
+  return '<div class="sec-title">✦ Fun Fact of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#27ae60,transparent)"></div>'+
+    '<div class="fun-box"><div class="fun-text">'+FUN_FACT.text+'</div><div class="fun-tag">'+FUN_FACT.tag+'</div></div>';
+}
+function renderPuzzle(){
+  let h='<div class="sec-title">🧩 Daily Puzzle</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#e67e22,transparent)"></div>';
+  h+='<div class="puzzle-box"><span class="ptype">'+PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this)">Show Answer</button>';
+  h+='<div class="answer" id="ans"><span class="alabel">Answer</span>'+PUZZLE.answer+'</div></div>';
+  return h;
+}
+function renderWordPuzzle(){
+  let h='<div class="sec-title">🔤 Word Puzzle of the Day</div><div class="rule" style="margin-bottom:18px;background:linear-gradient(90deg,#16a085,transparent)"></div>';
+  h+='<div class="wpuzzle-box"><span class="wptype">'+WORD_PUZZLE.type+'</span>';
+  h+='<div class="puzzle-title">'+WORD_PUZZLE.title+'</div>';
+  h+='<div class="puzzle-how">How to approach: '+WORD_PUZZLE.how+'</div>';
+  h+='<div class="puzzle-q">'+WORD_PUZZLE.question+'</div>';
+  h+='<button class="btn" onclick="toggleAns(this,\'wpans\')">Show Answer</button>';
+  h+='<div class="answer" id="wpans"><span class="alabel">Answer</span>'+WORD_PUZZLE.answer+'</div></div>';
+  return h;
+}
+function toggleAns(btn,ansId){var a=document.getElementById(ansId||'ans');a.classList.toggle('show');btn.textContent=a.classList.contains('show')?'Hide Answer':'Show Answer';}
+
+function render(){
+  const tabs=document.getElementById('tabs');const content=document.getElementById('content');
+  SECTIONS.forEach((sec,idx)=>{
+    const b=document.createElement('button');b.className='tab'+(idx===0?' active':'');b.textContent=sec.title;
+    if(idx===0){b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';}
+    b.onclick=()=>{
+      document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='transparent';t.style.borderColor='#2a2a35';t.style.color='#888';});
+      b.classList.add('active');b.style.background=sec.color;b.style.borderColor=sec.color;b.style.color='#0a0a0f';
+      document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+      document.getElementById('sec-'+sec.id).classList.add('active');
+    };
+    tabs.appendChild(b);
+    const div=document.createElement('div');div.className='sec'+(idx===0?' active':'');div.id='sec-'+sec.id;
+    if(sec.custom==="fun"){div.innerHTML=renderFun();}
+    else if(sec.custom==="puzzle"){div.innerHTML=renderPuzzle();}
+    else if(sec.custom==="wpuzzle"){div.innerHTML=renderWordPuzzle();}
+    else{
+      let html='<div class="sec-title">'+sec.title+'</div><div class="rule" style="margin-bottom:8px;background:linear-gradient(90deg,'+sec.color+',transparent)"></div>';
+      sec.items.forEach(it=>{
+        html+='<div class="item"><div class="headline">'+it.headline+'</div><div class="summary">'+it.summary+'</div>';
+        if(it.source){
+          var link=it.url?('<a href="'+it.url+'" target="_blank" rel="noopener">'+it.source+'<span class="arrow">↗</span></a>'):('<b style="color:#c9a84c">'+it.source+'</b>');
+          html+='<div class="source">— '+link+' · '+it.date+'</div>';
+        }
+        if(it.spectrum)html+='<div class="spectrum"><div class="spec-cell spec-left"><span class="spec-label">◄ Left</span><div class="txt">'+it.spectrum.left+'</div></div><div class="spec-cell spec-center"><span class="spec-label">● Center</span><div class="txt">'+it.spectrum.center+'</div></div><div class="spec-cell spec-right"><span class="spec-label">Right ►</span><div class="txt">'+it.spectrum.right+'</div></div></div>';
+        if(it.bias)html+='<div class="bias-note"><b>◈ Bias Check</b>'+it.bias+'</div>';
+        html+='</div>';
+      });
+      div.innerHTML=html;
+    }
+    content.appendChild(div);
+  });
+}
+render();
+</script>
+</body>
+</html>

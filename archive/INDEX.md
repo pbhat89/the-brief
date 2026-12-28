@@ -5632,3 +5632,30 @@ is empty until the first run.
 2026-12-28	F1's 2027 grid all but set as the driver market nears its close	deabf979	formula 1,2027 grid,verstappen,haas,camara
 2026-12-28	Brisbane International unveils a strong field to open the 2027 season	a287d6cd	brisbane international,tennis,sabalenka,rybakina
 2026-12-28	Other Miscellaneous News is unavailable in today's edition	e4031640	science,placeholder
+2026-12-29	Update: Maybank Singapore breach drained about S$227,000 from 138 accounts	8809e295	singapore,maybank,cyberattack,data breach
+2026-12-29	Bus driver shot dead after ramming dozens of vehicles is repatriated to India	05a20da7	singapore,bus driver,police shooting,expressway
+2026-12-29	Singapore Airlines and Scoot to ban power banks above 100Wh from January 1	d62c858b	singapore airlines,scoot,power bank ban,iata
+2026-12-29	Man allegedly flashes fake PayNow screenshots at a Hougang stall, returning in a wig	36235d9a	singapore,hougang,paynow scam,wig
+2026-12-29	India coverage is unavailable in today's edition	e3cdb7aa	india,coverage unavailable
+2026-12-29	UK News coverage is unavailable in today's edition	f7db8aaf	united kingdom,coverage unavailable
+2026-12-29	US launches a 'precision strike' on Cuba; Havana cuts diplomatic ties	c8698c8c	united states,cuba,trump,precision strike
+2026-12-29	Update: Trump refuses to sign the China AI-chip bill but will let it become law	4bddbe8a	trump,china,ai chips,export controls
+2026-12-29	Update: Russia steps up strikes on Ukraine as Putin calls a missile over Finland an accident	4fcb861a	russia,ukraine,finland,putin
+2026-12-29	DR Congo's Ebola outbreak passes 14,000 cases and more than 7,000 deaths	427195e8	dr congo,ebola,outbreak,bundibugyo
+2026-12-29	A rally against Israel's new government turns violent in Tel Aviv	711709ca	israel,netanyahu,tel aviv,protest
+2026-12-29	Google adds guardrails to stop its Gemini models from weakening cryptography	86f2923b	google,gemini,cryptography,ai safety
+2026-12-29	TechCrunch calls 2026 the year of AI 'pace-quitting'	e17b6b2e	ai,pace-quitting,workplace,2026
+2026-12-29	Mistral releases two open-weight models to challenge China's open-source AI lead	5ad5018e	mistral,open-weight models,china,ai
+2026-12-29	TechCrunch spotlights 20 standout security and governance startups from Disrupt	f4769547	techcrunch,disrupt,startups,cybersecurity
+2026-12-29	Wall Street slips to start the final week as the Cuba strike and chip curbs weigh	4ca3f035	s&p 500,wall street,cuba,chip curbs
+2026-12-29	Oil prices slip, shrugging off the US strike on Cuba	ff963694	oil,brent,wti,cuba
+2026-12-29	Soybeans, corn and wheat tumble on fears of Chinese retaliation over US chip curbs	d3b91f84	soybeans,grains,china,chip curbs
+2026-12-29	China completes probes into alleged US trade barriers but withholds the findings	8db631db	china,us trade barriers,investigation
+2026-12-29	Max Verstappen to race the 2027 Daytona 24 Hours in a Mercedes	c5d3fa52	max verstappen,daytona 24 hours,mercedes,f1
+2026-12-29	Formula 1 sets its 2027 pre-season test for Bahrain in late February	bffe3783	formula 1,pre-season testing,bahrain,2027
+2026-12-29	Jack Draper withdraws from the 2027 Australian Open	6e1f0be4	jack draper,australian open,tennis,withdrawal
+2026-12-29	Madison Keys to sit out the 2027 Australian Open	27084db5	madison keys,australian open,tennis,withdrawal
+2026-12-29	A solar-powered eye implant restores some sight to people with vision loss	435992ca	prima,eye implant,retina,vision
+2026-12-29	Two new tuberculosis vaccines raise hope after a decades-long search	69adfd54	tuberculosis,vaccine,m72 as01e,trial
+2026-12-29	An old TB vaccine is being tested against diabetes, cancer and Alzheimer's	e5f15080	bcg vaccine,diabetes,cancer,alzheimers
+2026-12-29	AI is reshaping how drugs are designed for the body's biggest receptor family	0d0cf0cd	gpcr,drug discovery,ai,receptors
