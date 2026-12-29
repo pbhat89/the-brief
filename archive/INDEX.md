@@ -5659,3 +5659,31 @@ is empty until the first run.
 2026-12-29	Two new tuberculosis vaccines raise hope after a decades-long search	69adfd54	tuberculosis,vaccine,m72 as01e,trial
 2026-12-29	An old TB vaccine is being tested against diabetes, cancer and Alzheimer's	e5f15080	bcg vaccine,diabetes,cancer,alzheimers
 2026-12-29	AI is reshaping how drugs are designed for the body's biggest receptor family	0d0cf0cd	gpcr,drug discovery,ai,receptors
+2026-12-30	Singapore in for a cooler, wetter end to 2026 and start to January	c01cc121	singapore,weather,monsoon,cooling
+2026-12-30	Two women charged in Singapore over separate false rape reports	2b48a54e	singapore,false rape reports,police,charged
+2026-12-30	Man to be charged after allegedly shoving an elderly man to the ground at Roxy Square	e904bbb7	singapore,roxy square,assault,charge
+2026-12-30	Malaysia immigration outage snarls Singapore land checkpoints over the holiday weekend	1e173948	singapore,malaysia,immigration outage,land checkpoints
+2026-12-30	India's factory output growth slumps to a one-year low of 2.8% in November	b8666aef	india,industrial production,manufacturing,slowdown
+2026-12-30	India's aviation sector reels as SpiceJet keeps scheduled flights grounded	7c258943	india,spicejet,indigo,aviation
+2026-12-30	India drafts age-based limits on children's social media and AI use	0ac27b2f	india,ncpcr,children,social media
+2026-12-30	UK News coverage is unavailable in today's edition	f7db8aaf	united kingdom,coverage unavailable
+2026-12-30	Update: UN Security Council holds an emergency meeting on the US strike against Cuba	e0e9a720	cuba,united states,un security council,trump
+2026-12-30	Update: Russia and Ukraine plan a 700-for-700 prisoner swap as fresh strikes kill seven	2813f90f	russia,ukraine,prisoner swap,zaporizhzhia
+2026-12-30	Storms flood Gaza's displacement camps, putting 230,000 families at risk	30252171	gaza,storm,flooding,displacement
+2026-12-30	Gaza's health ministry says the war's death toll has passed 75,000	e11bc93b	gaza,death toll,hospitals,israel
+2026-12-30	Nvidia's startup empire: a look at its biggest AI bets since 2023	84ac0644	nvidia,startups,openai,ai investment
+2026-12-30	TechCrunch: AI will get cheaper to use but pricier to build in 2027	761b295a	ai,compute costs,gpu,2027
+2026-12-30	A SpaceX windfall has early backer Future Ventures raising again	b3f28c1c	spacex,future ventures,venture capital,fund
+2026-12-30	Five lessons for AI founders when a big lab ships your product	7b6e88d5	openai,ai startups,competition,founders
+2026-12-30	Wall Street slips on the final Tuesday of 2026 as bond yields climb	84d88c15	s&p 500,wall street,treasury yields,year-end
+2026-12-30	Markets largely shrug off the US strike on Cuba as safe havens slip	7e53ba5e	cuba,markets,gold,safe havens
+2026-12-30	Oil holds steady as Hormuz tanker attacks offset easing tensions	046da760	oil,brent,wti,strait of hormuz
+2026-12-30	Eight charts that defined global markets in 2026	595c7696	global markets,2026,year in review
+2026-12-30	🏏 Update: New Zealand eye a famous win as the MCG Test heads to its final day	2ee96f59	australia,new zealand,mcg test,cricket
+2026-12-30	🏏 South Africa beat England by 191 runs at Centurion to level the series	be6d4588	south africa,england,centurion test,cricket
+2026-12-30	🏎️ Verstappen named early favourite for the 2027 Formula 1 title	9bd51a8d	max verstappen,kimi antonelli,f1,2027 title
+2026-12-30	🎾 Alcaraz falls to Musetti at the Six Kings Slam as the Australian Open looms	7ff77641	carlos alcaraz,lorenzo musetti,six kings slam,tennis
+2026-12-30	Webb telescope spots a galaxy that may hold the universe's first stars	6b1d919b	james webb telescope,hebe,population iii,first stars
+2026-12-30	Hubble catches a star stripping the atmosphere from its own planet	096efd1e	hubble telescope,exoplanet,atmosphere,host star
+2026-12-30	Scientists build a cell from non-living parts in a step toward synthetic life	bcac1bd7	spudcell,synthetic cell,artificial life,kate adamala
+2026-12-30	A deep-sea geothermal plant briefly produced more power than it used	d68cd191	deep-sea geothermal,endurance energy,adelie,renewable energy
