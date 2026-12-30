@@ -5687,3 +5687,25 @@ is empty until the first run.
 2026-12-30	Hubble catches a star stripping the atmosphere from its own planet	096efd1e	hubble telescope,exoplanet,atmosphere,host star
 2026-12-30	Scientists build a cell from non-living parts in a step toward synthetic life	bcac1bd7	spudcell,synthetic cell,artificial life,kate adamala
 2026-12-30	A deep-sea geothermal plant briefly produced more power than it used	d68cd191	deep-sea geothermal,endurance energy,adelie,renewable energy
+2026-12-31	Body of a missing 21-year-old Malaysian man found in waters off Pulau Tekong	168de1fe	singapore,pulau tekong,malaysian man,body found
+2026-12-31	Woman, 78, dies after falling from a block in Bishan	1ea8bd0d	singapore,bishan,fall,death
+2026-12-31	Action for AIDS Singapore hit by ransom demand over HIV-test client data	6dde2bd5	singapore,action for aids,ransom,hiv data
+2026-12-31	False ceiling collapses at a Golden Village cinema in Suntec City, injuring three	e88ba8c5	singapore,suntec city,golden village,ceiling collapse
+2026-12-31	Avalanche kills four soldiers in Indian-administered Kashmir as snow toll reaches 13	e6075298	india,kashmir,avalanche,soldiers
+2026-12-31	India's rupee slides to a 10th straight loss, its worst run since 2001	d16c027d	india,rupee,dollar,rbi
+2026-12-31	Succession battles grip some of India's wealthiest business families	d91ed526	india,business families,succession,courts
+2026-12-31	UK News coverage is unavailable in today's edition	f7db8aaf	united kingdom,coverage unavailable
+2026-12-31	Sudan declares neighbouring Ethiopia an 'aggressor state' as thousands flee border fighting	71ae4cf0	sudan,ethiopia,gallabat,border fighting
+2026-12-31	Update: Russia and Ukraine exchange 350 prisoners each as a Kursk strike kills 10	0a6f1d39	russia,ukraine,prisoner swap,kursk
+2026-12-31	Explosion that collapsed a Leverkusen apartment block, killing eight, is suspected to be deliberate	5da03470	germany,leverkusen,explosion,building collapse
+2026-12-31	Update: US and Cuba give conflicting accounts of talks after the strike on Havana	b41b31b1	cuba,united states,rubio,trump
+2026-12-31	Oracle to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom chips	1c975083	oracle,broadcom,openai,ai chips
+2026-12-31	TechCrunch revisits its biggest scoops of a turbulent year in tech	af8e25c8	techcrunch,2026 scoops,ai,year in review
+2026-12-31	Update: Wall Street falls a third straight day as Fed minutes point to more 2027 hikes	582bf580	wall street,s&p 500,federal reserve,year-end
+2026-12-31	Fed minutes show some officials weighed a larger rate increase	04ea23e0	federal reserve,fomc minutes,interest rates,treasury yields
+2026-12-31	🏏 Update: Rain forces a draw at the MCG as New Zealand stay 1-0 up on Australia	d8230893	australia,new zealand,mcg test,cricket
+2026-12-31	🏎️ Verstappen voted Formula 1 Driver of the Year by team bosses for a sixth straight season	13932fe2	max verstappen,driver of the year,formula 1,team principals
+2026-12-31	NASA rolls its Artemis III Moon rocket to the launch pad for a fuelling test	db1871b9	nasa,artemis iii,sls rocket,launch pad 39b
+2026-12-31	Europe's Gaia mission unveils its largest map yet, charting about two billion stars	812ab098	esa,gaia,star map,black holes
+2026-12-31	Astronomers confirm the tightest known pair of supermassive black holes	22e9e2a8	nasa,chandra,supermassive black holes,galaxy
+2026-12-31	NASA's Roman Space Telescope reaches its deep-space orbit ahead of a science start	9a19cf8a	nasa,roman space telescope,l2 orbit,astronomy
