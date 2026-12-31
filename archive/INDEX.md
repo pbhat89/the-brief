@@ -5709,3 +5709,31 @@ is empty until the first run.
 2026-12-31	Europe's Gaia mission unveils its largest map yet, charting about two billion stars	812ab098	esa,gaia,star map,black holes
 2026-12-31	Astronomers confirm the tightest known pair of supermassive black holes	22e9e2a8	nasa,chandra,supermassive black holes,galaxy
 2026-12-31	NASA's Roman Space Telescope reaches its deep-space orbit ahead of a science start	9a19cf8a	nasa,roman space telescope,l2 orbit,astronomy
+2027-01-01	PM Wong's New Year message pledges better jobs as cost of living and cyber risks bite	4f208eae	Lawrence Wong,Singapore,New Year message,ASEAN
+2027-01-01	Household electricity tariff to rise 7.3% for the first quarter of 2027	55167254	SP Group,Singapore,electricity tariff
+2027-01-01	Wealth platform Endowus hit by data breach through a third-party vendor	38dfa808	Endowus,Singapore,data breach
+2027-01-01	MAS puts financial sector on heightened alert after a wave of data breaches	54410f28	MAS,Singapore,financial sector,data breaches
+2027-01-01	Two motorcyclists killed in separate accidents at the PIE and Woodlands Checkpoint	39542dfb	Singapore,motorcyclists,PIE,Woodlands Checkpoint
+2027-01-01	Update: Avalanche in Kashmir's Gurez valley kills at least 65	59baa890	Kashmir,Gurez,avalanche,India
+2027-01-01	Seven killed in ambush as ethnic violence flares again in Manipur	d73a5415	Manipur,India,ethnic violence,Kamjong
+2027-01-01	Sheikh Hasina's bid to return to Bangladesh fails, straining Delhi-Dhaka ties	c9921977	Sheikh Hasina,India,Bangladesh
+2027-01-01	Update: SpiceJet extends flight suspensions to Jan 21 as finances worsen	89e3112f	SpiceJet,India,aviation
+2027-01-01	Update: Russia and Ukraine swap 700 prisoners as a 48-hour New Year truce takes hold	8d6df180	Russia,Ukraine,ceasefire,prisoner swap
+2027-01-01	Trump weighs new strikes on Iran as Hormuz attacks make December the deadliest month	7efd65a4	Trump,Iran,Strait of Hormuz,United States
+2027-01-01	Update: Al Jazeera cameraman killed in Sudan drone strike as border war with Ethiopia widens	ea7e3747	Sudan,Ethiopia,RSF,Gadarif
+2027-01-01	Storms flood Gaza displacement sites as the UN says aid curbs persist	b2f82848	Gaza,Israel,United Nations,flooding
+2027-01-01	US arrests Venezuelan businessman with alleged ties to Maduro	a03fa12b	Venezuela,Maduro,United States,El Hage
+2027-01-01	Nearly 190 startups became unicorns in 2026, heavily weighted toward AI	8adeaa4d	unicorns,startups,AI,2026
+2027-01-01	The 'AI graveyard': the 2026 projects and startups that shut down	e08f6402	AI,startups,shutdowns,OpenAI
+2027-01-01	Trump warns new US chip-export controls could risk conflict as the bill heads into law	9d4377d8	Trump,chip export controls,Nvidia,China
+2027-01-01	US stocks head into 2027 with the S&P 500 up about 6% for a turbulent 2026	82ca5ab1	S&P 500,Nasdaq,Wall Street,2026
+2027-01-01	Oil posts its biggest annual gain in five years as Trump weighs Iran strikes	5c6f5890	Brent crude,oil,Iran,Hormuz
+2027-01-01	The dollar heads for its best year since 2015 as AI worries cloud 2027	f4c80e29	US dollar,Federal Reserve,currencies,2027
+2027-01-01	Gold heads for its worst year since 2013	a3a3bc1d	gold,commodities,2026
+2027-01-01	Bitcoin heads for a 42% drop, its worst year since 2022	5d1ec673	bitcoin,crypto,2026
+2027-01-01	🏎️ F1's 2027 grid is complete, with Haas the only team changing its line-up	65749855	Formula 1,2027 grid,Haas,Bearman
+2027-01-01	🏎️ F1 ratifies 2027 rule changes: more engine power, shorter races, longer testing	fde344b8	Formula 1,FIA,2027 regulations
+2027-01-01	🏎️ F1 unveils a 24-race 2027 calendar with 10 sprints and Portugal's return	e5fbe558	Formula 1,2027 calendar,sprints
+2027-01-01	Climate change played a role in 19 of 24 extreme weather events studied in 2026	51574c01	climate change,World Weather Attribution,extreme weather
+2027-01-01	Webb telescope captures the young star cluster NGC 602 in a neighbouring galaxy	9aa1b4e9	James Webb Space Telescope,NGC 602,NASA,star cluster
+2027-01-01	Hera's first close-ups reveal a stadium-sized crater on asteroid Dimorphos	f28a07f9	Hera,Dimorphos,DART,ESA
