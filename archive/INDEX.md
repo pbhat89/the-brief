@@ -5737,3 +5737,29 @@ is empty until the first run.
 2027-01-01	Climate change played a role in 19 of 24 extreme weather events studied in 2026	51574c01	climate change,World Weather Attribution,extreme weather
 2027-01-01	Webb telescope captures the young star cluster NGC 602 in a neighbouring galaxy	9aa1b4e9	James Webb Space Telescope,NGC 602,NASA,star cluster
 2027-01-01	Hera's first close-ups reveal a stadium-sized crater on asteroid Dimorphos	f28a07f9	Hera,Dimorphos,DART,ESA
+2027-01-02	Singapore charges data-centre firm Megaspeed over alleged transfer of Nvidia-chip servers	3ff12208	singapore,megaspeed,nvidia,data centre,charges
+2027-01-02	Singapore tightens its demerit-point rules as road deaths hit a 10-year high	9bb0348a	singapore,traffic police,demerit points,road deaths
+2027-01-02	Woman jailed five months for biting an auxiliary police officer in Singapore	c3e87d1a	singapore,auxiliary police,court,sentencing
+2027-01-02	Man reportedly injured in a New Year's Eve group assault at Sentosa	72ccc888	singapore,sentosa,assault,police
+2027-01-02	Update: Kashmir avalanche toll rises to about 72 as anger grows over a four-day alert delay	c3b23fa0	kashmir,gurez,avalanche,india
+2027-01-02	India's central bank chief says the economy can absorb December's steep rate hike	5a8b86d8	rbi,sanjay malhotra,india,interest rates
+2027-01-02	The Indian rupee closes 2026 with its longest losing streak in 25 years	c8de062f	rupee,india,nifty,currency
+2027-01-02	UK News coverage is unavailable in today's edition	f7db8aaf	united kingdom,coverage unavailable
+2027-01-02	Update: Russia-Ukraine New Year truce largely holds despite deadly strikes and a 700-prisoner swap	58b2068a	russia,ukraine,ceasefire,prisoner swap
+2027-01-02	Update: Trump says no imminent strike on Iran as Tehran declares it is 'ready for war'	10001c4d	trump,iran,araghchi,united states
+2027-01-02	Venezuela's Machado calls for nationwide protests to demand elections	8287f49d	venezuela,maria corina machado,maduro,elections
+2027-01-02	More tankers burn in the Strait of Hormuz as Iran's shipping campaign intensifies	85494080	iran,strait of hormuz,tankers,oil
+2027-01-02	New York's RAISE Act takes effect, putting frontier AI labs under new safety rules	b6cea928	new york,raise act,ai regulation,openai
+2027-01-02	SPACs make a comeback as robot makers rush to go public	6dce48ff	spac,robotics,agility,ipo
+2027-01-02	US aviation regulator takes a stake option in an AI air-traffic startup	218b9736	faa,air space intelligence,ai,warrant
+2027-01-02	Treasury yields jump and oil spikes to close 2026 on fresh Iran-strike fears	e40117a2	treasury yields,oil,iran,markets
+2027-01-02	A strong El Nino is set to raise global shipping costs and food prices in 2027	2ea2b6a5	el nino,shipping,food prices,2027
+2027-01-02	China ends 2026 as Asia's worst-performing major market	d6fd450f	china,csi 300,hang seng,markets
+2027-01-02	Crypto thefts hit a record in 2026 even as bitcoin steadied near year-end	bf9d3953	crypto,bitcoin,hacks,2026
+2027-01-02	🎾 Croatia edge Kazakhstan as the United Cup gets under way	6f2745b1	united cup,croatia,prizmic,tennis
+2027-01-02	🏏 England and South Africa meet in a Cape Town decider with the series level	e75577ec	england,south africa,cape town test,cricket
+2027-01-02	🏏 New Zealand head to Sydney 1-0 up seeking a first series win in Australia	1f35b7c9	new zealand,australia,sydney test,cricket
+2027-01-02	🏎️ Ferrari start 2027 still searching for a team principal	2f83d3ea	ferrari,vasseur,vigna,formula 1
+2027-01-02	Webb's infrared view reveals Uranus's faint rings and moons	b966b9cf	webb telescope,uranus,rings,nasa
+2027-01-02	Teeth from southern China point to Denisovans and an unresolved human lineage	4bbaadf2	denisovans,china,human evolution,teeth
+2027-01-02	Webb's near-infrared panorama of the Carina Nebula spotlights heavyweight stars	b11e18b7	webb telescope,carina nebula,wr 25,stars
